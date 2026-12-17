@@ -1,0 +1,76 @@
+[SETUP] Mode=cv_zeroleak | PureTims=True | Seed=20261208 | GPU=NVIDIA L4 | PyTorch=2.14.1+cu130 | RDKit=2026.03.3
+[INSTANT] MIST cv_1000 OOF already cached at /content/drive/MyDrive/casmi26_offline_val/cv1000_mist_oof.parquet
+[MIST cv_1000 ZERO-LEAK (cached)] ALL: MRR=0.5735 R@1=45.5% (n=499) | timsNP: MRR=0.7952 R@1=73.3% (n=191) | F0pos: MRR=0.4360 R@1=28.2% (n=308)
+
+================================================================================
+STEP 1: SETUP ICEBERG ENGINE + GRADIENT FLOW SANITY CHECK
+================================================================================
+[ICE SHIM] pl_stubbed=True | stubbed_opt=['pygmtools', 'torchmetrics']
+[LOADED] gen.pt (FROZEN) + inten.pt (3,410,236 trainable params | embed_inst=True | include_unshifted=True)
+/content/ice_ft_work/casmi26_iceberg/src/ms_pred/nn_utils/nn_utils.py:1155: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/Context.cpp:848.)
+  adj = torch.sparse_coo_tensor(indices=torch.stack((row, col)), values=value, size=(N, N))
+[GRADIENT SANITY OK] 54/59 trainable tensors received finite non-zero grads | loss=0.5836 (ent=0.404, cos=0.435)
+
+================================================================================
+STEP 2: EXACT ice_runner.py EVALUATOR + VANILLA ICEBERG BASELINE
+================================================================================
+[VAL BENCH] val396 timsNP_POS=215 mols | cv_1000 POS=501 mols (timsNP=191, F0pos=310)
+[VAL JOBS] Total unique (mol, adduct, instr, ce) jobs across BOTH val sets: 41,450
+[Vanilla msg_all   ] val396_timsNP=0.5292 (n=215) | cv1000_timsNP=0.7592 (n=191) | cv1000_F0pos=0.8371 (n=310) | 603.0s
+
+================================================================================
+STEP 3: BUILD CV_ZEROLEAK timsTOF/QTOF + Enveda-180 POS DATASET
+================================================================================
+[ZERO-LEAK MASK] Excluding 1,055 InChIKey14s (cv_1000 + tautomer groups + enveda-np-examples + val396)
+[SCAN DONE 591.9s] QTOF/timsTOF=604,188 (incl. e180_ext=0) | Orbitrap=0
+[SAVED] 36,000 train spectra (36,000 QTOF/timsTOF + 0 Orbitrap) -> /content/drive/MyDrive/casmi26_iceberg_tims/cache/ice_puretims_pos_cv_zeroleak_v1.pt
+
+================================================================================
+STEP 4: FINE-TUNE ICEBERG inten.pt (4 ep | LR=2e-05 | L2_SP=0.001 | BS=24x2)
+================================================================================
+  [Ep 1/4 |  200/1501] loss=0.5237 ent=0.4580 cos=0.5038 lr=6.73e-06 skip=0 (99s)
+  [Ep 1/4 |  400/1501] loss=0.4971 ent=0.4843 cos=0.5308 lr=1.34e-05 skip=0 (198s)
+  [Ep 1/4 |  600/1501] loss=0.4826 ent=0.4986 cos=0.5456 lr=2.00e-05 skip=0 (297s)
+  [Ep 1/4 |  800/1501] loss=0.4739 ent=0.5072 cos=0.5544 lr=1.99e-05 skip=0 (396s)
+  [Ep 1/4 | 1000/1501] loss=0.4661 ent=0.5150 cos=0.5622 lr=1.97e-05 skip=0 (496s)
+  [Ep 1/4 | 1200/1501] loss=0.4605 ent=0.5206 cos=0.5678 lr=1.94e-05 skip=0 (596s)
+  [Ep 1/4 | 1400/1501] loss=0.4567 ent=0.5245 cos=0.5716 lr=1.89e-05 skip=0 (697s)
+  [Ep 1/4 | 1501/1501] loss=0.4550 ent=0.5261 cos=0.5732 lr=1.87e-05 skip=0 (748s)
+[Ep1_EMA           ] val396_timsNP=0.5127 (n=215) | cv1000_timsNP=0.7592 (n=191) | cv1000_F0pos=0.8341 (n=310) | 611.5s || 50/50: val396=0.5357 cv_timsNP=0.7675 cv_F0pos=0.8374 | BEST(w=0.65): val396=0.5375 cv_timsNP=0.7734 cv_F0pos=0.8370
+  >>> [NEW BEST SAVED] solo_sel=0.6360 (best=0.6442) | bld_sel=0.6516 (best=0.6516) -> /content/drive/MyDrive/casmi26_iceberg_tims/ckpts/best_puretims_inten_cv_zeroleak.pt
+  [Ep 2/4 |  200/1501] loss=0.4286 ent=0.5527 cos=0.5994 lr=1.80e-05 skip=0 (102s)
+  [Ep 2/4 |  400/1501] loss=0.4264 ent=0.5550 cos=0.6015 lr=1.73e-05 skip=0 (201s)
+  [Ep 2/4 |  600/1501] loss=0.4247 ent=0.5567 cos=0.6032 lr=1.64e-05 skip=0 (301s)
+  [Ep 2/4 |  800/1501] loss=0.4229 ent=0.5585 cos=0.6049 lr=1.55e-05 skip=0 (401s)
+  [Ep 2/4 | 1000/1501] loss=0.4213 ent=0.5601 cos=0.6064 lr=1.45e-05 skip=0 (501s)
+  [Ep 2/4 | 1200/1501] loss=0.4203 ent=0.5612 cos=0.6074 lr=1.34e-05 skip=0 (601s)
+  [Ep 2/4 | 1400/1501] loss=0.4188 ent=0.5627 cos=0.6090 lr=1.23e-05 skip=0 (700s)
+  [Ep 2/4 | 1501/1501] loss=0.4183 ent=0.5632 cos=0.6094 lr=1.17e-05 skip=0 (750s)
+[Ep2_EMA           ] val396_timsNP=0.5147 (n=215) | cv1000_timsNP=0.7613 (n=191) | cv1000_F0pos=0.8354 (n=310) | 605.8s || 50/50: val396=0.5399 cv_timsNP=0.7799 cv_F0pos=0.8367 | BEST(w=0.50): val396=0.5399 cv_timsNP=0.7799 cv_F0pos=0.8367
+  >>> [NEW BEST SAVED] solo_sel=0.6380 (best=0.6442) | bld_sel=0.6599 (best=0.6599) -> /content/drive/MyDrive/casmi26_iceberg_tims/ckpts/best_puretims_inten_cv_zeroleak.pt
+  [Ep 3/4 |  200/1501] loss=0.4129 ent=0.5688 cos=0.6144 lr=1.06e-05 skip=0 (101s)
+  [Ep 3/4 |  400/1501] loss=0.4122 ent=0.5695 cos=0.6152 lr=9.40e-06 skip=0 (200s)
+  [Ep 3/4 |  600/1501] loss=0.4108 ent=0.5709 cos=0.6166 lr=8.24e-06 skip=0 (301s)
+  [Ep 3/4 |  800/1501] loss=0.4112 ent=0.5705 cos=0.6162 lr=7.11e-06 skip=0 (401s)
+  [Ep 3/4 | 1000/1501] loss=0.4102 ent=0.5715 cos=0.6173 lr=6.02e-06 skip=0 (502s)
+  [Ep 3/4 | 1200/1501] loss=0.4101 ent=0.5716 cos=0.6173 lr=4.98e-06 skip=0 (605s)
+  [Ep 3/4 | 1400/1501] loss=0.4093 ent=0.5724 cos=0.6181 lr=4.01e-06 skip=0 (707s)
+  [Ep 3/4 | 1501/1501] loss=0.4090 ent=0.5728 cos=0.6185 lr=3.55e-06 skip=0 (757s)
+[Ep3_EMA           ] val396_timsNP=0.4921 (n=215) | cv1000_timsNP=0.7682 (n=191) | cv1000_F0pos=0.8350 (n=310) | 604.1s || 50/50: val396=0.5387 cv_timsNP=0.7731 cv_F0pos=0.8380 | BEST(w=0.50): val396=0.5387 cv_timsNP=0.7731 cv_F0pos=0.8380
+  [Ep 4/4 |  200/1501] loss=0.4060 ent=0.5759 cos=0.6211 lr=2.70e-06 skip=0 (99s)
+  [Ep 4/4 |  400/1501] loss=0.4059 ent=0.5759 cos=0.6214 lr=1.96e-06 skip=0 (199s)
+  [Ep 4/4 |  600/1501] loss=0.4051 ent=0.5766 cos=0.6222 lr=1.32e-06 skip=0 (298s)
+  [Ep 4/4 |  800/1501] loss=0.4055 ent=0.5763 cos=0.6218 lr=1.00e-06 skip=0 (398s)
+  [Ep 4/4 | 1000/1501] loss=0.4065 ent=0.5753 cos=0.6208 lr=1.00e-06 skip=0 (498s)
+  [Ep 4/4 | 1200/1501] loss=0.4056 ent=0.5762 cos=0.6217 lr=1.00e-06 skip=0 (600s)
+  [Ep 4/4 | 1400/1501] loss=0.4059 ent=0.5759 cos=0.6214 lr=1.00e-06 skip=0 (701s)
+  [Ep 4/4 | 1501/1501] loss=0.4056 ent=0.5762 cos=0.6217 lr=1.00e-06 skip=0 (752s)
+[Ep4_EMA           ] val396_timsNP=0.4906 (n=215) | cv1000_timsNP=0.7680 (n=191) | cv1000_F0pos=0.8354 (n=310) | 613.3s || 50/50: val396=0.5365 cv_timsNP=0.7723 cv_F0pos=0.8380 | BEST(w=0.35): val396=0.5352 cv_timsNP=0.7743 cv_F0pos=0.8401
+
+================================================================================
+FINAL SUMMARY & STRICT DROP-IN RELOAD CHECK
+================================================================================
+Vanilla msg_all : val396_timsNP=0.5292 | cv1000_timsNP=0.7592 | cv1000_F0pos=0.8371
+[STRICT RELOAD OK] /content/drive/MyDrive/casmi26_iceberg_tims/ckpts/best_puretims_inten_cv_zeroleak.pt (16.56 MB, weights_only=True, strict=True)!
+[BEST_RELOAD       ] val396_timsNP=0.5147 (n=215) | cv1000_timsNP=0.7613 (n=191) | cv1000_F0pos=0.8354 (n=310) | 605.9s || 50/50: val396=0.5399 cv_timsNP=0.7799 cv_F0pos=0.8367 | BEST(w=0.50): val396=0.5399 cv_timsNP=0.7799 cv_F0pos=0.8367
+[COLAB 09 COMPLETE in 122.3 min!]

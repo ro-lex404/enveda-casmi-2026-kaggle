@@ -1,0 +1,11 @@
+{
+ "ckpt": "fr_model.pt",
+ "model_tag": "clean_v1:full",
+ "trainer": "fr_train_clean_v1.py",
+ "default_w": 3.0,
+ "keep_ranks": 2,
+ "min_peaks": 3,
+ "max_candidates": 25,
+ "best_epoch": 9,
+ "best_val_mrr": 0.88919
+}

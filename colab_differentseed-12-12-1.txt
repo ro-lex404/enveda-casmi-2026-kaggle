@@ -1,0 +1,121 @@
+Mounted at /content/drive
+================================================================================
+[SETUP] DreaMS v2 BALANCED NP FT | Ep=4 | Seed=20261211 | GPU=NVIDIA L4 (22.0GB) | BS=96x3
+================================================================================
+[COPIED PACK in 20.0s] /content/dreams_v2_work/dreams_v2_pack_full_refit_v1.pt
+[REBALANCED WEIGHTS] Enveda-180 share: 87.0% -> 27.0% | NP/GNPS/MassBank: 73.0% | NEG share: 44.0%
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Dataset URL: https://www.kaggle.com/datasets/rohanalexbimal/casmi26-offline-val396-cache-v1
+License(s): CC0-1.0
+Downloading casmi26-offline-val396-cache-v1.zip to /content/dreams_v2_work/val396_cache
+100%|██████████| 5.66M/5.66M [00:01<00:00, 4.98MB/s]
+
+[LOADED INIT CKPT] /content/drive/MyDrive/casmi26_dreams_v2/ckpts/best_dreams_v2_full_refit_s20261212.pt (g_gate=0.720)
+  [BalFT Ep 1/4] Starting 1666 opt steps (5000 micro-batches, BS=96x3)...
+  [BalFT Ep 1/4 |   10/1666] tot=1.1199 (cos=0.249 gNCE=0.113 hNCE=0.491) | 18s
+  [BalFT Ep 1/4 |  100/1666] tot=1.1152 (cos=0.248 gNCE=0.119 hNCE=0.484) | 137s
+  [BalFT Ep 1/4 |  200/1666] tot=1.1152 (cos=0.248 gNCE=0.119 hNCE=0.482) | 270s
+  [BalFT Ep 1/4 |  300/1666] tot=1.1171 (cos=0.248 gNCE=0.118 hNCE=0.487) | 403s
+  [BalFT Ep 1/4 |  400/1666] tot=1.1212 (cos=0.248 gNCE=0.119 hNCE=0.490) | 537s
+  [BalFT Ep 1/4 |  500/1666] tot=1.1256 (cos=0.248 gNCE=0.121 hNCE=0.493) | 670s
+  [BalFT Ep 1/4 |  600/1666] tot=1.1296 (cos=0.248 gNCE=0.121 hNCE=0.497) | 803s
+  [BalFT Ep 1/4 |  700/1666] tot=1.1347 (cos=0.249 gNCE=0.123 hNCE=0.502) | 935s
+  [BalFT Ep 1/4 |  800/1666] tot=1.1377 (cos=0.249 gNCE=0.123 hNCE=0.505) | 1068s
+  [BalFT Ep 1/4 |  900/1666] tot=1.1397 (cos=0.248 gNCE=0.123 hNCE=0.508) | 1201s
+  [BalFT Ep 1/4 | 1000/1666] tot=1.1406 (cos=0.248 gNCE=0.122 hNCE=0.509) | 1335s
+  [BalFT Ep 1/4 | 1100/1666] tot=1.1412 (cos=0.248 gNCE=0.122 hNCE=0.510) | 1468s
+  [BalFT Ep 1/4 | 1200/1666] tot=1.1426 (cos=0.248 gNCE=0.123 hNCE=0.512) | 1601s
+  [BalFT Ep 1/4 | 1300/1666] tot=1.1420 (cos=0.248 gNCE=0.122 hNCE=0.511) | 1734s
+  [BalFT Ep 1/4 | 1400/1666] tot=1.1418 (cos=0.248 gNCE=0.122 hNCE=0.512) | 1868s
+  [BalFT Ep 1/4 | 1500/1666] tot=1.1410 (cos=0.248 gNCE=0.121 hNCE=0.511) | 2001s
+  [BalFT Ep 1/4 | 1600/1666] tot=1.1404 (cos=0.248 gNCE=0.120 hNCE=0.511) | 2135s
+[BalFT Ep 1 EMA] (72.6s | g_gate=0.728)
+  cv_1000 SOLO Comb: ALL=0.6957 | timsNP=0.5955 | F0pos=0.7252 | F0neg=0.7379 (Cos=0.7029, F0neg_cos=0.7560)
+  val396  v2 SOLO  : ALL=0.2893 | timsNP=0.3448 | Fold0=0.1965 | NEG=0.2398
+  val396  v1+v2 50%: ALL=0.3020 | timsNP=0.3567 | Fold0=0.2104 | NEG=0.2438 (v1 solo: ALL=0.2858 timsNP=0.3265 NEG=0.2372)
+==> BalFT Ep 1 done in 38.3m | sel=0.5692 (best=-1.0000)
+  >>> [SAVED BEST] /content/drive/MyDrive/casmi26_dreams_v2/ckpts/best_dreams_v2_balanced_np_full_refit.pt (337.8 MB)
+  [BalFT Ep 2/4] Starting 1666 opt steps (5000 micro-batches, BS=96x3)...
+  [BalFT Ep 2/4 |   10/1666] tot=1.0765 (cos=0.246 gNCE=0.094 hNCE=0.465) | 13s
+  [BalFT Ep 2/4 |  100/1666] tot=1.0879 (cos=0.246 gNCE=0.100 hNCE=0.471) | 134s
+  [BalFT Ep 2/4 |  200/1666] tot=1.0939 (cos=0.246 gNCE=0.103 hNCE=0.478) | 267s
+  [BalFT Ep 2/4 |  300/1666] tot=1.0944 (cos=0.246 gNCE=0.103 hNCE=0.478) | 401s
+  [BalFT Ep 2/4 |  400/1666] tot=1.0946 (cos=0.246 gNCE=0.103 hNCE=0.478) | 534s
+  [BalFT Ep 2/4 |  500/1666] tot=1.0933 (cos=0.246 gNCE=0.102 hNCE=0.478) | 667s
+  [BalFT Ep 2/4 |  600/1666] tot=1.0907 (cos=0.246 gNCE=0.102 hNCE=0.475) | 801s
+  [BalFT Ep 2/4 |  700/1666] tot=1.0902 (cos=0.246 gNCE=0.101 hNCE=0.475) | 934s
+  [BalFT Ep 2/4 |  800/1666] tot=1.0884 (cos=0.246 gNCE=0.100 hNCE=0.474) | 1067s
+  [BalFT Ep 2/4 |  900/1666] tot=1.0884 (cos=0.246 gNCE=0.099 hNCE=0.474) | 1201s
+  [BalFT Ep 2/4 | 1000/1666] tot=1.0871 (cos=0.246 gNCE=0.099 hNCE=0.473) | 1335s
+  [BalFT Ep 2/4 | 1100/1666] tot=1.0850 (cos=0.246 gNCE=0.098 hNCE=0.472) | 1468s
+  [BalFT Ep 2/4 | 1200/1666] tot=1.0837 (cos=0.246 gNCE=0.098 hNCE=0.470) | 1602s
+  [BalFT Ep 2/4 | 1300/1666] tot=1.0825 (cos=0.246 gNCE=0.097 hNCE=0.469) | 1736s
+  [BalFT Ep 2/4 | 1400/1666] tot=1.0806 (cos=0.246 gNCE=0.097 hNCE=0.468) | 1870s
+  [BalFT Ep 2/4 | 1500/1666] tot=1.0792 (cos=0.246 gNCE=0.096 hNCE=0.467) | 2004s
+  [BalFT Ep 2/4 | 1600/1666] tot=1.0770 (cos=0.246 gNCE=0.096 hNCE=0.465) | 2138s
+[BalFT Ep 2 EMA] (7.6s | g_gate=0.731)
+  cv_1000 SOLO Comb: ALL=0.7103 | timsNP=0.6188 | F0pos=0.7411 | F0neg=0.7446 (Cos=0.7193, F0neg_cos=0.7658)
+  val396  v2 SOLO  : ALL=0.2976 | timsNP=0.3552 | Fold0=0.2013 | NEG=0.2156
+  val396  v1+v2 50%: ALL=0.3104 | timsNP=0.3701 | Fold0=0.2104 | NEG=0.2403 (v1 solo: ALL=0.2858 timsNP=0.3265 NEG=0.2372)
+==> BalFT Ep 2 done in 37.3m | sel=0.5833 (best=0.5692)
+  >>> [SAVED BEST] /content/drive/MyDrive/casmi26_dreams_v2/ckpts/best_dreams_v2_balanced_np_full_refit.pt (337.8 MB)
+  [BalFT Ep 3/4] Starting 1666 opt steps (5000 micro-batches, BS=96x3)...
+  [BalFT Ep 3/4 |   10/1666] tot=1.0302 (cos=0.242 gNCE=0.078 hNCE=0.435) | 13s
+  [BalFT Ep 3/4 |  100/1666] tot=1.0193 (cos=0.244 gNCE=0.078 hNCE=0.417) | 134s
+  [BalFT Ep 3/4 |  200/1666] tot=1.0219 (cos=0.244 gNCE=0.080 hNCE=0.418) | 268s
+  [BalFT Ep 3/4 |  300/1666] tot=1.0244 (cos=0.244 gNCE=0.081 hNCE=0.420) | 402s
+  [BalFT Ep 3/4 |  400/1666] tot=1.0230 (cos=0.244 gNCE=0.080 hNCE=0.419) | 535s
+  [BalFT Ep 3/4 |  500/1666] tot=1.0207 (cos=0.244 gNCE=0.079 hNCE=0.417) | 669s
+  [BalFT Ep 3/4 |  600/1666] tot=1.0207 (cos=0.244 gNCE=0.079 hNCE=0.417) | 803s
+  [BalFT Ep 3/4 |  700/1666] tot=1.0195 (cos=0.244 gNCE=0.079 hNCE=0.416) | 937s
+  [BalFT Ep 3/4 |  800/1666] tot=1.0179 (cos=0.244 gNCE=0.078 hNCE=0.415) | 1071s
+  [BalFT Ep 3/4 |  900/1666] tot=1.0168 (cos=0.244 gNCE=0.078 hNCE=0.414) | 1204s
+  [BalFT Ep 3/4 | 1000/1666] tot=1.0148 (cos=0.244 gNCE=0.077 hNCE=0.413) | 1338s
+  [BalFT Ep 3/4 | 1100/1666] tot=1.0134 (cos=0.243 gNCE=0.077 hNCE=0.412) | 1472s
+  [BalFT Ep 3/4 | 1200/1666] tot=1.0110 (cos=0.243 gNCE=0.077 hNCE=0.409) | 1606s
+  [BalFT Ep 3/4 | 1300/1666] tot=1.0100 (cos=0.243 gNCE=0.076 hNCE=0.408) | 1740s
+  [BalFT Ep 3/4 | 1400/1666] tot=1.0087 (cos=0.243 gNCE=0.076 hNCE=0.407) | 1873s
+  [BalFT Ep 3/4 | 1500/1666] tot=1.0072 (cos=0.243 gNCE=0.076 hNCE=0.406) | 2007s
+  [BalFT Ep 3/4 | 1600/1666] tot=1.0056 (cos=0.243 gNCE=0.075 hNCE=0.404) | 2141s
+[BalFT Ep 3 EMA] (7.6s | g_gate=0.732)
+  cv_1000 SOLO Comb: ALL=0.7201 | timsNP=0.6287 | F0pos=0.7551 | F0neg=0.7495 (Cos=0.7268, F0neg_cos=0.7695)
+  val396  v2 SOLO  : ALL=0.3021 | timsNP=0.3613 | Fold0=0.2031 | NEG=0.2150
+  val396  v1+v2 50%: ALL=0.3078 | timsNP=0.3652 | Fold0=0.2118 | NEG=0.2415 (v1 solo: ALL=0.2858 timsNP=0.3265 NEG=0.2372)
+==> BalFT Ep 3 done in 37.3m | sel=0.5881 (best=0.5833)
+  >>> [SAVED BEST] /content/drive/MyDrive/casmi26_dreams_v2/ckpts/best_dreams_v2_balanced_np_full_refit.pt (337.8 MB)
+  [BalFT Ep 4/4] Starting 1666 opt steps (5000 micro-batches, BS=96x3)...
+  [BalFT Ep 4/4 |   10/1666] tot=0.9937 (cos=0.243 gNCE=0.059 hNCE=0.407) | 13s
+  [BalFT Ep 4/4 |  100/1666] tot=0.9772 (cos=0.242 gNCE=0.068 hNCE=0.380) | 134s
+  [BalFT Ep 4/4 |  200/1666] tot=0.9726 (cos=0.242 gNCE=0.067 hNCE=0.376) | 267s
+  [BalFT Ep 4/4 |  300/1666] tot=0.9713 (cos=0.242 gNCE=0.067 hNCE=0.374) | 401s
+  [BalFT Ep 4/4 |  400/1666] tot=0.9695 (cos=0.242 gNCE=0.067 hNCE=0.372) | 535s
+  [BalFT Ep 4/4 |  500/1666] tot=0.9690 (cos=0.242 gNCE=0.066 hNCE=0.372) | 669s
+  [BalFT Ep 4/4 |  600/1666] tot=0.9690 (cos=0.242 gNCE=0.066 hNCE=0.372) | 803s
+  [BalFT Ep 4/4 |  700/1666] tot=0.9668 (cos=0.242 gNCE=0.065 hNCE=0.371) | 937s
+  [BalFT Ep 4/4 |  800/1666] tot=0.9667 (cos=0.242 gNCE=0.065 hNCE=0.370) | 1071s
+  [BalFT Ep 4/4 |  900/1666] tot=0.9662 (cos=0.242 gNCE=0.065 hNCE=0.370) | 1205s
+  [BalFT Ep 4/4 | 1000/1666] tot=0.9657 (cos=0.242 gNCE=0.065 hNCE=0.370) | 1339s
+  [BalFT Ep 4/4 | 1100/1666] tot=0.9650 (cos=0.242 gNCE=0.064 hNCE=0.369) | 1473s
+  [BalFT Ep 4/4 | 1200/1666] tot=0.9642 (cos=0.242 gNCE=0.064 hNCE=0.368) | 1607s
+  [BalFT Ep 4/4 | 1300/1666] tot=0.9634 (cos=0.242 gNCE=0.064 hNCE=0.368) | 1741s
+  [BalFT Ep 4/4 | 1400/1666] tot=0.9628 (cos=0.242 gNCE=0.064 hNCE=0.367) | 1875s
+  [BalFT Ep 4/4 | 1500/1666] tot=0.9615 (cos=0.242 gNCE=0.063 hNCE=0.366) | 2009s
+  [BalFT Ep 4/4 | 1600/1666] tot=0.9608 (cos=0.242 gNCE=0.063 hNCE=0.366) | 2143s
+[BalFT Ep 4 EMA] (7.5s | g_gate=0.733)
+  cv_1000 SOLO Comb: ALL=0.7293 | timsNP=0.6310 | F0pos=0.7711 | F0neg=0.7562 (Cos=0.7315, F0neg_cos=0.7750)
+  val396  v2 SOLO  : ALL=0.3059 | timsNP=0.3674 | Fold0=0.2030 | NEG=0.2279
+  val396  v1+v2 50%: ALL=0.3098 | timsNP=0.3654 | Fold0=0.2170 | NEG=0.2560 (v1 solo: ALL=0.2858 timsNP=0.3265 NEG=0.2372)
+==> BalFT Ep 4 done in 37.3m | sel=0.5926 (best=0.5881)
+  >>> [SAVED BEST] /content/drive/MyDrive/casmi26_dreams_v2/ckpts/best_dreams_v2_balanced_np_full_refit.pt (337.8 MB)
+[STRICT RELOAD OK] /content/drive/MyDrive/casmi26_dreams_v2/ckpts/best_dreams_v2_balanced_np_full_refit.pt | best_sel=0.5926
+[KAGGLE VERSION] rc=0 | Starting upload for file dreams_v2_infer.py
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Upload successful: dreams_v2_infer.py (35KB)
+Starting upload for file best_dreams_v2_balanced_np_full_refit.pt
+Upload successful: best_dreams_v2_balanced_np_full_refit.pt (322MB)
+Starting upload for file stage2_meta_pl_v1.pt
+Upload successful: stage2_meta_pl_v1.pt (34KB)
+Starting upload for file best_dreams_v2_balanced_np_cv.pt
+Upload successful: best_dreams_v2_balanced_np_cv.pt (322MB)
+Dataset version is being created. Please check progress at https://www.kaggle.com/datasets/rohanalexbimal/casmi26-dreams-v2
+[ALL DONE in 154.6 min!]

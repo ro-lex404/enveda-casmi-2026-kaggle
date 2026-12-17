@@ -1,0 +1,79 @@
+Drive already mounted at /content/drive; to attempt to forcibly remount, call drive.mount("/content/drive", force_remount=True).
+[SETUP] Device=cuda | AMP=torch.bfloat16
+[TOP-UP] Current unique=1013; checking Fold-0 extra molecules (target=1250)...
+Downloading train.parquet to /content/holdout_250_lab/comp
+100% 2.82G/2.82G [00:48<00:00, 62.5MB/s]
+
+
+[BENCH BUILT] total=1250 unique InChIKey14s (val396=396, cv1000=617 [dedup=220], extra_F0=237)
+              by_tag={'cv_F0neg': 289, 'cv_F0pos': 328, 'extra_Fold0': 237, 'val_Fold0': 150, 'val_timsNP': 246} | POS=659, NEG=591
+
+[SPECTRA] Encoding query spectra with zero-leak DM1 (fold0) + DM2 (bal_np_cv)...
+[STAGE-1] Querying COCONUT 477k exact mass + Head-1 Top-60...
+[STAGE-1 DONE in 128.7s] 30,531 unique SMILES to featurize for DM1+DM2
+  [FEAT] 15,000/30,531 (152s)
+  [FEAT] 30,000/30,531 (288s)
+[STAGE-2 DONE in 330.3s] Top-15 built for 1231 mols
+[STAGE-3] Featurizing 14,520 unique SMILES for Zero-Leak V10-FwdFrag...
+  [CLEAVE] 5,000/14,520 (25s)
+  [CLEAVE] 10,000/14,520 (46s)
+  [V10 SCORED] 300/1231 (89s)
+  [V10 SCORED] 600/1231 (112s)
+  [V10 SCORED] 900/1231 (133s)
+  [V10 SCORED] 1200/1231 (151s)
+[STAGE-3 DONE in 152.7s]
+
+================================================================================================
+1) ZERO-LEAK 477k COCONUT COVERAGE & BLIND RESCUE BY DOMAIN SLICE (1-Seed Fold-0 Proxy)
+================================================================================================
+Slice          |    n | MassHit |  S1@60 |  S2@15 | DM12_MRR |  V33_w85 |   R@1 |   R@3 |  R@10
+------------------------------------------------------------------------------------------------
+ALL_UNSEEN     | 1250 |   34.2% |  34.2% |  31.6% |   0.1878 |   0.2372 | 19.5% | 27.0% | 30.9%
+timsNP_ALL     |  246 |   94.7% |  95.9% |  87.8% |   0.5254 |   0.6610 | 54.1% | 75.6% | 86.2%
+val_timsNP     |  246 |   94.7% |  95.9% |  87.8% |   0.5254 |   0.6610 | 54.1% | 75.6% | 86.2%
+F0pos_ALL      |  328 |   25.6% |  24.7% |  23.2% |   0.1282 |   0.1631 | 12.5% | 19.2% | 22.9%
+F0neg_ALL      |  289 |   30.4% |  30.8% |  28.4% |   0.1676 |   0.2172 | 18.7% | 24.6% | 27.0%
+val_Fold0      |  150 |    0.0% |   0.0% |   0.0% |   0.0000 |   0.0000 |  0.0% |  0.0% |  0.0%
+POS_ALL        |  659 |   30.3% |  30.2% |  27.8% |   0.1651 |   0.2077 | 17.0% | 23.5% | 27.3%
+NEG_ALL        |  591 |   38.4% |  38.7% |  35.9% |   0.2132 |   0.2702 | 22.3% | 31.0% | 34.9%
+extra_Fold0    |  237 |    9.3% |   9.3% |   8.9% |   0.0636 |   0.0745 |  6.8% |  7.6% |  8.9%
+
+[WEIGHT SWEEP ON ALL_UNSEEN (n=1250)]
+  w_V10=0.00 | BlindMRR=0.1878 | R@1= 12.9% | R@3= 22.8% | R@10= 29.8%
+  w_V10=0.35 | BlindMRR=0.2249 | R@1= 17.7% | R@3= 26.2% | R@10= 30.6%
+  w_V10=0.50 | BlindMRR=0.2341 | R@1= 19.2% | R@3= 26.5% | R@10= 30.6%
+  w_V10=0.65 | BlindMRR=0.2370 | R@1= 19.6% | R@3= 27.0% | R@10= 30.8%
+  w_V10=0.75 | BlindMRR=0.2389 | R@1= 19.7% | R@3= 27.1% | R@10= 30.9%
+  w_V10=0.85 | BlindMRR=0.2372 | R@1= 19.5% | R@3= 27.0% | R@10= 30.9% <-- V33 EXACT
+  w_V10=1.00 | BlindMRR=0.2329 | R@1= 19.0% | R@3= 26.4% | R@10= 30.9%
+
+================================================================================================
+2) EXACT V33 WEAK-GROUP INJECTION SIMULATION (n=1013 real baseline panels)
+================================================================================================
+[2A. MISSING-FROM-POOL SIMULATION (n=1013, baseline MRR=0.0000)]
+  V32 (LOCK=2, strict)          : +0.1073 MRR per missing target | rescued(>0)=364/1013 (35.9%)
+  Fixed LOCK=1 (always Rank 2)  : +0.1534 MRR per missing target | rescued(>0)=363/1013
+  V33 Adaptive R2 Guard         : +0.1223 MRR per missing target | promoted_r2=236/1013 (23.3%)
+
+[2B. REAL PANEL MISSED-R1 SLICE (n=359 where baseline R1 was wrong, truth still in Ranks 2..25)]
+  Baseline Panel MRR : 0.3162
+  V32 (LOCK=2)       : 0.2925 (delta=-0.0237)
+  V33 Adaptive R2    : 0.2746 (delta=-0.0416 | promoted_r2=226/359)
+
+[2C. ADAPTIVE R2 GUARD PRECISION WHEN L[1] == TRUTH (n=149)]
+  Protected L[1] (NOT overwritten) : 95/149 (63.8%)
+  Fixed LOCK=1 MRR=0.2608 (loss=-0.2392) vs V33 Adaptive MRR=0.3978 (loss=-0.1022)
+
+[2D. WHEN TRUTH IS AT RANKS 3..25 IN POOL (n=195)]
+  Baseline MRR=0.2001 -> V33 MRR=0.1990 (delta=-0.0011)
+
+================================================================================================
+3) PROJECTED V33 IMPACT ON ~250 UNSEEN WEAK-GROUP MOLECULES (out of ~650 private/test)
+   (Conservative lower bound: uses 1-Seed CV V10 vs Kaggle V33 4-Seed V10!)
+================================================================================================
+  If   30% of weak targets missing from baseline pool -> Weak-Group dMRR=+0.0138 | Full-LB Projected dMRR=+0.0053
+  If   45% of weak targets missing from baseline pool -> Weak-Group dMRR=+0.0384 | Full-LB Projected dMRR=+0.0148
+  If   60% of weak targets missing from baseline pool -> Weak-Group dMRR=+0.0630 | Full-LB Projected dMRR=+0.0242
+  If   75% of weak targets missing from baseline pool -> Weak-Group dMRR=+0.0875 | Full-LB Projected dMRR=+0.0337
+
+[ALL DONE in 835.4s]

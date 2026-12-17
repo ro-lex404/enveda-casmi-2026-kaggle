@@ -1,0 +1,42 @@
+Mounted at /content/drive
+[SETUP] Device=cuda (NVIDIA L4)
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Dataset URL: https://www.kaggle.com/datasets/rohanalexbimal/casmi26-offline-val396-cache-v1
+License(s): CC0-1.0
+Downloading casmi26-offline-val396-cache-v1.zip to /content/gold_lab_v2/val396_cache
+100%|██████████| 5.64M/5.64M [00:02<00:00, 2.75MB/s]
+
+[SCORED Balanced DreaMS v2 in 62.5s] -> /content/drive/MyDrive/casmi26_offline_val/dreams_v2_balnp_val396_v1.pt
+
+================================================================================
+CHECK 1: BEAT OUR NEW LIVE PB V20-A (0.537) — SOFT ARM a (NEG) + 8-VOTER + RANGE SWEEP
+================================================================================
+  V20-A EXACT (0.537 LB BASELINE)            | timsNP=0.86072 | timsPOS=0.86769 | timsNEG=0.76042
+  + Soft Arm a NEG (vf=0.80, tau=0.70/0.90)  | timsNP=0.86038(-0.00034,P=0.46,2W/1L,R1:1W/1L) | timsPOS=0.86769(+0.00000,P=0.00,0W/0L,R1:0W/0L) | timsNEG=0.75521(-0.00521,P=0.45,2W/1L,R1:1W/1L)
+  + Soft Arm a NEG (vf=0.80, tau=0.85/1.00)  | timsNP=0.86038(-0.00034,P=0.47,2W/1L,R1:1W/1L) | timsPOS=0.86769(+0.00000,P=0.00,0W/0L,R1:0W/0L) | timsNEG=0.75521(-0.00521,P=0.45,2W/1L,R1:1W/1L)
+  + Soft Arm a + 8-Voter (DM1+DM2 sep)       | timsNP=0.86512(+0.00440,P=0.83,4W/1L,R1:3W/1L) | timsPOS=0.87277(+0.00507,P=0.88,2W/0L,R1:2W/0L) | timsNEG=0.75521(-0.00521,P=0.45,2W/1L,R1:1W/1L)
+  + 8-Voter + max_rk=10 (tau 0.80/0.95)      | timsNP=0.86085(+0.00014,P=0.54,4W/5L,R1:3W/2L) | timsPOS=0.86842(+0.00072,P=0.55,2W/4L,R1:2W/1L) | timsNEG=0.75208(-0.00833,P=0.49,2W/1L,R1:1W/1L)
+  + 8-Voter + max_rk=15 (tau 0.75/0.90)      | timsNP=0.86017(-0.00054,P=0.47,4W/6L,R1:3W/2L) | timsPOS=0.86769(+0.00000,P=0.48,2W/5L,R1:2W/1L) | timsNEG=0.75208(-0.00833,P=0.48,2W/1L,R1:1W/1L)
+  + 8-Voter + vf=0.75 (tau 0.85/1.00 rk10)   | timsNP=0.85611(-0.00461,P=0.16,2W/5L,R1:1W/2L) | timsPOS=0.86335(-0.00435,P=0.00,0W/4L,R1:0W/1L) | timsNEG=0.75208(-0.00833,P=0.46,2W/1L,R1:1W/1L)
+
+================================================================================
+CHECK 2: 5-FOLD CV PRIOR-FREE STAGE-2 META-RANKER (timsNP ONLY, ZERO PRIORS!) vs V20-A
+================================================================================
+  5-Fold OOF PL-Linear (8-mod, timsNP)       | timsNP=0.87642(+0.01570,P=0.98,16W/13L,R1:9W/1L) | timsPOS=0.88557(+0.01788,P=1.00,14W/10L,R1:8W/0L) | timsNEG=0.74479(-0.01562,P=0.37,2W/3L,R1:1W/1L)
+  5-Fold OOF PL-MLP32 (8-mod, timsNP)        | timsNP=0.88701(+0.02629,P=1.00,22W/9L,R1:13W/1L) | timsPOS=0.89618(+0.02848,P=1.00,20W/7L,R1:12W/0L) | timsNEG=0.75521(-0.00521,P=0.45,2W/2L,R1:1W/1L)
+  5-Fold OOF Ensemble 0.4Lin+0.6MLP          | timsNP=0.88835(+0.02763,P=1.00,22W/11L,R1:14W/1L) | timsPOS=0.89543(+0.02774,P=1.00,20W/9L,R1:12W/0L) | timsNEG=0.78646(+0.02604,P=0.61,2W/2L,R1:2W/1L)
+
+  --- TOTAL GAIN OVER KEEP1=True (0.531 BASELINE) ON timsNP ---
+  V20-A (0.537 LB) vs KEEP1=True             | timsNP=0.86072(+0.00305,P=0.66,6W/9L,R1:6W/3L) | timsPOS=0.86769(+0.00145,P=0.57,5W/7L,R1:5W/3L) | timsNEG=0.76042(+0.02604,P=0.60,1W/2L,R1:1W/0L)
+  5-Fold OOF Ensemble vs KEEP1=True          | timsNP=0.88835(+0.03068,P=1.00,24W/10L,R1:16W/0L) | timsPOS=0.89543(+0.02919,P=1.00,22W/9L,R1:14W/0L) | timsNEG=0.78646(+0.05208,P=0.86,2W/1L,R1:2W/0L)
+
+[SAVED META-RANKER] /content/drive/MyDrive/casmi26_dreams_v2/ckpts/stage2_meta_pl_v1.pt (35.1 KB)
+[KAGGLE VERSION v2] rc=0 | Starting upload for file dreams_v2_infer.py
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Upload successful: dreams_v2_infer.py (35KB)
+Starting upload for file stage2_meta_pl_v1.pt
+Upload successful: stage2_meta_pl_v1.pt (34KB)
+Starting upload for file best_dreams_v2_balanced_np_cv.pt
+Upload successful: best_dreams_v2_balanced_np_cv.pt (322MB)
+Dataset version is being created. Please check progress at https://www.kaggle.com/datasets/rohanalexbimal/casmi26-dreams-v2
+[GOLD LAB v2 DONE in 262.2s!]

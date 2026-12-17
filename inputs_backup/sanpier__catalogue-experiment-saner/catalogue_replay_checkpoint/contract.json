@@ -1,0 +1,31 @@
+{
+  "version": 3,
+  "pipeline_sha256": "aa1a43cd050f5428cad36a82143555422bd897d1ae48ebfc733f90ce67b88743",
+  "n": 120,
+  "seed": 20261025,
+  "batch_size": 60,
+  "model_manifest": {
+    "features.py": "a97ad9b3ab3711517864d56e497e1672cb29bb05683c72b52db9f9b0a17b1455",
+    "model.py": "2547418857386d1c2513fd1ab6c70961e6a96e73d9d495bbfe3052197e69dc39",
+    "config.json": "563fb2a2a81ca48ea094f9ab78c157a48a6e9a5503e85e6ce8f0fb3615c1cc03",
+    "final_model.pt": "44436b2daec64373e66f9120dd2389c24fc83dd9430ebeeac18e3cb49dcb9642",
+    "best_validation_model.pt": "969d13443fcf168eae1e00e56a8e0ae87dcb16f337cb6dbac959e7cd218f089c",
+    "molecules.parquet": "f566b7344cae9299e187f1de4b7a783098e92bbf6b970f5cd5b2f5fe35e53276",
+    "validation_predictions.csv": "64245d262418beb3750c99eebeafc56f5659860b200a4812bc7a95ff5e451344",
+    "data_audit.json": "b6cbfbfd3d936066ad53b6846f09433827b4180718e99ccb2f352ae568624fed"
+  },
+  "helper_sha256": {
+    "bootstrap.py": "0b72f1fbd6eeb6c58ed764b1894915f65e195db2b81b4452e81b12ecaab7d7ff",
+    "bundle.py": "8595ef16ead9c9e6ac34a3398bff4b748f5668cdc517c396be18100a5b745cea",
+    "catalogue.py": "3f03c2645979afe50df7b28e8e68ade692b0711bbdfcaf295e9a1991201e5df0",
+    "engine_guard.py": "3aa33bd68121cb66f08660e7b17d446009a9ed07dc0afa3aaddd3aec0589c4ca",
+    "entry.py": "eb95af04e578c872e32108c6a86cb1fe74e17f257e1c84ed29571c2be51bdefe",
+    "export_evidence.py": "d4ec36a9f6216d2607fff4f481bc465dbc8fbc616ec4b24f12932e4c5e546e19",
+    "learned.py": "ab8dad930c1fd3caaa7233b9603004c0acfc2f70a883beea42edd89349a8efc8",
+    "neural_scores.py": "cb9e4d6732992e3310e951533fd0c644d3b515134ad03768c35e5a86551267d2",
+    "panel.py": "826e3af2a789ca967972db7a8de649afde1c5c649a5adcef61dd8d55c35e304a",
+    "ranking.py": "6f909cd7e41e88387c23109b93dd590885d2283509804279a58c624a758987d7",
+    "runner.py": "fa4603e6fc1054e5d461e85411883171d7314526cf6efa2c00a1be66df008d9d",
+    "workflow.py": "3d8d8a8015f977016b211b6a5feb3072decf8f418e5fff35c10e944bab7806eb"
+  }
+}

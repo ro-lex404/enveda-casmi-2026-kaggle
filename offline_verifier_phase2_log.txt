@@ -1,0 +1,253 @@
+Mounted at /content/drive
+[SETUP] Device=Tesla T4 | RDKit=2026.03.3
+[INSTANT LOAD] jnliang V10=396 V9=396 CP=396 V11=396 | val396=396
+[DreaMS 2-Fold] Computed & cached (396 mols) in 90.0s
+
+================================================================================
+BASELINES ON VAL396 (396 REAL V66AG MOLECULES: 246 timsNP + 150 Fold0, 76 NEG)
+================================================================================
+  00_V18-A_KEEP1 (vs 0.526 KEEP1)        | ALL_396=0.88397 (+0.00086, P=0.95, 3W/0L, R1:0W/0L) | timsNP=0.85787 (+0.00000, P=0.00, 0W/0L, R1:0W/0L) | Fold0=0.92678 (+0.00228, P=0.95, 3W/0L, R1:0W/0L) | NEG_76=0.84781 (+0.00451, P=0.96, 3W/0L, R1:0W/0L)
+
+================================================================================
+CHECK 1: EXACT sanpier CELL 41 ARM 'a' & ARM 'b' PRECISION & MARGIN SWEEP
+================================================================================
+
+[1A] ARM a (ICE-blind): sanpier 0.531 (4-voter) vs V18-B (5-voter + DreaMS):
+  01_sanpier_0531_ArmA_4v_cap15 (vs 0526) | ALL_396=0.86711 (-0.01599, P=0.00, 0W/14L, R1:0W/12L) | timsNP=0.85719 (-0.00068, P=0.00, 0W/1L, R1:0W/0L) | Fold0=0.88338 (-0.04111, P=0.00, 0W/13L, R1:0W/12L) | NEG_76=0.75997 (-0.08333, P=0.00, 0W/14L, R1:0W/12L)
+  02_V18-A_plus_ArmA_4v_cap15   (vs 0531) | ALL_396=0.86798 (+0.00086, P=0.95, 3W/0L, R1:0W/0L) | timsNP=0.85719 (+0.00000, P=0.00, 0W/0L, R1:0W/0L) | Fold0=0.88567 (+0.00228, P=0.94, 3W/0L, R1:0W/0L) | NEG_76=0.76447 (+0.00451, P=0.95, 3W/0L, R1:0W/0L)
+  03_V18-B_ArmA_5v_cap15        (vs 0531) | ALL_396=0.87135 (+0.00423, P=0.99, 6W/1L, R1:3W/0L) | timsNP=0.85719 (+0.00000, P=0.00, 0W/0L, R1:0W/0L) | Fold0=0.89456 (+0.01117, P=0.99, 6W/1L, R1:3W/0L) | NEG_76=0.78202 (+0.02205, P=0.99, 6W/1L, R1:3W/0L)
+     V18-B_ArmA_5v_cap=10      (vs V18-A) | ALL_396=0.87303 (-0.01094, P=0.00, 0W/10L, R1:0W/8L) | timsNP=0.85719 (-0.00068, P=0.00, 0W/1L, R1:0W/0L) | NEG_76=0.79079 (-0.05702, P=0.00, 0W/10L, R1:0W/8L)
+     V18-B_ArmA_5v_cap=15      (vs V18-A) | ALL_396=0.87135 (-0.01263, P=0.00, 1W/13L, R1:1W/10L) | timsNP=0.85719 (-0.00068, P=0.00, 0W/1L, R1:0W/0L) | NEG_76=0.78202 (-0.06579, P=0.00, 1W/13L, R1:1W/10L)
+     V18-B_ArmA_5v_cap=25      (vs V18-A) | ALL_396=0.86524 (-0.01873, P=0.00, 2W/21L, R1:2W/15L) | timsNP=0.85855 (+0.00068, P=0.50, 1W/2L, R1:1W/0L) | NEG_76=0.75022 (-0.09759, P=0.00, 2W/21L, R1:2W/15L)
+     V18-B_ArmA_5v_cap=999     (vs V18-A) | ALL_396=0.86524 (-0.01873, P=0.00, 2W/21L, R1:2W/15L) | timsNP=0.85855 (+0.00068, P=0.51, 1W/2L, R1:1W/0L) | NEG_76=0.75022 (-0.09759, P=0.00, 2W/21L, R1:2W/15L)
+
+  --- Arm 'a' 4-Voter (sanpier 0.531) (total eligible=36) ---
+    #01 [LOSS] val_f0s2_0005 (fold0_s2) rk: 1-> 2 (c_rk= 2) fus=+3.797 minZ=+1.983 | ICE:-- GL:-- DM:+2.78 V10:+4.32 V9:+4.72 CP:+2.53 V11:+1.98
+    #02 [LOSS] val_tnp_0144  (timsNP) rk: 2-> 3 (c_rk= 3) fus=+2.281 minZ=+1.865 | ICE:-- GL:-- DM:+0.83 V10:+2.30 V9:+2.26 CP:+1.86 V11:+2.72
+    #03 [LOSS] val_f0s2_0031 (fold0_s2) rk: 1-> 2 (c_rk= 3) fus=+3.744 minZ=+1.815 | ICE:-- GL:-- DM:+0.41 V10:+3.95 V9:+4.92 CP:+1.82 V11:+3.39
+    #04 [LOSS] val_f0s2_0033 (fold0_s2) rk: 1-> 2 (c_rk= 2) fus=+4.165 minZ=+1.754 | ICE:-- GL:-- DM:+2.38 V10:+4.87 V9:+4.58 CP:+3.58 V11:+1.75
+    #05 [LOSS] val_f0s2_0001 (fold0_s2) rk: 1-> 2 (c_rk= 2) fus=+2.844 minZ=+1.579 | ICE:-- GL:-- DM:+3.21 V10:+3.06 V9:+3.06 CP:+3.02 V11:+1.58
+    #06 [LOSS] val_f0s2_0011 (fold0_s2) rk: 1-> 2 (c_rk= 3) fus=+3.003 minZ=+1.527 | ICE:-- GL:-- DM:+1.43 V10:+3.81 V9:+3.18 CP:+1.53 V11:+1.65
+    #07 [LOSS] val_f0s2_0009 (fold0_s2) rk: 1-> 2 (c_rk= 2) fus=+1.570 minZ=+1.288 | ICE:-- GL:-- DM:+0.33 V10:+1.29 V9:+1.56 CP:+2.52 V11:+1.48
+    #08 [LOSS] val_f0s2_0025 (fold0_s2) rk: 1-> 2 (c_rk= 3) fus=+2.507 minZ=+1.089 | ICE:-- GL:-- DM:+0.67 V10:+3.16 V9:+2.32 CP:+1.09 V11:+2.20
+    #09 [LOSS] val_f0s2_0030 (fold0_s2) rk: 2-> 3 (c_rk= 5) fus=+1.964 minZ=+1.057 | ICE:-- GL:-- DM:+2.40 V10:+1.53 V9:+3.36 CP:+2.15 V11:+1.06
+    #10 [LOSS] val_f0s2_0004 (fold0_s2) rk: 1-> 2 (c_rk= 4) fus=+1.809 minZ=+0.935 | ICE:-- GL:-- DM:+0.41 V10:+0.93 V9:+3.19 CP:+1.52 V11:+2.97
+    #11 [LOSS] val_f0s2_0023 (fold0_s2) rk: 1-> 2 (c_rk= 8) fus=+1.296 minZ=+0.840 | ICE:-- GL:-- DM:-0.41 V10:+1.69 V9:+0.84 CP:+0.94 V11:+1.05
+    #12 [LOSS] val_f0s2_0012 (fold0_s2) rk: 1-> 2 (c_rk= 2) fus=+3.394 minZ=+0.632 | ICE:-- GL:-- DM:+2.08 V10:+4.00 V9:+3.79 CP:+3.45 V11:+0.63
+    #13 [LOSS] val_f0s2_0024 (fold0_s2) rk: 1-> 2 (c_rk= 3) fus=+2.976 minZ=+0.592 | ICE:-- GL:-- DM:-1.27 V10:+4.33 V9:+3.07 CP:+0.87 V11:+0.59
+    #14 [neut] val_f0np_0000 (fold0_np) rk: 4-> 4 (c_rk= 2) fus=+3.974 minZ=+0.386 | ICE:-- GL:-- DM:+1.33 V10:+5.11 V9:+5.13 CP:+2.10 V11:+0.39
+    #15 [LOSS] val_f0s2_0039 (fold0_s2) rk: 1-> 2 (c_rk= 5) fus=+2.664 minZ=+0.352 | ICE:-- GL:-- DM:+0.91 V10:+4.09 V9:+1.92 CP:+1.42 V11:+0.35
+    #16 [WIN ] val_f0np_0017 (fold0_np) rk: 2-> 1 (c_rk= 2) fus=+1.974 minZ=+0.343 | ICE:-- GL:-- DM:+1.29 V10:+2.49 V9:+2.63 CP:+0.96 V11:+0.34
+    #17 [LOSS] val_f0s2_0036 (fold0_s2) rk: 2-> 3 (c_rk= 6) fus=+1.515 minZ=+0.289 | ICE:-- GL:-- DM:+1.09 V10:+2.27 V9:+1.01 CP:+1.03 V11:+0.29
+    #18 [LOSS] val_f0s2_0027 (fold0_s2) rk: 1-> 2 (c_rk= 3) fus=+1.024 minZ=+0.286 | ICE:-- GL:-- DM:-0.16 V10:+0.29 V9:+0.37 CP:+1.94 V11:+3.53
+    #19 [LOSS] val_f0s2_0020 (fold0_s2) rk: 2-> 3 (c_rk= 3) fus=+1.056 minZ=+0.276 | ICE:-- GL:-- DM:+0.52 V10:+1.35 V9:+1.12 CP:+0.78 V11:+0.28
+    #20 [LOSS] val_tnp_0148  (timsNP) rk: 2-> 3 (c_rk= 7) fus=+0.444 minZ=+0.274 | ICE:-- GL:-- DM:-2.98 V10:+0.49 V9:+0.48 CP:+0.42 V11:+0.27
+    => Shown 20: 1W / 18L / 1 neut | Non-neutral precision = 5.3%
+
+  --- Arm 'a' 5-Voter (V18-B scoring now!) (total eligible=24) ---
+    #01 [LOSS] val_f0s2_0005 (fold0_s2) rk: 1-> 2 (c_rk= 2) fus=+3.485 minZ=+1.983 | ICE:-- GL:-- DM:+2.78 V10:+4.32 V9:+4.72 CP:+2.53 V11:+1.98
+    #02 [LOSS] val_f0s2_0033 (fold0_s2) rk: 1-> 2 (c_rk= 3) fus=+3.651 minZ=+1.754 | ICE:-- GL:-- DM:+2.38 V10:+4.87 V9:+4.58 CP:+3.58 V11:+1.75
+    #03 [LOSS] val_f0s2_0001 (fold0_s2) rk: 1-> 2 (c_rk= 2) fus=+2.946 minZ=+1.579 | ICE:-- GL:-- DM:+3.21 V10:+3.06 V9:+3.06 CP:+3.02 V11:+1.58
+    #04 [LOSS] val_f0s2_0011 (fold0_s2) rk: 1-> 2 (c_rk= 4) fus=+2.536 minZ=+1.431 | ICE:-- GL:-- DM:+1.43 V10:+3.81 V9:+3.18 CP:+1.53 V11:+1.65
+    #05 [LOSS] val_f0s2_0030 (fold0_s2) rk: 2-> 3 (c_rk= 6) fus=+2.081 minZ=+1.057 | ICE:-- GL:-- DM:+2.40 V10:+1.53 V9:+3.36 CP:+2.15 V11:+1.06
+    #06 [LOSS] val_tnp_0144  (timsNP) rk: 2-> 3 (c_rk= 3) fus=+1.868 minZ=+0.831 | ICE:-- GL:-- DM:+0.83 V10:+2.30 V9:+2.26 CP:+1.86 V11:+2.72
+    #07 [LOSS] val_f0s2_0025 (fold0_s2) rk: 1-> 2 (c_rk= 3) fus=+1.971 minZ=+0.673 | ICE:-- GL:-- DM:+0.67 V10:+3.16 V9:+2.32 CP:+1.09 V11:+2.20
+    #08 [LOSS] val_f0s2_0012 (fold0_s2) rk: 1-> 2 (c_rk= 2) fus=+3.021 minZ=+0.632 | ICE:-- GL:-- DM:+2.08 V10:+4.00 V9:+3.79 CP:+3.45 V11:+0.63
+    #09 [LOSS] val_f0s2_0009 (fold0_s2) rk: 1-> 2 (c_rk= 7) fus=+1.243 minZ=+0.629 | ICE:-- GL:-- DM:+2.14 V10:+0.73 V9:+0.96 CP:+1.46 V11:+0.63
+    #10 [LOSS] val_f0s2_0031 (fold0_s2) rk: 1-> 2 (c_rk= 3) fus=+2.772 minZ=+0.412 | ICE:-- GL:-- DM:+0.41 V10:+3.95 V9:+4.92 CP:+1.82 V11:+3.39
+    #11 [LOSS] val_f0s2_0004 (fold0_s2) rk: 1-> 2 (c_rk= 5) fus=+1.405 minZ=+0.410 | ICE:-- GL:-- DM:+0.41 V10:+0.93 V9:+3.19 CP:+1.52 V11:+2.97
+    #12 [neut] val_f0np_0000 (fold0_np) rk: 4-> 4 (c_rk= 2) fus=+3.194 minZ=+0.386 | ICE:-- GL:-- DM:+1.33 V10:+5.11 V9:+5.13 CP:+2.10 V11:+0.39
+    #13 [LOSS] val_f0s2_0039 (fold0_s2) rk: 1-> 2 (c_rk= 5) fus=+2.153 minZ=+0.352 | ICE:-- GL:-- DM:+0.91 V10:+4.09 V9:+1.92 CP:+1.42 V11:+0.35
+    #14 [WIN ] val_f0np_0017 (fold0_np) rk: 2-> 1 (c_rk= 2) fus=+1.759 minZ=+0.343 | ICE:-- GL:-- DM:+1.29 V10:+2.49 V9:+2.63 CP:+0.96 V11:+0.34
+    #15 [LOSS] val_f0s2_0036 (fold0_s2) rk: 2-> 3 (c_rk= 5) fus=+1.391 minZ=+0.289 | ICE:-- GL:-- DM:+1.09 V10:+2.27 V9:+1.01 CP:+1.03 V11:+0.29
+    #16 [LOSS] val_f0s2_0020 (fold0_s2) rk: 2-> 3 (c_rk= 3) fus=+0.900 minZ=+0.276 | ICE:-- GL:-- DM:+0.52 V10:+1.35 V9:+1.12 CP:+0.78 V11:+0.28
+    #17 [WIN ] val_tnp_0163  (timsNP) rk: 2-> 1 (c_rk= 2) fus=+1.710 minZ=+0.222 | ICE:-- GL:-- DM:+1.72 V10:+2.44 V9:+1.65 CP:+0.99 V11:+0.22
+    #18 [LOSS] val_f0np_0007 (fold0_np) rk: 1-> 2 (c_rk= 6) fus=+0.904 minZ=+0.203 | ICE:-- GL:-- DM:+0.20 V10:+1.98 V9:+0.33 CP:+0.76 V11:+0.25
+    #19 [LOSS] val_f0np_0012 (fold0_np) rk: 3-> 4 (c_rk= 4) fus=+1.240 minZ=+0.185 | ICE:-- GL:-- DM:+1.89 V10:+0.43 V9:+1.16 CP:+0.19 V11:+3.64
+    #20 [LOSS] val_f0s2_0007 (fold0_s2) rk: 1-> 2 (c_rk= 3) fus=+0.468 minZ=+0.063 | ICE:-- GL:-- DM:+0.06 V10:+0.54 V9:+0.19 CP:+0.84 V11:+1.27
+    => Shown 20: 2W / 17L / 1 neut | Non-neutral precision = 10.5%
+
+[1B] ARM 'b' (ICE-covered Rank-1 Swap) — 4 CONSENSUS MODES vs V18-B ANCHOR:
+  b_sanpier  sort=default cap= 5/71      | ALL_396=0.87008 (-0.00126, P=0.18, 1W/2L, R1:1W/2L) | timsNP=0.85923 (+0.00203, P=0.63, 1W/0L, R1:1W/0L) | Fold0=0.88789 (-0.00667, P=0.00, 0W/2L, R1:0W/2L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_sanpier  sort=default cap= 8/71      | ALL_396=0.86966 (-0.00168, P=0.23, 2W/4L, R1:2W/3L) | timsNP=0.86126 (+0.00407, P=0.86, 2W/0L, R1:2W/0L) | Fold0=0.88344 (-0.01111, P=0.00, 0W/4L, R1:0W/3L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_sanpier  sort=default cap=10/71      | ALL_396=0.87008 (-0.00126, P=0.33, 3W/5L, R1:3W/4L) | timsNP=0.86397 (+0.00678, P=0.95, 3W/0L, R1:3W/0L) | Fold0=0.88011 (-0.01444, P=0.00, 0W/5L, R1:0W/4L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_sanpier  sort=default cap=12/71      | ALL_396=0.87093 (-0.00042, P=0.41, 4W/6L, R1:4W/4L) | timsNP=0.86600 (+0.00881, P=0.98, 4W/0L, R1:4W/0L) | Fold0=0.87900 (-0.01556, P=0.00, 0W/6L, R1:0W/4L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_sanpier  sort=default cap=15/71      | ALL_396=0.86798 (-0.00337, P=0.21, 4W/9L, R1:4W/6L) | timsNP=0.86532 (+0.00813, P=0.98, 4W/1L, R1:4W/0L) | Fold0=0.87233 (-0.02222, P=0.00, 0W/8L, R1:0W/6L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_sanpier  sort=default cap=25/71      | ALL_396=0.86209 (-0.00926, P=0.05, 6W/17L, R1:6W/12L) | timsNP=0.86600 (+0.00881, P=0.94, 6W/4L, R1:6W/1L) | Fold0=0.85567 (-0.03889, P=0.00, 0W/13L, R1:0W/11L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_sanpier  sort=agreed  cap= 5/71      | ALL_396=0.86756 (-0.00379, P=0.05, 1W/4L, R1:1W/4L) | timsNP=0.85923 (+0.00203, P=0.64, 1W/0L, R1:1W/0L) | Fold0=0.88122 (-0.01333, P=0.00, 0W/4L, R1:0W/4L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_sanpier  sort=agreed  cap= 8/71      | ALL_396=0.86503 (-0.00631, P=0.01, 1W/6L, R1:1W/6L) | timsNP=0.85923 (+0.00203, P=0.65, 1W/0L, R1:1W/0L) | Fold0=0.87456 (-0.02000, P=0.00, 0W/6L, R1:0W/6L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_sanpier  sort=agreed  cap=10/71      | ALL_396=0.86251 (-0.00884, P=0.01, 1W/8L, R1:1W/8L) | timsNP=0.85923 (+0.00203, P=0.63, 1W/0L, R1:1W/0L) | Fold0=0.86789 (-0.02667, P=0.00, 0W/8L, R1:0W/8L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_sanpier  sort=agreed  cap=12/71      | ALL_396=0.85998 (-0.01136, P=0.00, 1W/10L, R1:1W/10L) | timsNP=0.85923 (+0.00203, P=0.63, 1W/0L, R1:1W/0L) | Fold0=0.86122 (-0.03333, P=0.00, 0W/10L, R1:0W/10L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_sanpier  sort=agreed  cap=15/71      | ALL_396=0.85788 (-0.01347, P=0.00, 1W/13L, R1:1W/11L) | timsNP=0.85923 (+0.00203, P=0.65, 1W/0L, R1:1W/0L) | Fold0=0.85567 (-0.03889, P=0.00, 0W/13L, R1:0W/11L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_sanpier  sort=agreed  cap=25/71      | ALL_396=0.85535 (-0.01599, P=0.00, 3W/21L, R1:3W/14L) | timsNP=0.86194 (+0.00474, P=0.86, 3W/4L, R1:3W/0L) | Fold0=0.84456 (-0.05000, P=0.00, 0W/17L, R1:0W/14L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_5n_dm    sort=default cap= 5/54      | ALL_396=0.86840 (-0.00295, P=0.08, 1W/4L, R1:1W/3L) | timsNP=0.85923 (+0.00203, P=0.64, 1W/0L, R1:1W/0L) | Fold0=0.88344 (-0.01111, P=0.00, 0W/4L, R1:0W/3L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_5n_dm    sort=default cap= 8/54      | ALL_396=0.86924 (-0.00210, P=0.20, 2W/5L, R1:2W/3L) | timsNP=0.86058 (+0.00339, P=0.82, 2W/1L, R1:2W/0L) | Fold0=0.88344 (-0.01111, P=0.00, 0W/4L, R1:0W/3L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_5n_dm    sort=default cap=10/54      | ALL_396=0.86966 (-0.00168, P=0.30, 3W/6L, R1:3W/4L) | timsNP=0.86329 (+0.00610, P=0.94, 3W/1L, R1:3W/0L) | Fold0=0.88011 (-0.01444, P=0.00, 0W/5L, R1:0W/4L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_5n_dm    sort=default cap=12/54      | ALL_396=0.86966 (-0.00168, P=0.32, 4W/7L, R1:4W/5L) | timsNP=0.86532 (+0.00813, P=0.98, 4W/1L, R1:4W/0L) | Fold0=0.87678 (-0.01778, P=0.00, 0W/6L, R1:0W/5L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_5n_dm    sort=default cap=15/54      | ALL_396=0.86587 (-0.00547, P=0.11, 4W/10L, R1:4W/8L) | timsNP=0.86532 (+0.00813, P=0.98, 4W/1L, R1:4W/0L) | Fold0=0.86678 (-0.02778, P=0.00, 0W/9L, R1:0W/8L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_5n_dm    sort=default cap=25/54      | ALL_396=0.86440 (-0.00694, P=0.11, 7W/16L, R1:7W/12L) | timsNP=0.87176 (+0.01457, P=1.00, 7W/2L, R1:7W/0L) | Fold0=0.85233 (-0.04222, P=0.00, 0W/14L, R1:0W/12L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_5n_dm    sort=agreed  cap= 5/54      | ALL_396=0.86503 (-0.00631, P=0.00, 0W/5L, R1:0W/5L) | timsNP=0.85719 (+0.00000, P=0.00, 0W/0L, R1:0W/0L) | Fold0=0.87789 (-0.01667, P=0.00, 0W/5L, R1:0W/5L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_5n_dm    sort=agreed  cap= 8/54      | ALL_396=0.86209 (-0.00926, P=0.00, 0W/8L, R1:0W/7L) | timsNP=0.85652 (-0.00068, P=0.00, 0W/1L, R1:0W/0L) | Fold0=0.87122 (-0.02333, P=0.00, 0W/7L, R1:0W/7L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_5n_dm    sort=agreed  cap=10/54      | ALL_396=0.85956 (-0.01178, P=0.00, 0W/10L, R1:0W/9L) | timsNP=0.85652 (-0.00068, P=0.00, 0W/1L, R1:0W/0L) | Fold0=0.86456 (-0.03000, P=0.00, 0W/9L, R1:0W/9L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_5n_dm    sort=agreed  cap=12/54      | ALL_396=0.85704 (-0.01431, P=0.00, 0W/12L, R1:0W/11L) | timsNP=0.85652 (-0.00068, P=0.00, 0W/1L, R1:0W/0L) | Fold0=0.85789 (-0.03667, P=0.00, 0W/11L, R1:0W/11L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_5n_dm    sort=agreed  cap=15/54      | ALL_396=0.85409 (-0.01726, P=0.00, 0W/15L, R1:0W/13L) | timsNP=0.85584 (-0.00136, P=0.00, 0W/2L, R1:0W/0L) | Fold0=0.85122 (-0.04333, P=0.00, 0W/13L, R1:0W/13L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_5n_dm    sort=agreed  cap=25/54      | ALL_396=0.84904 (-0.02231, P=0.00, 2W/23L, R1:2W/18L) | timsNP=0.85923 (+0.00203, P=0.69, 2W/3L, R1:2W/0L) | Fold0=0.83233 (-0.06222, P=0.00, 0W/20L, R1:0W/18L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_6unanim  sort=default cap= 5/21      | ALL_396=0.87093 (-0.00042, P=0.33, 1W/2L, R1:1W/1L) | timsNP=0.85923 (+0.00203, P=0.63, 1W/0L, R1:1W/0L) | Fold0=0.89011 (-0.00444, P=0.00, 0W/2L, R1:0W/1L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_6unanim  sort=default cap= 8/21      | ALL_396=0.87513 (+0.00379, P=0.88, 4W/2L, R1:4W/1L) | timsNP=0.86600 (+0.00881, P=0.99, 4W/0L, R1:4W/0L) | Fold0=0.89011 (-0.00444, P=0.00, 0W/2L, R1:0W/1L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_6unanim  sort=default cap=10/21      | ALL_396=0.87513 (+0.00379, P=0.84, 5W/3L, R1:5W/2L) | timsNP=0.86803 (+0.01084, P=1.00, 5W/0L, R1:5W/0L) | Fold0=0.88678 (-0.00778, P=0.00, 0W/3L, R1:0W/2L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_6unanim  sort=default cap=12/21      | ALL_396=0.87598 (+0.00463, P=0.87, 6W/4L, R1:6W/2L) | timsNP=0.87007 (+0.01287, P=1.00, 6W/0L, R1:6W/0L) | Fold0=0.88567 (-0.00889, P=0.00, 0W/4L, R1:0W/2L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_6unanim  sort=default cap=15/21      | ALL_396=0.87556 (+0.00421, P=0.84, 7W/6L, R1:7W/3L) | timsNP=0.86939 (+0.01220, P=0.98, 7W/2L, R1:7W/1L) | Fold0=0.88567 (-0.00889, P=0.00, 0W/4L, R1:0W/2L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_6unanim  sort=default cap=21/21      | ALL_396=0.87640 (+0.00505, P=0.84, 10W/9L, R1:10W/5L) | timsNP=0.87278 (+0.01558, P=0.99, 10W/4L, R1:10W/2L) | Fold0=0.88233 (-0.01222, P=0.00, 0W/5L, R1:0W/3L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_6unanim  sort=agreed  cap= 5/21      | ALL_396=0.87240 (+0.00105, P=0.60, 2W/2L, R1:2W/1L) | timsNP=0.86092 (+0.00373, P=0.86, 2W/1L, R1:2W/0L) | Fold0=0.89122 (-0.00333, P=0.00, 0W/1L, R1:0W/1L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_6unanim  sort=agreed  cap= 8/21      | ALL_396=0.87303 (+0.00168, P=0.74, 3W/4L, R1:3W/1L) | timsNP=0.86261 (+0.00542, P=0.95, 3W/2L, R1:3W/0L) | Fold0=0.89011 (-0.00444, P=0.00, 0W/2L, R1:0W/1L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_6unanim  sort=agreed  cap=10/21      | ALL_396=0.87556 (+0.00421, P=0.92, 5W/4L, R1:5W/1L) | timsNP=0.86668 (+0.00949, P=0.99, 5W/2L, R1:5W/0L) | Fold0=0.89011 (-0.00444, P=0.00, 0W/2L, R1:0W/1L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_6unanim  sort=agreed  cap=12/21      | ALL_396=0.87303 (+0.00168, P=0.67, 5W/6L, R1:5W/3L) | timsNP=0.86465 (+0.00745, P=0.93, 5W/3L, R1:5W/1L) | Fold0=0.88678 (-0.00778, P=0.00, 0W/3L, R1:0W/2L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_6unanim  sort=agreed  cap=15/21      | ALL_396=0.87513 (+0.00379, P=0.83, 7W/7L, R1:7W/3L) | timsNP=0.86871 (+0.01152, P=0.98, 7W/3L, R1:7W/1L) | Fold0=0.88567 (-0.00889, P=0.00, 0W/4L, R1:0W/2L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_6unanim  sort=agreed  cap=21/21      | ALL_396=0.87261 (+0.00126, P=0.58, 8W/12L, R1:8W/5L) | timsNP=0.86668 (+0.00949, P=0.94, 8W/7L, R1:8W/2L) | Fold0=0.88233 (-0.01222, P=0.00, 0W/5L, R1:0W/3L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_6unanim  dz>=0.2 r<=25 n=10          | ALL_396=0.87766 (+0.00631, P=0.97, 6W/2L, R1:6W/1L) | timsNP=0.87007 (+0.01287, P=1.00, 6W/0L, R1:6W/0L) | Fold0=0.89011 (-0.00444, P=0.00, 0W/2L, R1:0W/1L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_6unanim  dz>=0.4 r<=25 n= 6          | ALL_396=0.87198 (+0.00063, P=0.57, 2W/3L, R1:2W/1L) | timsNP=0.86092 (+0.00373, P=0.87, 2W/1L, R1:2W/0L) | Fold0=0.89011 (-0.00444, P=0.00, 0W/2L, R1:0W/1L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_6unanim  dz>=0.6 r<=25 n= 6          | ALL_396=0.87198 (+0.00063, P=0.57, 2W/3L, R1:2W/1L) | timsNP=0.86092 (+0.00373, P=0.88, 2W/1L, R1:2W/0L) | Fold0=0.89011 (-0.00444, P=0.00, 0W/2L, R1:0W/1L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_6unanim  dz>=0.0 r<= 5 n=19          | ALL_396=0.87724 (+0.00589, P=0.91, 8W/5L, R1:8W/3L) | timsNP=0.87210 (+0.01491, P=0.99, 8W/1L, R1:8W/1L) | Fold0=0.88567 (-0.00889, P=0.00, 0W/4L, R1:0W/2L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_6unanim  dz>=0.3 r<= 5 n= 9          | ALL_396=0.87619 (+0.00484, P=0.94, 5W/3L, R1:5W/1L) | timsNP=0.86770 (+0.01050, P=1.00, 5W/1L, R1:5W/0L) | Fold0=0.89011 (-0.00444, P=0.00, 0W/2L, R1:0W/1L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_6unanim  dz>=0.6 r<= 5 n= 6          | ALL_396=0.87198 (+0.00063, P=0.60, 2W/3L, R1:2W/1L) | timsNP=0.86092 (+0.00373, P=0.85, 2W/1L, R1:2W/0L) | Fold0=0.89011 (-0.00444, P=0.00, 0W/2L, R1:0W/1L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_7unanim  sort=default cap= 5/14      | ALL_396=0.87219 (+0.00084, P=0.60, 2W/2L, R1:2W/1L) | timsNP=0.86126 (+0.00407, P=0.87, 2W/0L, R1:2W/0L) | Fold0=0.89011 (-0.00444, P=0.00, 0W/2L, R1:0W/1L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_7unanim  sort=default cap= 8/14      | ALL_396=0.87387 (+0.00253, P=0.76, 4W/3L, R1:4W/2L) | timsNP=0.86600 (+0.00881, P=0.98, 4W/0L, R1:4W/0L) | Fold0=0.88678 (-0.00778, P=0.00, 0W/3L, R1:0W/2L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_7unanim  sort=default cap=10/14      | ALL_396=0.87471 (+0.00337, P=0.81, 5W/4L, R1:5W/2L) | timsNP=0.86803 (+0.01084, P=1.00, 5W/0L, R1:5W/0L) | Fold0=0.88567 (-0.00889, P=0.00, 0W/4L, R1:0W/2L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_7unanim  sort=default cap=12/14      | ALL_396=0.87556 (+0.00421, P=0.85, 6W/5L, R1:6W/2L) | timsNP=0.86939 (+0.01220, P=1.00, 6W/1L, R1:6W/0L) | Fold0=0.88567 (-0.00889, P=0.00, 0W/4L, R1:0W/2L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_7unanim  sort=default cap=14/14      | ALL_396=0.87556 (+0.00421, P=0.85, 7W/6L, R1:7W/3L) | timsNP=0.87142 (+0.01423, P=1.00, 7W/1L, R1:7W/0L) | Fold0=0.88233 (-0.01222, P=0.00, 0W/5L, R1:0W/3L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_7unanim  sort=agreed  cap= 5/14      | ALL_396=0.87387 (+0.00253, P=0.79, 3W/2L, R1:3W/1L) | timsNP=0.86397 (+0.00678, P=0.95, 3W/0L, R1:3W/0L) | Fold0=0.89011 (-0.00444, P=0.00, 0W/2L, R1:0W/1L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_7unanim  sort=agreed  cap= 8/14      | ALL_396=0.87345 (+0.00210, P=0.72, 4W/4L, R1:4W/2L) | timsNP=0.86532 (+0.00813, P=0.97, 4W/1L, R1:4W/0L) | Fold0=0.88678 (-0.00778, P=0.00, 0W/3L, R1:0W/2L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_7unanim  sort=agreed  cap=10/14      | ALL_396=0.87429 (+0.00295, P=0.79, 5W/5L, R1:5W/2L) | timsNP=0.86736 (+0.01016, P=0.99, 5W/1L, R1:5W/0L) | Fold0=0.88567 (-0.00889, P=0.00, 0W/4L, R1:0W/2L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_7unanim  sort=agreed  cap=12/14      | ALL_396=0.87387 (+0.00253, P=0.75, 5W/6L, R1:5W/2L) | timsNP=0.86668 (+0.00949, P=0.98, 5W/2L, R1:5W/0L) | Fold0=0.88567 (-0.00889, P=0.00, 0W/4L, R1:0W/2L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_7unanim  sort=agreed  cap=14/14      | ALL_396=0.87219 (+0.00084, P=0.56, 5W/8L, R1:5W/3L) | timsNP=0.86600 (+0.00881, P=0.97, 5W/3L, R1:5W/0L) | Fold0=0.88233 (-0.01222, P=0.00, 0W/5L, R1:0W/3L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_7unanim  dz>=0.2 r<=25 n= 6          | ALL_396=0.87345 (+0.00210, P=0.75, 3W/2L, R1:3W/1L) | timsNP=0.86329 (+0.00610, P=0.95, 3W/0L, R1:3W/0L) | Fold0=0.89011 (-0.00444, P=0.00, 0W/2L, R1:0W/1L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_7unanim  dz>=0.4 r<=25 n= 4          | ALL_396=0.87219 (+0.00084, P=0.58, 2W/2L, R1:2W/1L) | timsNP=0.86126 (+0.00407, P=0.86, 2W/0L, R1:2W/0L) | Fold0=0.89011 (-0.00444, P=0.00, 0W/2L, R1:0W/1L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_7unanim  dz>=0.6 r<=25 n= 4          | ALL_396=0.87219 (+0.00084, P=0.58, 2W/2L, R1:2W/1L) | timsNP=0.86126 (+0.00407, P=0.86, 2W/0L, R1:2W/0L) | Fold0=0.89011 (-0.00444, P=0.00, 0W/2L, R1:0W/1L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_7unanim  dz>=0.0 r<= 5 n=13          | ALL_396=0.87598 (+0.00463, P=0.84, 7W/5L, R1:7W/3L) | timsNP=0.87210 (+0.01491, P=1.00, 7W/0L, R1:7W/0L) | Fold0=0.88233 (-0.01222, P=0.00, 0W/5L, R1:0W/3L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_7unanim  dz>=0.3 r<= 5 n= 6          | ALL_396=0.87513 (+0.00379, P=0.87, 4W/2L, R1:4W/1L) | timsNP=0.86600 (+0.00881, P=0.98, 4W/0L, R1:4W/0L) | Fold0=0.89011 (-0.00444, P=0.00, 0W/2L, R1:0W/1L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  b_7unanim  dz>=0.6 r<= 5 n= 4          | ALL_396=0.87219 (+0.00084, P=0.56, 2W/2L, R1:2W/1L) | timsNP=0.86126 (+0.00407, P=0.86, 2W/0L, R1:2W/0L) | Fold0=0.89011 (-0.00444, P=0.00, 0W/2L, R1:0W/1L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+
+  --- Arm 'b' b_sanpier (4-neural + fused>0) (total eligible=71) ---
+    #01 [WIN ] val_tnp_0067  (timsNP) rk: 2-> 1 (c_rk= 2) fus=+3.517 minZ=+3.869 | ICE:+3.07 GL:+2.56 DM:+0.74 V10:+3.87 V9:+4.50 CP:+4.55 V11:+4.42
+    #02 [LOSS] val_f0np_0040 (fold0_np) rk: 1-> 2 (c_rk= 2) fus=+2.767 minZ=+2.550 | ICE:+2.82 GL:+2.58 DM:+2.24 V10:+2.63 V9:+2.55 CP:+3.28 V11:+3.23
+    #03 [neut] val_tnp_0103  (timsNP) rk:15->15 (c_rk= 3) fus=+2.373 minZ=+2.691 | ICE:+0.98 GL:+2.65 DM:-3.12 V10:+2.87 V9:+3.19 CP:+2.99 V11:+2.69
+    #04 [LOSS] val_f0np_0036 (fold0_np) rk: 1-> 2 (c_rk= 3) fus=+2.243 minZ=+1.791 | ICE:-- GL:-- DM:+2.70 V10:+5.10 V9:+5.10 CP:+1.79 V11:+2.34
+    #05 [neut] val_tnp_0089  (timsNP) rk: 3-> 3 (c_rk= 2) fus=+2.017 minZ=+0.239 | ICE:-- GL:+3.15 DM:+0.28 V10:+2.07 V9:+1.43 CP:+0.24 V11:+1.45
+    #06 [LOSS] val_f0s2_0053 (fold0_s2) rk: 1-> 2 (c_rk= 4) fus=+1.903 minZ=+2.810 | ICE:-- GL:-- DM:+3.80 V10:+4.90 V9:+4.59 CP:+2.89 V11:+2.81
+    #07 [LOSS] val_f0s2_0088 (fold0_s2) rk: 2-> 3 (c_rk= 3) fus=+1.817 minZ=+0.604 | ICE:+1.52 GL:+1.13 DM:+2.32 V10:+2.93 V9:+3.31 CP:+1.29 V11:+0.60
+    #08 [WIN ] val_tnp_0206  (timsNP) rk: 2-> 1 (c_rk= 2) fus=+1.795 minZ=+0.769 | ICE:+1.79 GL:+1.07 DM:+0.85 V10:+2.58 V9:+3.30 CP:+1.21 V11:+0.77
+    #09 [WIN ] val_tnp_0100  (timsNP) rk: 3-> 1 (c_rk= 3) fus=+1.574 minZ=+0.301 | ICE:-- GL:+2.57 DM:+0.03 V10:+1.55 V9:+1.40 CP:+0.30 V11:+0.48
+    #10 [LOSS] val_f0s2_0094 (fold0_s2) rk: 1-> 2 (c_rk= 6) fus=+1.520 minZ=+3.568 | ICE:-- GL:-- DM:+1.04 V10:+3.57 V9:+4.15 CP:+3.89 V11:+4.11
+    #11 [WIN ] val_tnp_0069  (timsNP) rk: 2-> 1 (c_rk= 2) fus=+1.394 minZ=+1.148 | ICE:+1.56 GL:+0.37 DM:+0.45 V10:+1.76 V9:+2.25 CP:+1.15 V11:+2.29
+    #12 [LOSS] val_f0np_0032 (fold0_np) rk: 2-> 3 (c_rk= 6) fus=+1.391 minZ=+0.081 | ICE:+0.35 GL:-0.59 DM:-0.78 V10:+3.91 V9:+3.59 CP:+2.26 V11:+0.08
+    #13 [LOSS] val_tnp_0007  (timsNP) rk: 2-> 3 (c_rk=10) fus=+1.347 minZ=+1.134 | ICE:-- GL:-- DM:+2.17 V10:+2.26 V9:+2.43 CP:+1.13 V11:+2.17
+    #14 [LOSS] val_f0np_0027 (fold0_np) rk: 1-> 2 (c_rk= 4) fus=+1.162 minZ=+0.128 | ICE:-0.22 GL:+0.00 DM:+0.35 V10:+3.40 V9:+4.00 CP:+0.13 V11:+0.69
+    #15 [LOSS] val_f0np_0024 (fold0_np) rk: 1-> 2 (c_rk= 5) fus=+1.138 minZ=+2.893 | ICE:-- GL:-- DM:-2.07 V10:+5.14 V9:+5.16 CP:+3.40 V11:+2.89
+    #16 [LOSS] val_f0np_0021 (fold0_np) rk: 1-> 2 (c_rk= 3) fus=+1.074 minZ=+1.409 | ICE:-- GL:-- DM:+0.42 V10:+3.32 V9:+3.11 CP:+2.28 V11:+1.41
+    #17 [LOSS] val_f0s2_0091 (fold0_s2) rk: 1-> 2 (c_rk= 4) fus=+1.045 minZ=+2.832 | ICE:-- GL:-- DM:+0.17 V10:+3.12 V9:+2.83 CP:+4.11 V11:+4.64
+    #18 [LOSS] val_f0s2_0062 (fold0_s2) rk: 1-> 2 (c_rk= 3) fus=+1.034 minZ=+0.206 | ICE:-0.09 GL:-0.16 DM:-0.22 V10:+3.76 V9:+1.98 CP:+0.54 V11:+0.21
+    #19 [LOSS] val_tnp_0159  (timsNP) rk: 2-> 3 (c_rk=12) fus=+0.931 minZ=+1.170 | ICE:-- GL:-- DM:+0.78 V10:+2.30 V9:+2.15 CP:+1.17 V11:+1.17
+    #20 [LOSS] val_tnp_0211  (timsNP) rk: 1-> 2 (c_rk= 8) fus=+0.916 minZ=+0.312 | ICE:-- GL:-- DM:-0.03 V10:+0.31 V9:+2.01 CP:+0.50 V11:+0.38
+    => Shown 20: 4W / 14L / 2 neut | Non-neutral precision = 22.2%
+
+  --- Arm 'b' b_6unanim (6/6 ICE+GL+V10+V9+CP+V11) (total eligible=21) ---
+    #01 [WIN ] val_tnp_0067  (timsNP) rk: 2-> 1 (c_rk= 2) fus=+3.517 minZ=+2.558 | ICE:+3.07 GL:+2.56 DM:+0.74 V10:+3.87 V9:+4.50 CP:+4.55 V11:+4.42
+    #02 [LOSS] val_f0np_0040 (fold0_np) rk: 1-> 2 (c_rk= 2) fus=+2.767 minZ=+2.550 | ICE:+2.82 GL:+2.58 DM:+2.24 V10:+2.63 V9:+2.55 CP:+3.28 V11:+3.23
+    #03 [neut] val_tnp_0103  (timsNP) rk:15->15 (c_rk= 3) fus=+2.373 minZ=+0.982 | ICE:+0.98 GL:+2.65 DM:-3.12 V10:+2.87 V9:+3.19 CP:+2.99 V11:+2.69
+    #04 [neut] val_tnp_0089  (timsNP) rk: 3-> 3 (c_rk= 2) fus=+2.017 minZ=+0.239 | ICE:-- GL:+3.15 DM:+0.28 V10:+2.07 V9:+1.43 CP:+0.24 V11:+1.45
+    #05 [LOSS] val_f0s2_0088 (fold0_s2) rk: 2-> 3 (c_rk= 3) fus=+1.817 minZ=+0.604 | ICE:+1.52 GL:+1.13 DM:+2.32 V10:+2.93 V9:+3.31 CP:+1.29 V11:+0.60
+    #06 [WIN ] val_tnp_0206  (timsNP) rk: 2-> 1 (c_rk= 2) fus=+1.795 minZ=+0.769 | ICE:+1.79 GL:+1.07 DM:+0.85 V10:+2.58 V9:+3.30 CP:+1.21 V11:+0.77
+    #07 [WIN ] val_tnp_0100  (timsNP) rk: 3-> 1 (c_rk= 3) fus=+1.574 minZ=+0.301 | ICE:-- GL:+2.57 DM:+0.03 V10:+1.55 V9:+1.40 CP:+0.30 V11:+0.48
+    #08 [WIN ] val_tnp_0069  (timsNP) rk: 2-> 1 (c_rk= 2) fus=+1.394 minZ=+0.365 | ICE:+1.56 GL:+0.37 DM:+0.45 V10:+1.76 V9:+2.25 CP:+1.15 V11:+2.29
+    #09 [LOSS] val_f0s2_0094 (fold0_s2) rk: 1-> 2 (c_rk= 5) fus=+1.253 minZ=+0.083 | ICE:+0.08 GL:+0.16 DM:+0.37 V10:+2.14 V9:+1.58 CP:+2.88 V11:+3.43
+    #10 [WIN ] val_tnp_0080  (timsNP) rk: 2-> 1 (c_rk= 2) fus=+0.911 minZ=+0.058 | ICE:+1.77 GL:+1.27 DM:-1.01 V10:+0.39 V9:+0.06 CP:+0.51 V11:+0.09
+    #11 [WIN ] val_tnp_0102  (timsNP) rk: 2-> 1 (c_rk= 2) fus=+0.834 minZ=+0.205 | ICE:+0.21 GL:+0.87 DM:-0.62 V10:+1.13 V9:+1.46 CP:+0.94 V11:+0.95
+    #12 [LOSS] val_f0np_0032 (fold0_np) rk: 2-> 3 (c_rk= 5) fus=+0.789 minZ=+0.086 | ICE:+0.70 GL:+1.33 DM:+0.27 V10:+0.09 V9:+0.35 CP:+1.99 V11:+0.35
+    #13 [LOSS] val_tnp_0200  (timsNP) rk: 1-> 2 (c_rk= 4) fus=+0.758 minZ=+0.103 | ICE:+0.10 GL:+1.20 DM:-1.31 V10:+0.48 V9:+0.41 CP:+2.02 V11:+1.06
+    #14 [WIN ] val_tnp_0203  (timsNP) rk: 2-> 1 (c_rk= 2) fus=+0.619 minZ=+0.098 | ICE:+1.19 GL:+0.25 DM:+0.43 V10:+0.62 V9:+0.10 CP:+0.76 V11:+0.45
+    #15 [LOSS] val_tnp_0072  (timsNP) rk: 2-> 3 (c_rk=10) fus=+0.601 minZ=+0.030 | ICE:+1.48 GL:+0.18 DM:-1.29 V10:+0.03 V9:+0.61 CP:+0.12 V11:+1.34
+    #16 [WIN ] val_tnp_0230  (timsNP) rk: 2-> 1 (c_rk= 2) fus=+0.566 minZ=+0.384 | ICE:+0.60 GL:+0.79 DM:+0.12 V10:+0.38 V9:+0.44 CP:+0.38 V11:+0.64
+    #17 [LOSS] val_tnp_0139  (timsNP) rk: 2-> 3 (c_rk= 8) fus=+0.513 minZ=+0.040 | ICE:+1.09 GL:+0.69 DM:+0.27 V10:+0.25 V9:+0.05 CP:+0.05 V11:+0.04
+    #18 [LOSS] val_tnp_0030  (timsNP) rk: 1-> 2 (c_rk= 8) fus=+0.301 minZ=+0.023 | ICE:+0.70 GL:-- DM:-0.84 V10:+0.05 V9:+0.02 CP:+0.16 V11:+0.22
+    #19 [WIN ] val_tnp_0084  (timsNP) rk: 2-> 1 (c_rk= 2) fus=+0.193 minZ=+0.022 | ICE:+0.43 GL:+0.02 DM:+0.04 V10:+0.17 V9:+0.28 CP:+0.10 V11:+0.05
+    #20 [LOSS] val_f0s2_0059 (fold0_s2) rk: 1-> 2 (c_rk= 3) fus=+0.160 minZ=+0.008 | ICE:+0.32 GL:+0.21 DM:+0.12 V10:+0.01 V9:+0.01 CP:+0.17 V11:+0.09
+    => Shown 20: 9W / 9L / 2 neut | Non-neutral precision = 50.0%
+
+  --- Arm 'b' b_7unanim (7/7 + 2-Fold DreaMS!) (total eligible=14) ---
+    #01 [WIN ] val_tnp_0067  (timsNP) rk: 2-> 1 (c_rk= 2) fus=+3.186 minZ=+0.739 | ICE:+3.07 GL:+2.56 DM:+0.74 V10:+3.87 V9:+4.50 CP:+4.55 V11:+4.42
+    #02 [LOSS] val_f0np_0040 (fold0_np) rk: 1-> 2 (c_rk= 2) fus=+2.705 minZ=+2.242 | ICE:+2.82 GL:+2.58 DM:+2.24 V10:+2.63 V9:+2.55 CP:+3.28 V11:+3.23
+    #03 [LOSS] val_f0s2_0088 (fold0_s2) rk: 2-> 3 (c_rk= 3) fus=+1.875 minZ=+0.604 | ICE:+1.52 GL:+1.13 DM:+2.32 V10:+2.93 V9:+3.31 CP:+1.29 V11:+0.60
+    #04 [neut] val_tnp_0089  (timsNP) rk: 3-> 3 (c_rk= 2) fus=+1.775 minZ=+0.239 | ICE:-- GL:+3.15 DM:+0.28 V10:+2.07 V9:+1.43 CP:+0.24 V11:+1.45
+    #05 [WIN ] val_tnp_0206  (timsNP) rk: 2-> 1 (c_rk= 2) fus=+1.681 minZ=+0.769 | ICE:+1.79 GL:+1.07 DM:+0.85 V10:+2.58 V9:+3.30 CP:+1.21 V11:+0.77
+    #06 [WIN ] val_tnp_0100  (timsNP) rk: 3-> 1 (c_rk= 3) fus=+1.360 minZ=+0.032 | ICE:-- GL:+2.57 DM:+0.03 V10:+1.55 V9:+1.40 CP:+0.30 V11:+0.48
+    #07 [WIN ] val_tnp_0069  (timsNP) rk: 2-> 1 (c_rk= 2) fus=+1.280 minZ=+0.365 | ICE:+1.56 GL:+0.37 DM:+0.45 V10:+1.76 V9:+2.25 CP:+1.15 V11:+2.29
+    #08 [LOSS] val_f0s2_0094 (fold0_s2) rk: 1-> 2 (c_rk= 5) fus=+1.146 minZ=+0.083 | ICE:+0.08 GL:+0.16 DM:+0.37 V10:+2.14 V9:+1.58 CP:+2.88 V11:+3.43
+    #09 [LOSS] val_f0np_0032 (fold0_np) rk: 2-> 3 (c_rk= 5) fus=+0.732 minZ=+0.086 | ICE:+0.70 GL:+1.33 DM:+0.27 V10:+0.09 V9:+0.35 CP:+1.99 V11:+0.35
+    #10 [WIN ] val_tnp_0203  (timsNP) rk: 2-> 1 (c_rk= 2) fus=+0.596 minZ=+0.098 | ICE:+1.19 GL:+0.25 DM:+0.43 V10:+0.62 V9:+0.10 CP:+0.76 V11:+0.45
+    #11 [WIN ] val_tnp_0230  (timsNP) rk: 2-> 1 (c_rk= 2) fus=+0.512 minZ=+0.118 | ICE:+0.60 GL:+0.79 DM:+0.12 V10:+0.38 V9:+0.44 CP:+0.38 V11:+0.64
+    #12 [LOSS] val_tnp_0139  (timsNP) rk: 2-> 3 (c_rk= 8) fus=+0.483 minZ=+0.040 | ICE:+1.09 GL:+0.69 DM:+0.27 V10:+0.25 V9:+0.05 CP:+0.05 V11:+0.04
+    #13 [WIN ] val_tnp_0084  (timsNP) rk: 2-> 1 (c_rk= 2) fus=+0.174 minZ=+0.022 | ICE:+0.43 GL:+0.02 DM:+0.04 V10:+0.17 V9:+0.28 CP:+0.10 V11:+0.05
+    #14 [LOSS] val_f0s2_0059 (fold0_s2) rk: 1-> 2 (c_rk= 3) fus=+0.156 minZ=+0.008 | ICE:+0.32 GL:+0.21 DM:+0.12 V10:+0.01 V9:+0.01 CP:+0.17 V11:+0.09
+    => Shown 14: 7W / 6L / 1 neut | Non-neutral precision = 53.8%
+
+[1C] ADDITIVE CHECK: CrossFM_Cos_R2-25 (KEEP1 locked) ON TOP OF V18-B & (b_6unanim_default_cap21):
+  CrossFM_noPosDM_lam=0.20 + ArmA5 (vs V18-B) | ALL_396=0.87128 (-0.00006, P=0.47, 5W/3L, R1:0W/0L) | timsNP=0.85682 (-0.00037, P=0.34, 4W/3L, R1:0W/0L) | Fold0=0.89500 (+0.00044, P=0.63, 1W/0L, R1:0W/0L) | NEG_76=0.78289 (+0.00088, P=0.61, 1W/0L, R1:0W/0L)
+  CrossFM_wPosDM_lam=0.20  + ArmA5 (vs V18-B) | ALL_396=0.87122 (-0.00012, P=0.42, 5W/4L, R1:0W/0L) | timsNP=0.85673 (-0.00047, P=0.28, 4W/4L, R1:0W/0L) | Fold0=0.89500 (+0.00044, P=0.63, 1W/0L, R1:0W/0L) | NEG_76=0.78289 (+0.00088, P=0.63, 1W/0L, R1:0W/0L)
+  CrossFM_noPosDM_lam=0.30 + ArmA5 (vs V18-B) | ALL_396=0.87121 (-0.00014, P=0.41, 5W/3L, R1:0W/0L) | timsNP=0.85680 (-0.00039, P=0.31, 4W/3L, R1:0W/0L) | Fold0=0.89484 (+0.00029, P=0.65, 1W/0L, R1:0W/0L) | NEG_76=0.78258 (+0.00056, P=0.62, 1W/0L, R1:0W/0L)
+  CrossFM_wPosDM_lam=0.30  + ArmA5 (vs V18-B) | ALL_396=0.87121 (-0.00014, P=0.40, 5W/3L, R1:0W/0L) | timsNP=0.85680 (-0.00039, P=0.32, 4W/3L, R1:0W/0L) | Fold0=0.89484 (+0.00029, P=0.62, 1W/0L, R1:0W/0L) | NEG_76=0.78258 (+0.00056, P=0.64, 1W/0L, R1:0W/0L)
+  CrossFM_noPosDM_lam=0.40 + ArmA5 (vs V18-B) | ALL_396=0.87112 (-0.00023, P=0.34, 4W/3L, R1:0W/0L) | timsNP=0.85678 (-0.00041, P=0.31, 3W/3L, R1:0W/0L) | Fold0=0.89463 (+0.00007, P=0.65, 1W/0L, R1:0W/0L) | NEG_76=0.78216 (+0.00015, P=0.63, 1W/0L, R1:0W/0L)
+  CrossFM_wPosDM_lam=0.40  + ArmA5 (vs V18-B) | ALL_396=0.87106 (-0.00028, P=0.29, 4W/5L, R1:0W/0L) | timsNP=0.85669 (-0.00050, P=0.25, 3W/5L, R1:0W/0L) | Fold0=0.89463 (+0.00007, P=0.64, 1W/0L, R1:0W/0L) | NEG_76=0.78216 (+0.00015, P=0.63, 1W/0L, R1:0W/0L)
+
+================================================================================
+CHECK 2: 477k COCONUT 2.0 WEAK-ONLY "OUTSIDE CHECK" (coltondowning CC0)
+================================================================================
+  [DL] coltondowning/natural-product-structure-library-full -> /content/val396_bench/coconut477k (3.1s)
+[COCONUT] structures=(476956, 15) cols=['coconut_id', 'smiles', 'inchikey14', 'exact_mass', 'formula', 'heavy_atoms', 'n_rings', 'clogp', 'tpsa', 'hbd', 'hba', 'rot_bonds', 'fraction_csp3', 'np_pathway', 'np_superclass']
+[COCONUT] mass_index=(44702, 3) cols=['mass_bucket_centi_da', 'row_start', 'row_end'] | morgan=(476956, 256) uint8 | maccs=(476956, 21) uint8
+[COCONUT] Detected cols: smiles=smiles | ik=inchikey14 | mass=exact_mass
+[VAL396] Missing from V66AG Top-25: 1 mols (timsNP=1, Fold0=0)
+  [COV] ALL_396        (n=396): in_477k=257 ( 64.9%) | in_5ppm=243 ( 61.4%) | in_10ppm=244 ( 61.6%) | med_cands@5ppm=26
+  [COV] timsNP_246     (n=246): in_477k=245 ( 99.6%) | in_5ppm=243 ( 98.8%) | in_10ppm=244 ( 99.2%) | med_cands@5ppm=37
+  [COV] Fold0_150      (n=150): in_477k= 12 (  8.0%) | in_5ppm=  0 (  0.0%) | in_10ppm=  0 (  0.0%) | med_cands@5ppm=15
+  [COV] MISSING_Top25  (n=  1): in_477k=  1 (100.0%) | in_5ppm=  1 (100.0%) | in_10ppm=  1 (100.0%) | med_cands@5ppm=223
+  [BIT ALIGN] Morgan2048: best_match=100.00% (bitorder=big, drop_first=False)
+  [BIT ALIGN] MACCS166  : best_match=100.00% (bitorder=big, drop_first=True)
+[COCONUT Stage-1 Head1 Pre-filter] Top-80 recall on eligible pools: 243/243 (100.0%) | Unique Stage-2 SMILES=9,865
+[COCONUT Stage-2 2-Fold DreaMS] Scored all 246 pools in 64.1s!
+  [OUTSIDE CHECK] ALL_timsNP_246 (Blind Outside Check): in_Top80=243/246 | MRR=0.5066 | R@1=79/246(32.1%) R@3=157/246(63.8%) R@5=180/246(73.2%) R@7=190/246(77.2%) R@10=201/246(81.7%)
+  [OUTSIDE CHECK] MISSING_from_Top25_13 (Real Rescues!): in_Top80=1/1 | MRR=0.0294 | R@1=0/1(0.0%) R@3=0/1(0.0%) R@5=0/1(0.0%) R@7=0/1(0.0%) R@10=0/1(0.0%)
+
+  [MISSING-FROM-TOP25 RESCUE DETAILS (13 mols)]
+    val_tnp_0044  (timsNP, pos=1) | COCO_rk=34 | true_cos=+0.655 | coco_top1=+0.698 vs V66_R1=+0.681 (diff=+0.016)
+
+  [END-TO-END CONFIDENCE-GATED COCONUT INJECTION INTO V18-B (0 ORACLE KNOWLEDGE!)]
+  COCO_Gate(p= 4,k=5,dm>=0.08,r1<=0.55) m= 0 | ALL_396=0.87135 (+0.00000, P=0.00, 0W/0L, R1:0W/0L) | timsNP=0.85719 (+0.00000, P=0.00, 0W/0L, R1:0W/0L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  COCO_Gate(p= 4,k=5,dm>=0.12,r1<=0.50) m= 0 | ALL_396=0.87135 (+0.00000, P=0.00, 0W/0L, R1:0W/0L) | timsNP=0.85719 (+0.00000, P=0.00, 0W/0L, R1:0W/0L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  COCO_Gate(p= 4,k=7,dm>=0.10,r1<=0.55) m= 0 | ALL_396=0.87135 (+0.00000, P=0.00, 0W/0L, R1:0W/0L) | timsNP=0.85719 (+0.00000, P=0.00, 0W/0L, R1:0W/0L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  COCO_Gate(p= 6,k=5,dm>=0.05,r1<=0.60) m= 0 | ALL_396=0.87135 (+0.00000, P=0.00, 0W/0L, R1:0W/0L) | timsNP=0.85719 (+0.00000, P=0.00, 0W/0L, R1:0W/0L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  COCO_Gate(p= 6,k=7,dm>=0.08,r1<=0.60) m= 0 | ALL_396=0.87135 (+0.00000, P=0.00, 0W/0L, R1:0W/0L) | timsNP=0.85719 (+0.00000, P=0.00, 0W/0L, R1:0W/0L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  COCO_Gate(p=10,k=7,dm>=0.05,r1<=0.65) m= 2 | ALL_396=0.87135 (+0.00000, P=0.00, 0W/0L, R1:0W/0L) | timsNP=0.85719 (+0.00000, P=0.00, 0W/0L, R1:0W/0L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  COCO_Gate(p= 4,k=5,dm>=0.05,r1<=0.45) m= 0 | ALL_396=0.87135 (+0.00000, P=0.00, 0W/0L, R1:0W/0L) | timsNP=0.85719 (+0.00000, P=0.00, 0W/0L, R1:0W/0L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  COCO_Gate(p=15,k=5,dm>=0.03,r1<=0.70) m=13 | ALL_396=0.87135 (+0.00000, P=0.00, 0W/0L, R1:0W/0L) | timsNP=0.85719 (+0.00000, P=0.00, 0W/0L, R1:0W/0L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+
+================================================================================
+CHECK 3: IN-TEST SPECTRAL NETWORKING PROTOTYPE (DreaMS 512-d + Mass Shifts)
+================================================================================
+  [ANALOG PROOF] cos>=0.65: pairs=1212 (same_mol= 0) | mean_true_Tani=0.202 (med=0.155) | bioShift_pairs=185 mean_Tani=0.340
+  [ANALOG PROOF] cos>=0.70: pairs= 705 (same_mol= 0) | mean_true_Tani=0.226 (med=0.167) | bioShift_pairs=138 mean_Tani=0.369
+  [ANALOG PROOF] cos>=0.75: pairs= 406 (same_mol= 0) | mean_true_Tani=0.254 (med=0.177) | bioShift_pairs= 98 mean_Tani=0.401
+  [ANALOG PROOF] cos>=0.80: pairs= 207 (same_mol= 0) | mean_true_Tani=0.296 (med=0.220) | bioShift_pairs= 58 mean_Tani=0.442
+  [ANALOG PROOF] cos>=0.85: pairs=  90 (same_mol= 0) | mean_true_Tani=0.373 (med=0.292) | bioShift_pairs= 35 mean_Tani=0.509
+
+  [IN-TEST SPECTRAL NETWORKING RERANKING (UNSUPERVISED, vs V18-B ANCHOR)]
+  SpecNet(t=0.70,bio=0,l=0.15,r1=0) c=234 | ALL_396=0.87130 (-0.00005, P=0.25, 1W/2L, R1:0W/0L) | timsNP=0.85708 (-0.00012, P=0.00, 0W/2L, R1:0W/0L) | NEG_76=0.78216 (+0.00015, P=0.63, 1W/0L, R1:0W/0L)
+  SpecNet(t=0.70,bio=0,l=0.25,r1=0) c=234 | ALL_396=0.87124 (-0.00011, P=0.00, 0W/2L, R1:0W/0L) | timsNP=0.85702 (-0.00017, P=0.00, 0W/2L, R1:0W/0L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  SpecNet(t=0.75,bio=0,l=0.20,r1=0) c=193 | ALL_396=0.87124 (-0.00010, P=0.00, 0W/3L, R1:0W/0L) | timsNP=0.85703 (-0.00016, P=0.00, 0W/3L, R1:0W/0L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  SpecNet(t=0.75,bio=0,l=0.35,r1=0) c=193 | ALL_396=0.87078 (-0.00056, P=0.00, 0W/6L, R1:0W/0L) | timsNP=0.85629 (-0.00091, P=0.00, 0W/6L, R1:0W/0L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  SpecNet(t=0.70,bio=1,l=0.25,r1=0) c=123 | ALL_396=0.87112 (-0.00023, P=0.00, 0W/3L, R1:0W/0L) | timsNP=0.85683 (-0.00037, P=0.00, 0W/3L, R1:0W/0L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  SpecNet(t=0.65,bio=1,l=0.30,r1=0) c=150 | ALL_396=0.87105 (-0.00030, P=0.00, 0W/4L, R1:0W/0L) | timsNP=0.85671 (-0.00048, P=0.00, 0W/4L, R1:0W/0L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  SpecNet(t=0.75,bio=0,l=0.30,r1=1) c=193 | ALL_396=0.87078 (-0.00056, P=0.08, 1W/7L, R1:0W/0L) | timsNP=0.85629 (-0.00090, P=0.07, 1W/7L, R1:0W/0L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  SpecNet(t=0.70,bio=1,l=0.30,r1=1) c=123 | ALL_396=0.87047 (-0.00088, P=0.00, 0W/6L, R1:0W/0L) | timsNP=0.85578 (-0.00142, P=0.00, 0W/6L, R1:0W/0L) | NEG_76=0.78202 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  SpecNet(t=0.80,bio=0,l=0.40,r1=1) c=139 | ALL_396=0.87032 (-0.00103, P=0.02, 1W/8L, R1:0W/0L) | timsNP=0.85554 (-0.00166, P=0.02, 1W/8L, R1:0W/0L) | NEG_76=0.78026 (-0.00175, P=0.00, 0W/2L, R1:0W/0L)
+
+[ALL 3 PHASE-2 CHECKS COMPLETE in 542.3s!]

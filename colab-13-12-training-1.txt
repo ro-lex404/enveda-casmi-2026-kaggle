@@ -1,0 +1,152 @@
+====================================================================================
+[SETUP] GLACIER Intensity-Head timsTOF/NP FT | mode=cv_zeroleak | seed=20261213
+        Device=cuda (NVIDIA L4) | AMP=torch.bfloat16
+        Ep=3 | specs/ep=18,000 | BS=24x2 | LR=3.0e-05 | L2SP=2.0e-04
+====================================================================================
+[RDKit] 2026.09.3
+[GL SHIM] pl_stubbed=True | stubbed_opt=['pygmtools', 'torchmetrics']
+[LOADED GLACIER] total_params=15,108,154 | notes=[]
+[INTENSITY HEAD] trainable=6,731,034 / 15,108,154 (44.6%) across 112 tensors
+
+====================================================================================
+STEP 1: GRADIENT FLOW SANITY CHECK
+====================================================================================
+[GRADIENT SANITY OK] 112/112 trainable tensors got finite non-zero grads | loss=0.3973 (ent=0.4478, cos=0.2796)
+
+====================================================================================
+STEP 2: LOAD CACHED ZERO-LEAK CORPUS (cv_zeroleak) + H1N1 POS FILTER
+====================================================================================
+[LOADED RAW PACK in 8.5s] total raw specs=139,815
+[GL CORPUS READY] specs=57,044 | uniq_mols=23,489 | NP=33,411 ENV=23,633 (prox=3,013, Na=2,647) | weighted_ENV=15.5%
+
+====================================================================================
+STEP 3: EXACT H1N1 + gl_runner.py VAL396 EVALUATOR + VANILLA BASELINE
+====================================================================================
+[VAL396 H1N1 READY] covered_mols=361 (timsNP=227, Fold0=134) | unique_jobs=15,838
+[VAL396 BACKBONE CACHED in 177.3s] 520 batches (every epoch eval = ~12s!)
+/usr/local/lib/python3.13/dist-packages/torch/nn/modules/transformer.py:533: UserWarning: The PyTorch API of nested tensors is in prototype stage and will change in the near future. We recommend specifying layout=torch.jagged when constructing a nested tensor, as this layout receives active development, has better operator coverage, and works with torch.compile. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/NestedTensorImpl.cpp:177.)
+  output = torch._nested_tensor_from_mask(
+[VANILLA GLACIER (34.8s)] timsNP=0.5329 | Fold0=0.1733
+
+====================================================================================
+STEP 4: FINE-TUNE GLACIER INTENSITY HEAD | mode=cv_zeroleak | Ep=3 | LR=3.0e-05 | L2SP=2.0e-04
+====================================================================================
+  [Ep 1/3 | step  10/375] loss=0.6576 (ent=0.6834 cos=0.5976) lr=2.95e-06 skip=0 (11s)
+  [Ep 1/3 | step  50/375] loss=0.6306 (ent=0.6545 cos=0.5749) lr=1.37e-05 skip=0 (54s)
+  [Ep 1/3 | step 100/375] loss=0.6143 (ent=0.6327 cos=0.5714) lr=2.71e-05 skip=0 (104s)
+  [Ep 1/3 | step 150/375] loss=0.5967 (ent=0.6130 cos=0.5587) lr=2.99e-05 skip=0 (149s)
+  [Ep 1/3 | step 200/375] loss=0.5886 (ent=0.6037 cos=0.5536) lr=2.95e-05 skip=0 (188s)
+  [Ep 1/3 | step 300/375] loss=0.5737 (ent=0.5878 cos=0.5409) lr=2.78e-05 skip=0 (259s)
+[Ep 1 EMA (22.0s)] SOLO: timsNP=0.4958 (-0.0371) F0=0.2208 || 50/50 BLEND: timsNP=0.5248 (-0.0081) F0=0.1746
+  >>> [NEW BEST SAVED] sel=0.5161 -> /content/drive/MyDrive/casmi26_glacier_tims/ckpts/best_glacier_tims_cv_zeroleak.pt (26.96 MB)
+  [Ep 2/3 | step  10/375] loss=0.5211 (ent=0.5358 cos=0.4869) lr=2.51e-05 skip=0 (6s)
+  [Ep 2/3 | step  50/375] loss=0.5384 (ent=0.5503 cos=0.5106) lr=2.37e-05 skip=0 (28s)
+  [Ep 2/3 | step 100/375] loss=0.5387 (ent=0.5508 cos=0.5106) lr=2.19e-05 skip=0 (56s)
+  [Ep 2/3 | step 150/375] loss=0.5382 (ent=0.5506 cos=0.5090) lr=1.99e-05 skip=0 (81s)
+  [Ep 2/3 | step 200/375] loss=0.5341 (ent=0.5468 cos=0.5044) lr=1.78e-05 skip=0 (106s)
+  [Ep 2/3 | step 300/375] loss=0.5335 (ent=0.5465 cos=0.5032) lr=1.37e-05 skip=0 (152s)
+[Ep 2 EMA (19.0s)] SOLO: timsNP=0.5027 (-0.0302) F0=0.2246 || 50/50 BLEND: timsNP=0.5326 (-0.0003) F0=0.1721
+  >>> [NEW BEST SAVED] sel=0.5236 -> /content/drive/MyDrive/casmi26_glacier_tims/ckpts/best_glacier_tims_cv_zeroleak.pt (26.96 MB)
+  [Ep 3/3 | step  10/375] loss=0.5219 (ent=0.5342 cos=0.4931) lr=9.87e-06 skip=0 (4s)
+  [Ep 3/3 | step  50/375] loss=0.5330 (ent=0.5460 cos=0.5026) lr=8.47e-06 skip=0 (20s)
+  [Ep 3/3 | step 100/375] loss=0.5317 (ent=0.5449 cos=0.5008) lr=6.89e-06 skip=0 (39s)
+  [Ep 3/3 | step 150/375] loss=0.5279 (ent=0.5410 cos=0.4974) lr=5.54e-06 skip=0 (58s)
+====================================================================================
+[SETUP] GLACIER Intensity-Head timsTOF/NP FT | mode=full_refit | seed=20261214
+        Device=cuda (NVIDIA L4) | AMP=torch.bfloat16
+        Ep=2 | specs/ep=18,000 | BS=24x2 | LR=2.0e-05 | L2SP=3.5e-04
+====================================================================================
+[RDKit] 2026.09.3
+[GL SHIM] pl_stubbed=True | stubbed_opt=['pygmtools', 'torchmetrics']
+[LOADED GLACIER] total_params=15,108,154 | notes=[]
+[INTENSITY HEAD] trainable=6,731,034 / 15,108,154 (44.6%) across 112 tensors
+
+====================================================================================
+STEP 1: GRADIENT FLOW SANITY CHECK
+====================================================================================
+[GRADIENT SANITY OK] 112/112 trainable tensors got finite non-zero grads | loss=0.4314 (ent=0.4720, cos=0.3365)
+
+====================================================================================
+STEP 2: LOAD CACHED ZERO-LEAK CORPUS (full_refit) + H1N1 POS FILTER
+====================================================================================
+[LOADED RAW PACK in 15.6s] total raw specs=139,941
+[GL CORPUS READY] specs=57,636 | uniq_mols=23,647 | NP=33,599 ENV=24,037 (prox=3,049, Na=2,621) | weighted_ENV=15.6%
+
+====================================================================================
+STEP 3: EXACT H1N1 + gl_runner.py VAL396 EVALUATOR + VANILLA BASELINE
+====================================================================================
+[VAL396 H1N1 READY] covered_mols=361 (timsNP=227, Fold0=134) | unique_jobs=15,838
+[VAL396 BACKBONE CACHED in 178.1s] 520 batches (every epoch eval = ~12s!)
+/usr/local/lib/python3.13/dist-packages/torch/nn/modules/transformer.py:533: UserWarning: The PyTorch API of nested tensors is in prototype stage and will change in the near future. We recommend specifying layout=torch.jagged when constructing a nested tensor, as this layout receives active development, has better operator coverage, and works with torch.compile. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/NestedTensorImpl.cpp:177.)
+  output = torch._nested_tensor_from_mask(
+[VANILLA GLACIER (35.1s)] timsNP=0.5329 | Fold0=0.1733
+
+====================================================================================
+STEP 4: FINE-TUNE GLACIER INTENSITY HEAD | mode=full_refit | Ep=2 | LR=2.0e-05 | L2SP=3.5e-04
+====================================================================================
+  [Ep 1/2 | step  10/375] loss=0.6377 (ent=0.6666 cos=0.5704) lr=2.93e-06 skip=0 (11s)
+  [Ep 1/2 | step  50/375] loss=0.6279 (ent=0.6515 cos=0.5728) lr=1.36e-05 skip=0 (54s)
+  [Ep 1/2 | step 100/375] loss=0.6109 (ent=0.6300 cos=0.5663) lr=1.99e-05 skip=0 (103s)
+  [Ep 1/2 | step 150/375] loss=0.5953 (ent=0.6118 cos=0.5566) lr=1.95e-05 skip=0 (146s)
+  [Ep 1/2 | step 200/375] loss=0.5892 (ent=0.6044 cos=0.5539) lr=1.85e-05 skip=0 (187s)
+  [Ep 1/2 | step 300/375] loss=0.5754 (ent=0.5896 cos=0.5424) lr=1.55e-05 skip=0 (259s)
+[Ep 1 EMA (21.7s)] SOLO: timsNP=0.4941 (-0.0388) F0=0.2153 || 50/50 BLEND: timsNP=0.5258 (-0.0071) F0=0.1748
+  >>> [NEW BEST SAVED] sel=0.5163 -> /content/drive/MyDrive/casmi26_glacier_tims/ckpts/best_glacier_tims_full_refit.pt (26.96 MB)
+  [Ep 2/2 | step  10/375] loss=0.5549 (ent=0.5666 cos=0.5277) lr=1.16e-05 skip=0 (6s)
+  [Ep 2/2 | step  50/375] loss=0.5506 (ent=0.5611 cos=0.5262) lr=9.98e-06 skip=0 (28s)
+  [Ep 2/2 | step 100/375] loss=0.5507 (ent=0.5616 cos=0.5254) lr=7.94e-06 skip=0 (55s)
+  [Ep 2/2 | step 150/375] loss=0.5453 (ent=0.5565 cos=0.5192) lr=6.07e-06 skip=0 (80s)
+  [Ep 2/2 | step 200/375] loss=0.5480 (ent=0.5595 cos=0.5212) lr=4.47e-06 skip=0 (105s)
+  [Ep 2/2 | step 300/375] loss=0.5449 (ent=0.5566 cos=0.5176) lr=2.38e-06 skip=0 (151s)
+[Ep 2 EMA (19.4s)] SOLO: timsNP=0.5063 (-0.0266) F0=0.2246 || 50/50 BLEND: timsNP=0.5316 (-0.0012) F0=0.1753
+  >>> [NEW BEST SAVED] sel=0.5241 -> /content/drive/MyDrive/casmi26_glacier_tims/ckpts/best_glacier_tims_full_refit.pt (26.96 MB)
+[WROTE] /content/drive/MyDrive/casmi26_glacier_tims/ckpts/gl_runner_multi.py (13044 B)
+[KAGGLE CREATE] rc=0 | Starting upload for file gl_runner_multi.py
+Error while trying to load upload info: KaggleObject.from_dict() got an unexpected keyword argument 'token'
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+
+  0%|          | 0.00/12.7k [00:00<?, ?B/s]
+100%|██████████| 12.7k/12.7k [00:00<00:00, 16.4kB/s]
+Upload successful: gl_runner_multi.py (13KB)
+Starting upload for file best_glacier_tims_cv_zeroleak.pt
+Error while trying to load upload info: KaggleObject.from_dict() got an unexpected keyword argument 'token'
+
+  0%|          | 0.00/25.7M [00:00<?, ?B/s]
+  3%|▎         | 864k/25.7M [00:00<00:13, 1.90MB/s]
+  4%|▍         | 1.08M/25.7M [00:00<00:16, 1.55MB/s]
+  5%|▌         | 1.39M/25.7M [00:00<00:17, 1.46MB/s]
+  8%|▊         | 1.95M/25.7M [00:01<00:12, 1.95MB/s]
+ 13%|█▎        | 3.36M/25.7M [00:01<00:05, 4.27MB/s]
+ 15%|█▌        | 3.98M/25.7M [00:01<00:05, 4.16MB/s]
+ 23%|██▎       | 5.83M/25.7M [00:01<00:03, 6.05MB/s]
+ 38%|███▊      | 9.66M/25.7M [00:01<00:01, 12.6MB/s]
+ 44%|████▍     | 11.4M/25.7M [00:01<00:01, 10.3MB/s]
+ 71%|███████   | 18.2M/25.7M [00:02<00:00, 19.3MB/s]
+ 88%|████████▊ | 22.5M/25.7M [00:02<00:00, 21.5MB/s]
+ 99%|█████████▉| 25.6M/25.7M [00:02<00:00, 19.4MB/s]
+100%|██████████| 25.7M/25.7M [00:03<00:00, 8.10MB/s]
+Upload successful: best_glacier_tims_cv_zeroleak.pt (26MB)
+Starting upload for file best_glacier_tims_full_refit.pt
+Error while trying to load upload info: KaggleObject.from_dict() got an unexpected keyword argument 'token'
+
+  0%|          | 0.00/25.7M [00:00<?, ?B/s]
+  3%|▎         | 864k/25.7M [00:00<00:14, 1.81MB/s]
+  4%|▍         | 1.08M/25.7M [00:00<00:17, 1.51MB/s]
+  5%|▌         | 1.33M/25.7M [00:00<00:19, 1.31MB/s]
+  6%|▋         | 1.64M/25.7M [00:01<00:18, 1.40MB/s]
+ 11%|█         | 2.84M/25.7M [00:01<00:07, 3.38MB/s]
+ 15%|█▌        | 3.86M/25.7M [00:01<00:05, 4.14MB/s]
+ 28%|██▊       | 7.22M/25.7M [00:01<00:01, 10.3MB/s]
+ 34%|███▍      | 8.69M/25.7M [00:01<00:01, 9.62MB/s]
+ 46%|████▌     | 11.8M/25.7M [00:01<00:01, 14.0MB/s]
+ 54%|█████▎    | 13.8M/25.7M [00:01<00:00, 15.2MB/s]
+ 65%|██████▍   | 16.6M/25.7M [00:02<00:00, 17.4MB/s]
+ 76%|███████▌  | 19.6M/25.7M [00:02<00:00, 19.9MB/s]
+ 84%|████████▍ | 21.7M/25.7M [00:02<00:00, 20.1MB/s]
+ 96%|█████████▌| 24.6M/25.7M [00:02<00:00, 20.8MB/s]
+100%|██████████| 25.7M/25.7M [00:03<00:00, 8.29MB/s]
+Upload successful: best_glacier_tims_full_refit.pt (26MB)
+Your private Dataset is being created. Please check progress at https://www.kaggle.com/datasets/rohanalexbimal/casmi26-glacier-tims-v1
+
+
+[GLACIER TIMS FT DONE in 14.4m!]

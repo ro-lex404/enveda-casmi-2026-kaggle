@@ -1,0 +1,248 @@
+Mounted at /content/drive
+================================================================================
+[SETUP] DreaMS v2 BALANCED NP FT | Ep=4 | Seed=20261211 | GPU=NVIDIA L4 (22.0GB) | BS=96x3
+================================================================================
+[COPIED PACK in 21.6s] /content/dreams_v2_work/dreams_v2_pack_cv_zeroleak_v1.pt
+[REBALANCED WEIGHTS] Enveda-180 share: 87.0% -> 27.3% | NP/GNPS/MassBank: 72.7% | NEG share: 43.8%
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Dataset URL: https://www.kaggle.com/datasets/rohanalexbimal/casmi26-offline-val396-cache-v1
+License(s): CC0-1.0
+Downloading casmi26-offline-val396-cache-v1.zip to /content/dreams_v2_work/val396_cache
+100%|██████████| 5.63M/5.63M [00:01<00:00, 3.66MB/s]
+
+[LOADED INIT CKPT] /content/drive/MyDrive/casmi26_dreams_v2/ckpts/best_dreams_v2_cv_zeroleak_s20261209.pt (g_gate=0.720)
+  [BalFT Ep 1/4] Starting 1666 opt steps (5000 micro-batches, BS=96x3)...
+  [BalFT Ep 1/4 |   10/1666] tot=1.1890 (cos=0.251 gNCE=0.138 hNCE=0.545) | 19s
+  [BalFT Ep 1/4 |  100/1666] tot=1.1935 (cos=0.251 gNCE=0.143 hNCE=0.547) | 138s
+  [BalFT Ep 1/4 |  200/1666] tot=1.1963 (cos=0.251 gNCE=0.143 hNCE=0.549) | 271s
+  [BalFT Ep 1/4 |  300/1666] tot=1.1998 (cos=0.251 gNCE=0.142 hNCE=0.555) | 404s
+  [BalFT Ep 1/4 |  400/1666] tot=1.2026 (cos=0.251 gNCE=0.143 hNCE=0.558) | 538s
+  [BalFT Ep 1/4 |  500/1666] tot=1.2045 (cos=0.251 gNCE=0.142 hNCE=0.560) | 671s
+  [BalFT Ep 1/4 |  600/1666] tot=1.2076 (cos=0.251 gNCE=0.142 hNCE=0.564) | 805s
+  [BalFT Ep 1/4 |  700/1666] tot=1.2100 (cos=0.251 gNCE=0.143 hNCE=0.566) | 938s
+  [BalFT Ep 1/4 |  800/1666] tot=1.2108 (cos=0.251 gNCE=0.142 hNCE=0.568) | 1071s
+  [BalFT Ep 1/4 |  900/1666] tot=1.2124 (cos=0.251 gNCE=0.143 hNCE=0.570) | 1204s
+  [BalFT Ep 1/4 | 1000/1666] tot=1.2122 (cos=0.251 gNCE=0.142 hNCE=0.570) | 1337s
+  [BalFT Ep 1/4 | 1100/1666] tot=1.2113 (cos=0.251 gNCE=0.141 hNCE=0.570) | 1470s
+  [BalFT Ep 1/4 | 1200/1666] tot=1.2105 (cos=0.251 gNCE=0.141 hNCE=0.570) | 1604s
+  [BalFT Ep 1/4 | 1300/1666] tot=1.2097 (cos=0.251 gNCE=0.140 hNCE=0.569) | 1737s
+  [BalFT Ep 1/4 | 1400/1666] tot=1.2087 (cos=0.251 gNCE=0.140 hNCE=0.569) | 1870s
+  [BalFT Ep 1/4 | 1500/1666] tot=1.2066 (cos=0.251 gNCE=0.139 hNCE=0.567) | 2004s
+  [BalFT Ep 1/4 | 1600/1666] tot=1.2045 (cos=0.251 gNCE=0.138 hNCE=0.566) | 2138s
+[BalFT Ep 1 EMA] (73.9s | g_gate=0.728)
+  cv_1000 SOLO Comb: ALL=0.6215 | timsNP=0.5435 | F0pos=0.6779 | F0neg=0.6163 (Cos=0.6155, F0neg_cos=0.6179)
+  val396  v2 SOLO  : ALL=0.2610 | timsNP=0.2889 | Fold0=0.2142 | NEG=0.2461
+  val396  v1+v2 50%: ALL=0.2863 | timsNP=0.3316 | Fold0=0.2104 | NEG=0.2502 (v1 solo: ALL=0.2858 timsNP=0.3265 NEG=0.2372)
+==> BalFT Ep 1 done in 38.4m | sel=0.5072 (best=-1.0000)
+  >>> [SAVED BEST] /content/drive/MyDrive/casmi26_dreams_v2/ckpts/best_dreams_v2_balanced_np_cv.pt (337.8 MB)
+  [BalFT Ep 2/4] Starting 1666 opt steps (5000 micro-batches, BS=96x3)...
+  [BalFT Ep 2/4 |   10/1666] tot=1.1620 (cos=0.249 gNCE=0.122 hNCE=0.533) | 13s
+  [BalFT Ep 2/4 |  100/1666] tot=1.1429 (cos=0.249 gNCE=0.116 hNCE=0.517) | 133s
+  [BalFT Ep 2/4 |  200/1666] tot=1.1466 (cos=0.248 gNCE=0.117 hNCE=0.521) | 266s
+  [BalFT Ep 2/4 |  300/1666] tot=1.1458 (cos=0.248 gNCE=0.115 hNCE=0.522) | 399s
+  [BalFT Ep 2/4 |  400/1666] tot=1.1450 (cos=0.248 gNCE=0.116 hNCE=0.520) | 532s
+  [BalFT Ep 2/4 |  500/1666] tot=1.1416 (cos=0.248 gNCE=0.114 hNCE=0.518) | 665s
+  [BalFT Ep 2/4 |  600/1666] tot=1.1393 (cos=0.248 gNCE=0.113 hNCE=0.517) | 798s
+  [BalFT Ep 2/4 |  700/1666] tot=1.1372 (cos=0.248 gNCE=0.112 hNCE=0.514) | 932s
+  [BalFT Ep 2/4 |  800/1666] tot=1.1351 (cos=0.248 gNCE=0.111 hNCE=0.513) | 1065s
+  [BalFT Ep 2/4 |  900/1666] tot=1.1332 (cos=0.248 gNCE=0.111 hNCE=0.511) | 1198s
+  [BalFT Ep 2/4 | 1000/1666] tot=1.1309 (cos=0.248 gNCE=0.110 hNCE=0.509) | 1331s
+  [BalFT Ep 2/4 | 1100/1666] tot=1.1291 (cos=0.248 gNCE=0.110 hNCE=0.508) | 1464s
+  [BalFT Ep 2/4 | 1200/1666] tot=1.1275 (cos=0.248 gNCE=0.109 hNCE=0.507) | 1598s
+  [BalFT Ep 2/4 | 1300/1666] tot=1.1261 (cos=0.248 gNCE=0.108 hNCE=0.506) | 1731s
+  [BalFT Ep 2/4 | 1400/1666] tot=1.1249 (cos=0.248 gNCE=0.108 hNCE=0.505) | 1864s
+  [BalFT Ep 2/4 | 1500/1666] tot=1.1230 (cos=0.248 gNCE=0.107 hNCE=0.504) | 1998s
+  [BalFT Ep 2/4 | 1600/1666] tot=1.1212 (cos=0.248 gNCE=0.106 hNCE=0.503) | 2131s
+[BalFT Ep 2 EMA] (7.6s | g_gate=0.733)
+  cv_1000 SOLO Comb: ALL=0.6419 | timsNP=0.5790 | F0pos=0.6880 | F0neg=0.6371 (Cos=0.6410, F0neg_cos=0.6447)
+  val396  v2 SOLO  : ALL=0.2805 | timsNP=0.3121 | Fold0=0.2275 | NEG=0.2552
+  val396  v1+v2 50%: ALL=0.2943 | timsNP=0.3459 | Fold0=0.2080 | NEG=0.2461 (v1 solo: ALL=0.2858 timsNP=0.3265 NEG=0.2372)
+==> BalFT Ep 2 done in 37.1m | sel=0.5287 (best=0.5072)
+  >>> [SAVED BEST] /content/drive/MyDrive/casmi26_dreams_v2/ckpts/best_dreams_v2_balanced_np_cv.pt (337.8 MB)
+  [BalFT Ep 3/4] Starting 1666 opt steps (5000 micro-batches, BS=96x3)...
+  [BalFT Ep 3/4 |   10/1666] tot=1.0654 (cos=0.244 gNCE=0.078 hNCE=0.471) | 13s
+  [BalFT Ep 3/4 |  100/1666] tot=1.0555 (cos=0.246 gNCE=0.086 hNCE=0.448) | 133s
+  [BalFT Ep 3/4 |  200/1666] tot=1.0578 (cos=0.245 gNCE=0.087 hNCE=0.451) | 267s
+  [BalFT Ep 3/4 |  300/1666] tot=1.0596 (cos=0.245 gNCE=0.088 hNCE=0.451) | 400s
+  [BalFT Ep 3/4 |  400/1666] tot=1.0604 (cos=0.245 gNCE=0.088 hNCE=0.452) | 533s
+  [BalFT Ep 3/4 |  500/1666] tot=1.0598 (cos=0.245 gNCE=0.088 hNCE=0.452) | 667s
+  [BalFT Ep 3/4 |  600/1666] tot=1.0576 (cos=0.245 gNCE=0.087 hNCE=0.450) | 800s
+  [BalFT Ep 3/4 |  700/1666] tot=1.0572 (cos=0.245 gNCE=0.087 hNCE=0.450) | 933s
+  [BalFT Ep 3/4 |  800/1666] tot=1.0563 (cos=0.245 gNCE=0.086 hNCE=0.449) | 1066s
+  [BalFT Ep 3/4 |  900/1666] tot=1.0543 (cos=0.245 gNCE=0.085 hNCE=0.448) | 1199s
+  [BalFT Ep 3/4 | 1000/1666] tot=1.0535 (cos=0.245 gNCE=0.085 hNCE=0.447) | 1332s
+  [BalFT Ep 3/4 | 1100/1666] tot=1.0512 (cos=0.245 gNCE=0.085 hNCE=0.445) | 1465s
+  [BalFT Ep 3/4 | 1200/1666] tot=1.0498 (cos=0.245 gNCE=0.084 hNCE=0.444) | 1598s
+  [BalFT Ep 3/4 | 1300/1666] tot=1.0487 (cos=0.245 gNCE=0.084 hNCE=0.443) | 1731s
+  [BalFT Ep 3/4 | 1400/1666] tot=1.0478 (cos=0.245 gNCE=0.084 hNCE=0.442) | 1864s
+  [BalFT Ep 3/4 | 1500/1666] tot=1.0460 (cos=0.245 gNCE=0.083 hNCE=0.441) | 1997s
+  [BalFT Ep 3/4 | 1600/1666] tot=1.0441 (cos=0.245 gNCE=0.083 hNCE=0.439) | 2130s
+[BalFT Ep 3 EMA] (7.4s | g_gate=0.734)
+  cv_1000 SOLO Comb: ALL=0.6491 | timsNP=0.5883 | F0pos=0.6941 | F0neg=0.6440 (Cos=0.6411, F0neg_cos=0.6493)
+  val396  v2 SOLO  : ALL=0.2861 | timsNP=0.3194 | Fold0=0.2305 | NEG=0.2870
+  val396  v1+v2 50%: ALL=0.2937 | timsNP=0.3415 | Fold0=0.2136 | NEG=0.2552 (v1 solo: ALL=0.2858 timsNP=0.3265 NEG=0.2372)
+==> BalFT Ep 3 done in 37.1m | sel=0.5334 (best=0.5287)
+  >>> [SAVED BEST] /content/drive/MyDrive/casmi26_dreams_v2/ckpts/best_dreams_v2_balanced_np_cv.pt (337.8 MB)
+  [BalFT Ep 4/4] Starting 1666 opt steps (5000 micro-batches, BS=96x3)...
+  [BalFT Ep 4/4 |   10/1666] tot=1.0330 (cos=0.242 gNCE=0.075 hNCE=0.441) | 13s
+  [BalFT Ep 4/4 |  100/1666] tot=1.0068 (cos=0.243 gNCE=0.075 hNCE=0.407) | 133s
+  [BalFT Ep 4/4 |  200/1666] tot=1.0051 (cos=0.244 gNCE=0.073 hNCE=0.404) | 266s
+  [BalFT Ep 4/4 |  300/1666] tot=1.0035 (cos=0.244 gNCE=0.072 hNCE=0.403) | 399s
+  [BalFT Ep 4/4 |  400/1666] tot=1.0030 (cos=0.244 gNCE=0.072 hNCE=0.403) | 532s
+  [BalFT Ep 4/4 |  500/1666] tot=1.0024 (cos=0.244 gNCE=0.072 hNCE=0.403) | 665s
+  [BalFT Ep 4/4 |  600/1666] tot=1.0015 (cos=0.244 gNCE=0.071 hNCE=0.402) | 798s
+  [BalFT Ep 4/4 |  700/1666] tot=1.0019 (cos=0.243 gNCE=0.071 hNCE=0.402) | 931s
+  [BalFT Ep 4/4 |  800/1666] tot=1.0017 (cos=0.244 gNCE=0.071 hNCE=0.402) | 1064s
+  [BalFT Ep 4/4 |  900/1666] tot=1.0007 (cos=0.244 gNCE=0.071 hNCE=0.401) | 1197s
+  [BalFT Ep 4/4 | 1000/1666] tot=1.0004 (cos=0.244 gNCE=0.071 hNCE=0.401) | 1331s
+  [BalFT Ep 4/4 | 1100/1666] tot=0.9999 (cos=0.244 gNCE=0.071 hNCE=0.400) | 1464s
+  [BalFT Ep 4/4 | 1200/1666] tot=0.9996 (cos=0.244 gNCE=0.071 hNCE=0.400) | 1598s
+  [BalFT Ep 4/4 | 1300/1666] tot=0.9991 (cos=0.244 gNCE=0.070 hNCE=0.400) | 1731s
+  [BalFT Ep 4/4 | 1400/1666] tot=0.9989 (cos=0.244 gNCE=0.070 hNCE=0.400) | 1864s
+  [BalFT Ep 4/4 | 1500/1666] tot=0.9981 (cos=0.244 gNCE=0.070 hNCE=0.399) | 1998s
+  [BalFT Ep 4/4 | 1600/1666] tot=0.9980 (cos=0.243 gNCE=0.070 hNCE=0.399) | 2131s
+[BalFT Ep 4 EMA] (7.7s | g_gate=0.735)
+  cv_1000 SOLO Comb: ALL=0.6551 | timsNP=0.5778 | F0pos=0.7083 | F0neg=0.6533 (Cos=0.6412, F0neg_cos=0.6402)
+  val396  v2 SOLO  : ALL=0.2796 | timsNP=0.3106 | Fold0=0.2277 | NEG=0.2714
+  val396  v1+v2 50%: ALL=0.2954 | timsNP=0.3432 | Fold0=0.2153 | NEG=0.2572 (v1 solo: ALL=0.2858 timsNP=0.3265 NEG=0.2372)
+==> BalFT Ep 4 done in 37.1m | sel=0.5347 (best=0.5334)
+  >>> [SAVED BEST] /content/drive/MyDrive/casmi26_dreams_v2/ckpts/best_dreams_v2_balanced_np_cv.pt (337.8 MB)
+[STRICT RELOAD OK] /content/drive/MyDrive/casmi26_dreams_v2/ckpts/best_dreams_v2_balanced_np_cv.pt | best_sel=0.5347
+[KAGGLE CREATE] rc=0 | Starting upload for file dreams_v2_infer.py
+Error while trying to load upload info: KaggleObject.from_dict() got an unexpected keyword argument 'token'
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Upload successful: dreams_v2_infer.py (35KB)
+Starting upload for file best_dreams_v2_balanced_np_cv.pt
+Error while trying to load upload info: KaggleObject.from_dict() got an unexpected keyword argument 'token'
+Upload successful: best_dreams_v2_balanced_np_cv.pt (322MB)
+Your private Dataset is being created. Please check progress at https://www.kaggle.com/datasets/rohanalexbimal/casmi26-dreams-v2 | 0%|          | 0.00/35.1k [00:00<?, ?B/s]
+100%|██████████| 35.1k/35.1k [00:00<00:00, 43.2kB/s]
+
+  0%|          | 0.00/322M [00:00<?, ?B/s]
+  0%|          | 1.03M/322M [00:00<04:39, 1.20MB/s]
+  0%|          | 1.33M/322M [00:01<04:53, 1.14MB/s]
+  1%|          | 1.64M/322M [00:01<04:30, 1.24MB/s]
+  1%|          | 2.62M/322M [00:01<02:35, 2.15MB/s]
+  1%|          | 3.50M/322M [00:01<01:51, 3.01MB/s]
+  2%|▏         | 6.08M/322M [00:01<00:55, 5.94MB/s]
+  3%|▎         | 9.84M/322M [00:02<00:28, 11.4MB/s]
+  4%|▎         | 11.5M/322M [00:02<00:28, 11.6MB/s]
+  4%|▍         | 14.0M/322M [00:02<00:22, 14.5MB/s]
+  5%|▍         | 15.8M/322M [00:02<00:20, 15.4MB/s]
+  6%|▌         | 18.1M/322M [00:02<00:18, 17.2MB/s]
+  6%|▋         | 20.6M/322M [00:02<00:17, 18.5MB/s]
+  7%|▋         | 23.0M/322M [00:02<00:16, 18.8MB/s]
+  8%|▊         | 25.8M/322M [00:02<00:15, 20.7MB/s]
+  9%|▉         | 28.3M/322M [00:03<00:14, 21.2MB/s]
+  9%|▉         | 30.6M/322M [00:03<00:15, 20.3MB/s]
+ 10%|█         | 33.2M/322M [00:03<00:14, 21.5MB/s]
+ 11%|█         | 35.8M/322M [00:03<00:13, 21.5MB/s]
+ 12%|█▏        | 37.9M/322M [00:03<00:13, 21.6MB/s]
+ 13%|█▎        | 40.3M/322M [00:03<00:13, 22.2MB/s]
+ 13%|█▎        | 42.4M/322M [00:03<00:13, 22.3MB/s]
+ 14%|█▍        | 44.7M/322M [00:03<00:13, 20.8MB/s]
+ 15%|█▍        | 47.4M/322M [00:03<00:13, 21.9MB/s]
+ 15%|█▌        | 49.8M/322M [00:04<00:13, 21.1MB/s]
+ 16%|█▌        | 52.3M/322M [00:04<00:13, 20.8MB/s]
+ 17%|█▋        | 54.9M/322M [00:04<00:12, 22.3MB/s]
+ 18%|█▊        | 57.0M/322M [00:04<00:12, 22.3MB/s]
+ 18%|█▊        | 59.2M/322M [00:04<00:12, 22.3MB/s]
+ 19%|█▉        | 61.5M/322M [00:04<00:12, 21.3MB/s]
+ 20%|█▉        | 64.2M/322M [00:04<00:12, 21.2MB/s]
+ 21%|██        | 66.8M/322M [00:04<00:12, 21.8MB/s]
+ 22%|██▏       | 69.5M/322M [00:05<00:11, 22.4MB/s]
+ 22%|██▏       | 71.7M/322M [00:05<00:11, 22.5MB/s]
+ 23%|██▎       | 74.3M/322M [00:05<00:12, 21.4MB/s]
+ 24%|██▍       | 76.8M/322M [00:05<00:11, 21.8MB/s]
+ 25%|██▍       | 79.3M/322M [00:05<00:12, 21.0MB/s]
+ 25%|██▌       | 82.0M/322M [00:05<00:11, 22.1MB/s]
+ 26%|██▌       | 84.5M/322M [00:05<00:11, 22.3MB/s]
+ 27%|██▋       | 86.6M/322M [00:05<00:11, 21.6MB/s]
+ 28%|██▊       | 88.9M/322M [00:05<00:11, 22.1MB/s]
+ 28%|██▊       | 91.3M/322M [00:06<00:11, 21.7MB/s]
+ 29%|██▉       | 93.8M/322M [00:06<00:11, 20.8MB/s]
+ 30%|███       | 97.1M/322M [00:06<00:11, 21.3MB/s]
+ 31%|███       | 99.7M/322M [00:06<00:10, 22.4MB/s]
+ 32%|███▏      | 102M/322M [00:06<00:10, 22.4MB/s] 
+ 32%|███▏      | 104M/322M [00:06<00:10, 22.5MB/s]
+ 33%|███▎      | 106M/322M [00:06<00:10, 22.5MB/s]
+ 34%|███▎      | 108M/322M [00:06<00:10, 20.8MB/s]
+ 34%|███▍      | 111M/322M [00:07<00:10, 22.0MB/s]
+ 35%|███▌      | 113M/322M [00:07<00:09, 22.2MB/s]
+ 36%|███▌      | 115M/322M [00:07<00:09, 22.2MB/s]
+ 36%|███▋      | 117M/322M [00:07<00:09, 22.0MB/s]
+ 37%|███▋      | 120M/322M [00:07<00:10, 20.6MB/s]
+ 38%|███▊      | 122M/322M [00:07<00:09, 22.1MB/s]
+ 39%|███▊      | 124M/322M [00:07<00:09, 22.1MB/s]
+ 39%|███▉      | 127M/322M [00:07<00:09, 21.6MB/s]
+ 40%|████      | 129M/322M [00:07<00:09, 21.5MB/s]
+ 41%|████      | 132M/322M [00:08<00:09, 20.8MB/s]
+ 42%|████▏     | 134M/322M [00:08<00:08, 22.3MB/s]
+ 42%|████▏     | 136M/322M [00:08<00:08, 22.3MB/s]
+ 43%|████▎     | 139M/322M [00:08<00:09, 20.9MB/s]
+ 44%|████▍     | 141M/322M [00:08<00:08, 21.9MB/s]
+ 45%|████▍     | 144M/322M [00:08<00:08, 21.6MB/s]
+ 45%|████▌     | 146M/322M [00:08<00:08, 21.8MB/s]
+ 46%|████▌     | 148M/322M [00:08<00:09, 19.4MB/s]
+ 47%|████▋     | 150M/322M [00:09<00:10, 17.2MB/s]
+ 47%|████▋     | 153M/322M [00:09<00:10, 17.0MB/s]
+ 48%|████▊     | 156M/322M [00:09<00:09, 18.3MB/s]
+ 50%|████▉     | 160M/322M [00:09<00:08, 19.7MB/s]
+ 51%|█████     | 164M/322M [00:09<00:07, 20.8MB/s]
+ 52%|█████▏    | 168M/322M [00:09<00:07, 21.0MB/s]
+ 53%|█████▎    | 172M/322M [00:10<00:07, 21.2MB/s]
+ 55%|█████▍    | 176M/322M [00:10<00:07, 21.7MB/s]
+ 55%|█████▌    | 178M/322M [00:10<00:08, 17.7MB/s]
+ 56%|█████▋    | 181M/322M [00:10<00:08, 18.0MB/s]
+ 57%|█████▋    | 184M/322M [00:10<00:07, 19.2MB/s]
+ 58%|█████▊    | 187M/322M [00:10<00:07, 19.3MB/s]
+ 59%|█████▊    | 189M/322M [00:11<00:07, 19.3MB/s]
+ 59%|█████▉    | 192M/322M [00:11<00:07, 19.4MB/s]
+ 60%|██████    | 194M/322M [00:11<00:06, 20.4MB/s]
+ 61%|██████    | 197M/322M [00:11<00:06, 20.1MB/s]
+ 62%|██████▏   | 199M/322M [00:11<00:06, 20.0MB/s]
+ 63%|██████▎   | 202M/322M [00:11<00:06, 20.9MB/s]
+ 63%|██████▎   | 204M/322M [00:11<00:06, 20.5MB/s]
+ 64%|██████▍   | 207M/322M [00:11<00:06, 20.1MB/s]
+ 65%|██████▍   | 209M/322M [00:12<00:05, 20.0MB/s]
+ 66%|██████▌   | 212M/322M [00:12<00:05, 21.1MB/s]
+ 66%|██████▋   | 214M/322M [00:12<00:05, 20.4MB/s]
+ 67%|██████▋   | 217M/322M [00:12<00:05, 20.2MB/s]
+ 68%|██████▊   | 219M/322M [00:12<00:05, 21.1MB/s]
+ 69%|██████▉   | 222M/322M [00:12<00:05, 20.5MB/s]
+ 70%|██████▉   | 224M/322M [00:12<00:05, 18.7MB/s]
+ 71%|███████   | 227M/322M [00:13<00:05, 18.7MB/s]
+ 71%|███████▏  | 230M/322M [00:13<00:04, 20.4MB/s]
+ 72%|███████▏  | 233M/322M [00:13<00:04, 20.8MB/s]
+ 73%|███████▎  | 236M/322M [00:13<00:04, 21.0MB/s]
+ 74%|███████▍  | 239M/322M [00:13<00:04, 20.8MB/s]
+ 75%|███████▌  | 242M/322M [00:13<00:04, 20.7MB/s]
+ 76%|███████▌  | 245M/322M [00:13<00:03, 22.1MB/s]
+ 77%|███████▋  | 248M/322M [00:14<00:03, 21.8MB/s]
+ 78%|███████▊  | 251M/322M [00:14<00:03, 21.6MB/s]
+ 79%|███████▉  | 254M/322M [00:14<00:03, 21.3MB/s]
+ 80%|███████▉  | 257M/322M [00:14<00:03, 21.2MB/s]
+ 81%|████████  | 260M/322M [00:14<00:02, 22.4MB/s]
+ 82%|████████▏ | 263M/322M [00:14<00:02, 22.1MB/s]
+ 83%|████████▎ | 266M/322M [00:14<00:02, 21.7MB/s]
+ 84%|████████▎ | 269M/322M [00:15<00:02, 21.3MB/s]
+ 85%|████████▍ | 272M/322M [00:15<00:02, 21.3MB/s]
+ 85%|████████▌ | 275M/322M [00:15<00:02, 19.1MB/s]
+ 87%|████████▋ | 280M/322M [00:15<00:02, 20.5MB/s]
+ 88%|████████▊ | 283M/322M [00:15<00:02, 20.4MB/s]
+ 89%|████████▊ | 286M/322M [00:15<00:01, 22.4MB/s]
+ 89%|████████▉ | 288M/322M [00:16<00:01, 22.4MB/s]
+ 90%|█████████ | 290M/322M [00:16<00:01, 20.2MB/s]
+ 91%|█████████ | 293M/322M [00:16<00:01, 22.4MB/s]
+ 92%|█████████▏| 296M/322M [00:16<00:01, 22.6MB/s]
+ 92%|█████████▏| 298M/322M [00:16<00:01, 20.1MB/s]
+ 93%|█████████▎| 301M/322M [00:16<00:01, 22.2MB/s]
+ 94%|█████████▍| 304M/322M [00:16<00:00, 21.6MB/s]
+ 95%|█████████▌| 307M/322M [00:16<00:00, 21.2MB/s]
+ 96%|█████████▌| 310M/322M [00:17<00:00, 21.4MB/s]
+ 97%|█████████▋| 313M/322M [00:17<00:00, 22.7MB/s]
+ 98%|█████████▊| 316M/322M [00:17<00:00, 21.9MB/s]
+ 99%|█████████▉| 319M/322M [00:17<00:00, 21.5MB/s]
+100%|█████████▉| 322M/322M [00:17<00:00, 21.3MB/s]
+100%|██████████| 322M/322M [00:18<00:00, 18.1MB/s]
+[ALL DONE in 154.5 min!]

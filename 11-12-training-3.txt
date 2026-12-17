@@ -1,0 +1,37 @@
+Drive already mounted at /content/drive; to attempt to forcibly remount, call drive.mount("/content/drive", force_remount=True).
+[SETUP] V9-FwdFrag FT | mode=cv_zeroleak | init=best_validation_v9_fwdfrag.pt | Device=cuda (Tesla T4)
+[INSTANT CORPUS LOAD] mols=44,961 | specs=139,815
+[VAL396 READY in 48.6s] 9,660 unique cands
+
+[VANILLA V9 BASELINE (70.0s)] timsNP=0.4472 | timsPOS=0.4375 | timsNEG=0.5869 | Fold0=0.1564
+
+================================================================================
+TRAINING V9-FwdFrag timsTOF/NP FT | mode=cv_zeroleak | Ep=2 | BS=24x2 | LR=2.5e-05 | L2SP=2.0e-04
+================================================================================
+  [Ep 1/2 | step   10/750] loss=0.3012 cos10=0.7108 ent=0.6766 lr=2.08e-06 skip=0 (3s)
+  [Ep 1/2 | step  100/750] loss=0.3152 cos10=0.6956 ent=0.6635 lr=2.08e-05 skip=0 (30s)
+  [Ep 1/2 | step  200/750] loss=0.3133 cos10=0.6973 ent=0.6657 lr=2.48e-05 skip=0 (61s)
+  [Ep 1/2 | step  400/750] loss=0.3136 cos10=0.6969 ent=0.6655 lr=2.28e-05 skip=0 (120s)
+  [Ep 1/2 | step  600/750] loss=0.3141 cos10=0.6964 ent=0.6650 lr=1.89e-05 skip=0 (179s)
+[Ep 1 EMA (49.5s)] SOLO: timsNP=0.4473 (POS=0.4386, NEG=0.5714, F0=0.1492) || 50/50 BLEND: timsNP=0.4429 (-0.0043 | POS=0.4339 [-0.0036], NEG=0.5721 [-0.0148], F0=0.1542)
+  >>> [NEW BEST SAVED] sel=0.4444 -> /content/drive/MyDrive/casmi26_v9_tims/ckpts/best_v9_tims_cv_zeroleak.pt (46.1 MB)
+  [Ep 2/2 | step   10/750] loss=0.3192 cos10=0.6918 ent=0.6592 lr=1.51e-05 skip=0 (3s)
+  [Ep 2/2 | step  100/750] loss=0.3025 cos10=0.7081 ent=0.6767 lr=1.28e-05 skip=0 (30s)
+  [Ep 2/2 | step  200/750] loss=0.3015 cos10=0.7090 ent=0.6778 lr=1.02e-05 skip=0 (59s)
+  [Ep 2/2 | step  400/750] loss=0.3028 cos10=0.7076 ent=0.6766 lr=5.90e-06 skip=0 (118s)
+  [Ep 2/2 | step  600/750] loss=0.3022 cos10=0.7084 ent=0.6770 lr=3.16e-06 skip=0 (176s)
+[Ep 2 EMA (47.9s)] SOLO: timsNP=0.4387 (POS=0.4315, NEG=0.5418, F0=0.1538) || 50/50 BLEND: timsNP=0.4424 (-0.0048 | POS=0.4335 [-0.0039], NEG=0.5697 [-0.0171], F0=0.1534)
+[KAGGLE CREATE] rc=0 | Starting upload for file best_v9_tims_cv_zeroleak.pt
+Error while trying to load upload info: KaggleObject.from_dict() got an unexpected keyword argument 'token'
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Upload successful: best_v9_tims_cv_zeroleak.pt (44MB)
+Your private Dataset is being created. Please check progress at https://www.kaggle.com/datasets/rohanalexbimal/casmi26-v9-tims-v1 0%|          | 0.00/44.0M [00:00<?, ?B/s]
+  2%|▏         | 816k/44.0M [00:00<00:05, 7.83MB/s]
+ 22%|██▏       | 9.67M/44.0M [00:00<00:00, 53.8MB/s]
+ 40%|████      | 17.8M/44.0M [00:00<00:00, 65.1MB/s]
+ 57%|█████▋    | 25.3M/44.0M [00:00<00:00, 67.7MB/s]
+ 75%|███████▍  | 32.9M/44.0M [00:00<00:00, 69.1MB/s]
+ 92%|█████████▏| 40.5M/44.0M [00:00<00:00, 69.9MB/s]
+100%|██████████| 44.0M/44.0M [00:01<00:00, 41.8MB/s]
+
+[V9 TIMS FT DONE in 11.5m!]

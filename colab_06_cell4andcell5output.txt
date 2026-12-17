@@ -1,0 +1,185 @@
+[ModelD FLARE-JESTR Ep  1/14] tot=3.4585 g_nce=5.3993 list=1.8077 mrg=1.0267 lr=3.00e-04 (351s)
+[ModelD Ep01] scored 836 mols (122,794 spec-cand pairs) in 13.5s
+  ModelD Ep01              SOLO : {'ALL': (0.2048, 0.0766, 836), 'timsNP': (0.1854, 0.0868, 219), 'F0pos': (0.1838, 0.0579, 328), 'F0neg': (0.2433, 0.09, 289)}
+  Model A + ModelD Ep01    BLEND: {'ALL': (0.533, 0.372, 836), 'timsNP': (0.4037, 0.242, 219), 'F0pos': (0.5812, 0.4146, 328), 'F0neg': (0.5763, 0.4221, 289)}
+  --> NEW BEST OVERALL Model D SAVED! (comb=0.3312)
+  --> NEW BEST NEG+timsNP Model D SAVED! (neg+tnp=0.4287)
+
+[ModelD FLARE-JESTR Ep  2/14] tot=2.9151 g_nce=4.3800 list=1.6390 mrg=0.8821 lr=2.94e-04 (352s)
+[ModelD Ep02] scored 836 mols (122,794 spec-cand pairs) in 12.6s
+  ModelD Ep02              SOLO : {'ALL': (0.2363, 0.0957, 836), 'timsNP': (0.209, 0.0868, 219), 'F0pos': (0.2346, 0.0945, 328), 'F0neg': (0.2591, 0.1038, 289)}
+  Model A + ModelD Ep02    BLEND: {'ALL': (0.5613, 0.4103, 836), 'timsNP': (0.4251, 0.2557, 219), 'F0pos': (0.6288, 0.4878, 328), 'F0neg': (0.588, 0.4394, 289)}
+  --> NEW BEST OVERALL Model D SAVED! (comb=0.3595)
+  --> NEW BEST NEG+timsNP Model D SAVED! (neg+tnp=0.4681)
+
+[ModelD FLARE-JESTR Ep  3/14] tot=2.6252 g_nce=3.8610 list=1.5348 mrg=0.7912 lr=2.81e-04 (353s)
+[ModelD Ep03] scored 836 mols (122,794 spec-cand pairs) in 12.8s
+  ModelD Ep03              SOLO : {'ALL': (0.274, 0.1208, 836), 'timsNP': (0.236, 0.105, 219), 'F0pos': (0.2884, 0.1402, 328), 'F0neg': (0.2865, 0.1107, 289)}
+  Model A + ModelD Ep03    BLEND: {'ALL': (0.5741, 0.4306, 836), 'timsNP': (0.4374, 0.2831, 219), 'F0pos': (0.6484, 0.5244, 328), 'F0neg': (0.5933, 0.436, 289)}
+  --> NEW BEST OVERALL Model D SAVED! (comb=0.3845)
+  --> NEW BEST NEG+timsNP Model D SAVED! (neg+tnp=0.5225)
+
+[ModelD FLARE-JESTR Ep  4/14] tot=2.3717 g_nce=3.4150 list=1.4360 mrg=0.7113 lr=2.61e-04 (352s)
+[ModelD Ep04] scored 836 mols (122,794 spec-cand pairs) in 12.9s
+  ModelD Ep04              SOLO : {'ALL': (0.305, 0.1495, 836), 'timsNP': (0.2354, 0.0913, 219), 'F0pos': (0.3257, 0.1738, 328), 'F0neg': (0.3341, 0.1661, 289)}
+  Model A + ModelD Ep04    BLEND: {'ALL': (0.5873, 0.439, 836), 'timsNP': (0.4437, 0.2785, 219), 'F0pos': (0.6663, 0.5305, 328), 'F0neg': (0.6065, 0.4567, 289)}
+  --> NEW BEST OVERALL Model D SAVED! (comb=0.4005)
+  --> NEW BEST NEG+timsNP Model D SAVED! (neg+tnp=0.5695)
+
+[ModelD FLARE-JESTR Ep  5/14] tot=2.0661 g_nce=2.8632 list=1.3216 mrg=0.6277 lr=2.34e-04 (353s)
+[ModelD Ep05] scored 836 mols (122,794 spec-cand pairs) in 12.9s
+  ModelD Ep05              SOLO : {'ALL': (0.3435, 0.1782, 836), 'timsNP': (0.2742, 0.1142, 219), 'F0pos': (0.3623, 0.1982, 328), 'F0neg': (0.3746, 0.2042, 289)}
+  Model A + ModelD Ep05    BLEND: {'ALL': (0.593, 0.4426, 836), 'timsNP': (0.4648, 0.2922, 219), 'F0pos': (0.6641, 0.5335, 328), 'F0neg': (0.6096, 0.4533, 289)}
+  --> NEW BEST OVERALL Model D SAVED! (comb=0.4260)
+  --> NEW BEST NEG+timsNP Model D SAVED! (neg+tnp=0.6488)
+
+[ModelD FLARE-JESTR Ep  6/14] tot=1.8118 g_nce=2.4445 list=1.2033 mrg=0.5480 lr=2.03e-04 (353s)
+[ModelD Ep06] scored 836 mols (122,794 spec-cand pairs) in 12.9s
+  ModelD Ep06              SOLO : {'ALL': (0.3722, 0.2093, 836), 'timsNP': (0.2949, 0.1507, 219), 'F0pos': (0.4128, 0.25, 328), 'F0neg': (0.3847, 0.2076, 289)}
+  Model A + ModelD Ep06    BLEND: {'ALL': (0.6002, 0.4522, 836), 'timsNP': (0.4642, 0.3014, 219), 'F0pos': (0.6746, 0.5335, 328), 'F0neg': (0.6189, 0.474, 289)}
+  --> NEW BEST OVERALL Model D SAVED! (comb=0.4441)
+  --> NEW BEST NEG+timsNP Model D SAVED! (neg+tnp=0.6796)
+
+[ModelD FLARE-JESTR Ep  7/14] tot=1.6165 g_nce=2.1249 list=1.1088 mrg=0.4918 lr=1.69e-04 (353s)
+[ModelD Ep07] scored 836 mols (122,794 spec-cand pairs) in 12.6s
+  ModelD Ep07              SOLO : {'ALL': (0.3896, 0.2273, 836), 'timsNP': (0.325, 0.1689, 219), 'F0pos': (0.4272, 0.2713, 328), 'F0neg': (0.3958, 0.2215, 289)}
+  Model A + ModelD Ep07    BLEND: {'ALL': (0.6064, 0.4617, 836), 'timsNP': (0.4777, 0.3242, 219), 'F0pos': (0.6706, 0.5335, 328), 'F0neg': (0.6311, 0.4844, 289)}
+  --> NEW BEST OVERALL Model D SAVED! (comb=0.4602)
+  --> NEW BEST NEG+timsNP Model D SAVED! (neg+tnp=0.7208)
+
+[ModelD FLARE-JESTR Ep  8/14] tot=1.4493 g_nce=1.8817 list=1.0101 mrg=0.4365 lr=1.34e-04 (352s)
+[ModelD Ep08] scored 836 mols (122,794 spec-cand pairs) in 12.9s
+  ModelD Ep08              SOLO : {'ALL': (0.4213, 0.2548, 836), 'timsNP': (0.3488, 0.1826, 219), 'F0pos': (0.4674, 0.3079, 328), 'F0neg': (0.4239, 0.2491, 289)}
+  Model A + ModelD Ep08    BLEND: {'ALL': (0.6285, 0.4892, 836), 'timsNP': (0.4846, 0.3242, 219), 'F0pos': (0.7136, 0.5854, 328), 'F0neg': (0.6411, 0.5052, 289)}
+  --> NEW BEST OVERALL Model D SAVED! (comb=0.4861)
+  --> NEW BEST NEG+timsNP Model D SAVED! (neg+tnp=0.7727)
+
+[ModelD FLARE-JESTR Ep  9/14] tot=1.2973 g_nce=1.6671 list=0.9160 mrg=0.3871 lr=1.01e-04 (353s)
+[ModelD Ep09] scored 836 mols (122,794 spec-cand pairs) in 12.9s
+  ModelD Ep09              SOLO : {'ALL': (0.4349, 0.2751, 836), 'timsNP': (0.3414, 0.1781, 219), 'F0pos': (0.4783, 0.3293, 328), 'F0neg': (0.4566, 0.2872, 289)}
+  Model A + ModelD Ep09    BLEND: {'ALL': (0.626, 0.4892, 836), 'timsNP': (0.4812, 0.3288, 219), 'F0pos': (0.7071, 0.5823, 328), 'F0neg': (0.6435, 0.5052, 289)}
+  --> NEW BEST OVERALL Model D SAVED! (comb=0.4880)
+  --> NEW BEST NEG+timsNP Model D SAVED! (neg+tnp=0.7980)
+
+[ModelD FLARE-JESTR Ep 10/14] tot=1.1752 g_nce=1.5021 list=0.8351 mrg=0.3472 lr=7.04e-05 (353s)
+[ModelD Ep10] scored 836 mols (122,794 spec-cand pairs) in 12.9s
+  ModelD Ep10              SOLO : {'ALL': (0.4481, 0.2919, 836), 'timsNP': (0.3599, 0.2055, 219), 'F0pos': (0.4883, 0.3384, 328), 'F0neg': (0.4692, 0.3045, 289)}
+  Model A + ModelD Ep10    BLEND: {'ALL': (0.6265, 0.4892, 836), 'timsNP': (0.4682, 0.3014, 219), 'F0pos': (0.7102, 0.5884, 328), 'F0neg': (0.6516, 0.519, 289)}
+  --> NEW BEST OVERALL Model D SAVED! (comb=0.4974)
+  --> NEW BEST NEG+timsNP Model D SAVED! (neg+tnp=0.8291)
+
+[ModelD FLARE-JESTR Ep 11/14] tot=1.0724 g_nce=1.3726 list=0.7612 mrg=0.3119 lr=4.47e-05 (353s)
+[ModelD Ep11] scored 836 mols (122,794 spec-cand pairs) in 12.8s
+  ModelD Ep11              SOLO : {'ALL': (0.4476, 0.2823, 836), 'timsNP': (0.3628, 0.2009, 219), 'F0pos': (0.4888, 0.3323, 328), 'F0neg': (0.4653, 0.2872, 289)}
+  Model A + ModelD Ep11    BLEND: {'ALL': (0.6321, 0.4964, 836), 'timsNP': (0.4768, 0.3105, 219), 'F0pos': (0.7134, 0.5915, 328), 'F0neg': (0.6575, 0.5294, 289)}
+  --> NEW BEST OVERALL Model D SAVED! (comb=0.5002)
+
+[ModelD FLARE-JESTR Ep 12/14] tot=0.9889 g_nce=1.2716 list=0.6984 mrg=0.2836 lr=2.53e-05 (353s)
+[ModelD Ep12] scored 836 mols (122,794 spec-cand pairs) in 12.7s
+  ModelD Ep12              SOLO : {'ALL': (0.4625, 0.3038, 836), 'timsNP': (0.3557, 0.1872, 219), 'F0pos': (0.5102, 0.3598, 328), 'F0neg': (0.4894, 0.3287, 289)}
+  Model A + ModelD Ep12    BLEND: {'ALL': (0.6335, 0.4976, 836), 'timsNP': (0.4774, 0.3105, 219), 'F0pos': (0.7211, 0.6037, 328), 'F0neg': (0.6524, 0.519, 289)}
+  --> NEW BEST OVERALL Model D SAVED! (comb=0.5042)
+  --> NEW BEST NEG+timsNP Model D SAVED! (neg+tnp=0.8451)
+
+[ModelD FLARE-JESTR Ep 13/14] tot=0.9278 g_nce=1.1996 list=0.6512 mrg=0.2628 lr=1.31e-05 (353s)
+[ModelD Ep13] scored 836 mols (122,794 spec-cand pairs) in 12.9s
+  ModelD Ep13              SOLO : {'ALL': (0.4563, 0.2955, 836), 'timsNP': (0.3495, 0.1781, 219), 'F0pos': (0.5015, 0.3506, 328), 'F0neg': (0.486, 0.3218, 289)}
+  Model A + ModelD Ep13    BLEND: {'ALL': (0.6286, 0.4904, 836), 'timsNP': (0.4729, 0.3059, 219), 'F0pos': (0.7162, 0.5976, 328), 'F0neg': (0.6473, 0.5087, 289)}
+
+[ModelD FLARE-JESTR Ep 14/14] tot=0.8974 g_nce=1.1630 list=0.6281 mrg=0.2524 lr=9.00e-06 (352s)
+[ModelD Ep14] scored 836 mols (122,794 spec-cand pairs) in 12.9s
+  ModelD Ep14              SOLO : {'ALL': (0.4605, 0.2978, 836), 'timsNP': (0.3609, 0.1963, 219), 'F0pos': (0.5004, 0.3476, 328), 'F0neg': (0.4906, 0.3183, 289)}
+  Model A + ModelD Ep14    BLEND: {'ALL': (0.6323, 0.4952, 836), 'timsNP': (0.4756, 0.3059, 219), 'F0pos': (0.7156, 0.5976, 328), 'F0neg': (0.6565, 0.5225, 289)}
+  --> NEW BEST OVERALL Model D SAVED! (comb=0.5043)
+  --> NEW BEST NEG+timsNP Model D SAVED! (neg+tnp=0.8515)
+
+Training complete! Best comb=0.5043 | Best neg+tnp=0.8515
+
+[ModelD BEST (Verified)] scored 836 mols (122,794 spec-cand pairs) in 13.0s
+  ModelD BEST (Verified)   SOLO : {'ALL': (0.4605, 0.2978, 836), 'timsNP': (0.3607, 0.1963, 219), 'F0pos': (0.5007, 0.3476, 328), 'F0neg': (0.4906, 0.3183, 289)}
+  Model A + ModelD BEST (Verified) BLEND: {'ALL': (0.6323, 0.4952, 836), 'timsNP': (0.4756, 0.3059, 219), 'F0pos': (0.7157, 0.5976, 328), 'F0neg': (0.6565, 0.5225, 289)}
+
+=== FINAL SUMMARY: Model D (FLARE-JESTR) on Zero-Leak cv_1000 ===
+Model A ONLY        : {'ALL': (0.6216, 0.4827, 837), 'timsNP': (0.4649, 0.2968, 219), 'F0pos': (0.7224, 0.6049, 329), 'F0neg': (0.6255, 0.4844, 289)}
+Model D BEST SOLO   : {'ALL': (0.4605, 0.2978, 836), 'timsNP': (0.3607, 0.1963, 219), 'F0pos': (0.5007, 0.3476, 328), 'F0neg': (0.4906, 0.3183, 289)}
+Model A + D BLEND   : {'ALL': (0.6323, 0.4952, 836), 'timsNP': (0.4756, 0.3059, 219), 'F0pos': (0.7157, 0.5976, 328), 'F0neg': (0.6565, 0.5225, 289)}
+Lift over Model A ALL   : +0.0107
+Lift over Model A timsNP: +0.0107
+Lift over Model A F0pos : -0.0067
+Lift over Model A F0neg : +0.0310
+Export files: ['modeld_infer.py', 'best_modelD.pt', 'best_modelD_neg_tnp.pt', 'metrics.json', 'dataset-metadata.json']
+Dataset does not exist yet — creating new Kaggle dataset...
+Starting upload for file modeld_infer.py
+Error while trying to load upload info: KaggleObject.from_dict() got an unexpected keyword argument 'token'
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Upload successful: modeld_infer.py (25KB)
+Starting upload for file best_modelD.pt
+Error while trying to load upload info: KaggleObject.from_dict() got an unexpected keyword argument 'token'
+Upload successful: best_modelD.pt (50MB)
+Starting upload for file best_modelD_neg_tnp.pt
+Error while trying to load upload info: KaggleObject.from_dict() got an unexpected keyword argument 'token'
+Upload successful: best_modelD_neg_tnp.pt (50MB)
+Starting upload for file metrics.json
+Error while trying to load upload info: KaggleObject.from_dict() got an unexpected keyword argument 'token'
+Upload successful: metrics.json (1KB)
+Your private Dataset is being created. Please check progress at https://www.kaggle.com/datasets/rohanalexbimal/casmi26-modeld-flare-jestr-v1
+ 
+  0%|          | 0.00/24.5k [00:00<?, ?B/s]
+100%|██████████| 24.5k/24.5k [00:00<00:00, 33.2kB/s]
+
+  0%|          | 0.00/50.2M [00:00<?, ?B/s]
+  2%|▏         | 1.08M/50.2M [00:00<00:28, 1.78MB/s]
+  3%|▎         | 1.45M/50.2M [00:01<00:40, 1.26MB/s]
+  4%|▎         | 1.83M/50.2M [00:01<00:37, 1.35MB/s]
+  7%|▋         | 3.42M/50.2M [00:01<00:17, 2.74MB/s]
+ 11%|█         | 5.28M/50.2M [00:01<00:10, 4.55MB/s]
+ 13%|█▎        | 6.75M/50.2M [00:01<00:07, 6.00MB/s]
+ 22%|██▏       | 11.0M/50.2M [00:02<00:03, 11.0MB/s]
+ 27%|██▋       | 13.7M/50.2M [00:02<00:02, 14.1MB/s]
+ 31%|███       | 15.6M/50.2M [00:02<00:02, 15.2MB/s]
+ 36%|███▋      | 18.2M/50.2M [00:02<00:01, 17.3MB/s]
+ 42%|████▏     | 20.9M/50.2M [00:02<00:01, 19.3MB/s]
+ 47%|████▋     | 23.5M/50.2M [00:02<00:01, 19.6MB/s]
+ 52%|█████▏    | 26.2M/50.2M [00:02<00:01, 20.3MB/s]
+ 58%|█████▊    | 29.0M/50.2M [00:02<00:01, 22.2MB/s]
+ 62%|██████▏   | 31.3M/50.2M [00:03<00:00, 22.2MB/s]
+ 67%|██████▋   | 33.7M/50.2M [00:03<00:00, 21.4MB/s]
+ 73%|███████▎  | 36.6M/50.2M [00:03<00:00, 22.7MB/s]
+ 78%|███████▊  | 39.2M/50.2M [00:03<00:00, 22.1MB/s]
+ 82%|████████▏ | 41.4M/50.2M [00:03<00:00, 22.2MB/s]
+ 87%|████████▋ | 43.7M/50.2M [00:03<00:00, 22.1MB/s]
+ 91%|█████████▏| 45.8M/50.2M [00:03<00:00, 22.1MB/s]
+ 96%|█████████▌| 48.2M/50.2M [00:03<00:00, 21.4MB/s]
+100%|██████████| 50.2M/50.2M [00:04<00:00, 11.0MB/s]
+
+  0%|          | 0.00/50.2M [00:00<?, ?B/s]
+  2%|▏         | 1.03M/50.2M [00:00<00:27, 1.85MB/s]
+  3%|▎         | 1.39M/50.2M [00:01<00:41, 1.23MB/s]
+  4%|▎         | 1.83M/50.2M [00:01<00:33, 1.51MB/s]
+  7%|▋         | 3.38M/50.2M [00:01<00:16, 2.93MB/s]
+ 11%|█         | 5.59M/50.2M [00:01<00:08, 5.84MB/s]
+ 13%|█▎        | 6.59M/50.2M [00:01<00:07, 6.20MB/s]
+ 20%|█▉        | 10.0M/50.2M [00:01<00:03, 11.3MB/s]
+ 23%|██▎       | 11.6M/50.2M [00:02<00:03, 12.2MB/s]
+ 27%|██▋       | 13.7M/50.2M [00:02<00:02, 14.2MB/s]
+ 32%|███▏      | 16.0M/50.2M [00:02<00:02, 16.5MB/s]
+ 37%|███▋      | 18.4M/50.2M [00:02<00:01, 18.5MB/s]
+ 42%|████▏     | 21.1M/50.2M [00:02<00:01, 20.0MB/s]
+ 47%|████▋     | 23.7M/50.2M [00:02<00:01, 20.9MB/s]
+ 52%|█████▏    | 26.2M/50.2M [00:02<00:01, 21.5MB/s]
+ 57%|█████▋    | 28.8M/50.2M [00:02<00:00, 22.6MB/s]
+ 62%|██████▏   | 31.4M/50.2M [00:02<00:00, 22.7MB/s]
+ 68%|██████▊   | 34.0M/50.2M [00:03<00:00, 22.6MB/s]
+ 74%|███████▎  | 36.9M/50.2M [00:03<00:00, 23.6MB/s]
+ 78%|███████▊  | 39.2M/50.2M [00:03<00:00, 22.8MB/s]
+ 83%|████████▎ | 41.7M/50.2M [00:03<00:00, 23.1MB/s]
+ 88%|████████▊ | 44.1M/50.2M [00:03<00:00, 23.2MB/s]
+ 92%|█████████▏| 46.4M/50.2M [00:03<00:00, 23.2MB/s]
+ 97%|█████████▋| 49.0M/50.2M [00:03<00:00, 22.6MB/s]
+100%|██████████| 50.2M/50.2M [00:04<00:00, 11.5MB/s]
+
+  0%|          | 0.00/1.43k [00:00<?, ?B/s]
+100%|██████████| 1.43k/1.43k [00:00<00:00, 1.87kB/s]
+
+
+[SUCCESS] Pushed Model D package to https://www.kaggle.com/datasets/rohanalexbimal/casmi26-modeld-flare-jestr-v1

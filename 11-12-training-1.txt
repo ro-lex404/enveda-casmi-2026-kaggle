@@ -1,0 +1,85 @@
+[BUILD CORPUS] Building zero-leak timsTOF/QTOF + Balanced NP corpus (mode=cv_zeroleak)...
+[ZERO-LEAK MASK] Excluding 412 InChIKey14s (val396 + tautomer identity_groups + enveda-np-examples)
+  [SCAN 5/21] rows=655,270 | mols=103,187 (52s)
+  [SCAN 10/21] rows=1,297,550 | mols=199,971 (96s)
+  [SCAN 15/21] rows=1,899,778 | mols=223,842 (112s)
+  [SCAN 20/21] rows=2,363,358 | mols=238,039 (123s)
+  [SCAN 21/21] rows=2,364,540 | mols=238,039 (123s)
+[SELECTED MOLS] total=45,000 (NP_NEG=18,000, NP_POS=15,000, ENV=14,000)
+[RDKIT IK14 CHECK] 45,000 -> 45,000 strictly zero-leak mols
+  [FEAT 5,000/45,000] ok=4,996 (8s)
+  [FEAT 10,000/45,000] ok=9,993 (15s)
+  [FEAT 15,000/45,000] ok=14,988 (22s)
+  [FEAT 20,000/45,000] ok=19,984 (31s)
+  [FEAT 25,000/45,000] ok=24,980 (39s)
+  [FEAT 30,000/45,000] ok=29,965 (48s)
+  [FEAT 35,000/45,000] ok=34,961 (54s)
+  [FEAT 40,000/45,000] ok=39,961 (57s)
+  [FEAT 45,000/45,000] ok=44,961 (62s)
+[CORPUS READY] mols=44,961 | specs=139,815 (NEG=61,594, ENV=45,014) | weighted_ENV=8.7% weighted_NEG=71.6%
+[CACHED CORPUS] -> /content/drive/MyDrive/casmi26_v10_tims/cache/v10_tims_corpus_cv_zeroleak_v1.pt (774.0 MB)
+
+[CUDA SETUP] Device=cuda (Tesla T4) | AMP=torch.bfloat16
+[VAL396 READY in 45.9s] 9,660 unique cands | timsNP=246 (POS=230, NEG=16)
+
+[VANILLA V10 BASELINE (95.6s)] timsNP=0.4679 | timsPOS=0.4670 | timsNEG=0.4805 | Fold0=0.1541
+
+================================================================================
+TRAINING V10-FwdFrag timsTOF/NP FT | mode=cv_zeroleak | Ep=6 | specs/ep=36,000 | BS=24x2 | LR=5.0e-05 | L2SP=1.0e-04
+================================================================================
+  [Ep 1/6 | step   10/750] loss=0.2903 cos10=0.7215 ent=0.6881 lr=1.39e-06 skip=0 (5s)
+  [Ep 1/6 | step  100/750] loss=0.2949 cos10=0.7168 ent=0.6835 lr=1.39e-05 skip=0 (48s)
+  [Ep 1/6 | step  200/750] loss=0.2951 cos10=0.7167 ent=0.6834 lr=2.78e-05 skip=0 (95s)
+  [Ep 1/6 | step  400/750] loss=0.2939 cos10=0.7180 ent=0.6845 lr=5.00e-05 skip=0 (189s)
+  [Ep 1/6 | step  600/750] loss=0.2949 cos10=0.7170 ent=0.6835 lr=4.96e-05 skip=0 (283s)
+[Ep 1 EMA (77.2s)] SOLO: timsNP=0.4751 (POS=0.4765, NEG=0.4539, F0=0.1520) || 50/50 BLEND: timsNP=0.4814 (+0.0135 | POS=0.4810 [+0.0140], NEG=0.4861 [+0.0056], F0=0.1606)
+  >>> [NEW BEST SAVED] sel=0.4792 -> /content/drive/MyDrive/casmi26_v10_tims/ckpts/best_v10_tims_cv_zeroleak.pt (85.3 MB)
+  [Ep 2/6 | step   10/750] loss=0.3020 cos10=0.7107 ent=0.6752 lr=4.90e-05 skip=0 (5s)
+  [Ep 2/6 | step  100/750] loss=0.2839 cos10=0.7276 ent=0.6952 lr=4.85e-05 skip=0 (47s)
+  [Ep 2/6 | step  200/750] loss=0.2842 cos10=0.7275 ent=0.6945 lr=4.78e-05 skip=0 (95s)
+  [Ep 2/6 | step  400/750] loss=0.2841 cos10=0.7276 ent=0.6947 lr=4.61e-05 skip=0 (189s)
+  [Ep 2/6 | step  600/750] loss=0.2808 cos10=0.7310 ent=0.6980 lr=4.40e-05 skip=0 (283s)
+[Ep 2 EMA (76.7s)] SOLO: timsNP=0.4711 (POS=0.4715, NEG=0.4650, F0=0.1534) || 50/50 BLEND: timsNP=0.4752 (+0.0074 | POS=0.4760 [+0.0090], NEG=0.4644 [-0.0161], F0=0.1560)
+  [Ep 3/6 | step   10/750] loss=0.2979 cos10=0.7116 ent=0.6834 lr=4.20e-05 skip=0 (5s)
+  [Ep 3/6 | step  100/750] loss=0.2793 cos10=0.7320 ent=0.7003 lr=4.08e-05 skip=0 (47s)
+  [Ep 3/6 | step  200/750] loss=0.2778 cos10=0.7336 ent=0.7016 lr=3.94e-05 skip=0 (94s)
+  [Ep 3/6 | step  400/750] loss=0.2766 cos10=0.7345 ent=0.7031 lr=3.63e-05 skip=0 (189s)
+  [Ep 3/6 | step  600/750] loss=0.2756 cos10=0.7356 ent=0.7041 lr=3.31e-05 skip=0 (283s)
+[Ep 3 EMA (76.3s)] SOLO: timsNP=0.4665 (POS=0.4678, NEG=0.4486, F0=0.1558) || 50/50 BLEND: timsNP=0.4791 (+0.0113 | POS=0.4793 [+0.0123], NEG=0.4769 [-0.0036], F0=0.1551)
+  [Ep 4/6 | step   10/750] loss=0.2853 cos10=0.7268 ent=0.6932 lr=3.04e-05 skip=0 (5s)
+  [Ep 4/6 | step  100/750] loss=0.2696 cos10=0.7416 ent=0.7102 lr=2.89e-05 skip=0 (47s)
+  [Ep 4/6 | step  200/750] loss=0.2687 cos10=0.7421 ent=0.7115 lr=2.72e-05 skip=0 (94s)
+  [Ep 4/6 | step  400/750] loss=0.2675 cos10=0.7435 ent=0.7124 lr=2.38e-05 skip=0 (188s)
+  [Ep 4/6 | step  600/750] loss=0.2690 cos10=0.7421 ent=0.7108 lr=2.05e-05 skip=0 (282s)
+[Ep 4 EMA (76.2s)] SOLO: timsNP=0.4589 (POS=0.4574, NEG=0.4802, F0=0.1587) || 50/50 BLEND: timsNP=0.4629 (-0.0050 | POS=0.4641 [-0.0029], NEG=0.4457 [-0.0349], F0=0.1592)
+  [Ep 5/6 | step   10/750] loss=0.2471 cos10=0.7633 ent=0.7339 lr=1.79e-05 skip=0 (5s)
+  [Ep 5/6 | step  100/750] loss=0.2670 cos10=0.7446 ent=0.7124 lr=1.66e-05 skip=0 (47s)
+  [Ep 5/6 | step  200/750] loss=0.2637 cos10=0.7480 ent=0.7158 lr=1.51e-05 skip=0 (94s)
+  [Ep 5/6 | step  400/750] loss=0.2646 cos10=0.7469 ent=0.7150 lr=1.24e-05 skip=0 (188s)
+  [Ep 5/6 | step  600/750] loss=0.2632 cos10=0.7481 ent=0.7165 lr=1.01e-05 skip=0 (283s)
+[Ep 5 EMA (75.9s)] SOLO: timsNP=0.4644 (POS=0.4654, NEG=0.4499, F0=0.1569) || 50/50 BLEND: timsNP=0.4691 (+0.0012 | POS=0.4707 [+0.0037], NEG=0.4461 [-0.0345], F0=0.1602)
+  [Ep 6/6 | step   10/750] loss=0.2529 cos10=0.7582 ent=0.7273 lr=8.46e-06 skip=0 (5s)
+  [Ep 6/6 | step  100/750] loss=0.2602 cos10=0.7505 ent=0.7204 lr=7.69e-06 skip=0 (47s)
+  [Ep 6/6 | step  200/750] loss=0.2617 cos10=0.7493 ent=0.7185 lr=6.94e-06 skip=0 (94s)
+  [Ep 6/6 | step  400/750] loss=0.2633 cos10=0.7478 ent=0.7169 lr=5.79e-06 skip=0 (188s)
+  [Ep 6/6 | step  600/750] loss=0.2624 cos10=0.7487 ent=0.7178 lr=5.15e-06 skip=0 (281s)
+[Ep 6 EMA (75.4s)] SOLO: timsNP=0.4505 (POS=0.4503, NEG=0.4535, F0=0.1545) || 50/50 BLEND: timsNP=0.4577 (-0.0101 | POS=0.4563 [-0.0107], NEG=0.4784 [-0.0021], F0=0.1541)
+[KAGGLE CREATE] rc=0 | Starting upload for file best_v10_tims_cv_zeroleak.pt
+Error while trying to load upload info: KaggleObject.from_dict() got an unexpected keyword argument 'token'
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Upload successful: best_v10_tims_cv_zeroleak.pt (81MB)
+Your private Dataset is being created. Please check progress at https://www.kaggle.com/datasets/rohanalexbimal/casmi26-v10-tims-v1 0%|          | 0.00/81.3M [00:00<?, ?B/s]
+  7%|▋         | 5.47M/81.3M [00:00<00:01, 57.1MB/s]
+ 18%|█▊        | 14.7M/81.3M [00:00<00:00, 74.0MB/s]
+ 27%|██▋       | 22.0M/81.3M [00:00<00:00, 72.9MB/s]
+ 36%|███▌      | 29.4M/81.3M [00:00<00:00, 72.2MB/s]
+ 45%|████▌     | 36.6M/81.3M [00:00<00:00, 71.8MB/s]
+ 54%|█████▍    | 44.1M/81.3M [00:00<00:00, 71.9MB/s]
+ 63%|██████▎   | 51.5M/81.3M [00:00<00:00, 71.7MB/s]
+ 73%|███████▎  | 59.0M/81.3M [00:00<00:00, 71.7MB/s]
+ 82%|████████▏ | 66.4M/81.3M [00:00<00:00, 71.4MB/s]
+ 91%|█████████ | 73.6M/81.3M [00:01<00:00, 71.3MB/s]
+100%|█████████▉| 81.0M/81.3M [00:01<00:00, 71.3MB/s]
+100%|██████████| 81.3M/81.3M [00:01<00:00, 61.1MB/s]
+
+[V10 TIMS FT DONE in 49.4m!]

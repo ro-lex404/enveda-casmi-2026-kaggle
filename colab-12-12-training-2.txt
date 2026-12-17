@@ -1,0 +1,118 @@
+Drive already mounted at /content/drive; to attempt to forcibly remount, call drive.mount("/content/drive", force_remount=True).
+[SETUP] V9-FwdFrag FT | mode=cv_zeroleak | init=best_validation_v9_fwdfrag.pt | Device=cuda (NVIDIA L4)
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Dataset URL: https://www.kaggle.com/datasets/jnliang/casmi26-scorer-v9-fwdfrag
+License(s): CC0-1.0
+Downloading casmi26-scorer-v9-fwdfrag.zip to /content/v9_ft_work/v9_kit
+100%|██████████| 40.5M/40.5M [00:03<00:00, 12.8MB/s]
+
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Dataset URL: https://www.kaggle.com/datasets/rohanalexbimal/casmi26-offline-val396-cache-v1
+License(s): CC0-1.0
+Downloading casmi26-offline-val396-cache-v1.zip to /content/v9_ft_work/val396_cache
+100%|██████████| 5.66M/5.66M [00:01<00:00, 3.99MB/s]
+
+[INSTANT CORPUS LOAD] mols=44,961 | specs=139,815
+[VAL396 READY in 40.6s] 9,660 unique cands
+
+[VANILLA V9 BASELINE (47.7s)] timsNP=0.4478 | timsPOS=0.4382 | timsNEG=0.5869 | Fold0=0.1564
+
+================================================================================
+TRAINING V9-FwdFrag timsTOF/NP FT | mode=cv_zeroleak | Ep=2 | BS=24x2 | LR=2.5e-05 | L2SP=2.0e-04
+================================================================================
+  [Ep 1/2 | step   10/750] loss=0.3005 cos10=0.7107 ent=0.6784 lr=2.08e-06 skip=0 (2s)
+  [Ep 1/2 | step  100/750] loss=0.3151 cos10=0.6955 ent=0.6639 lr=2.08e-05 skip=0 (18s)
+  [Ep 1/2 | step  200/750] loss=0.3139 cos10=0.6967 ent=0.6650 lr=2.48e-05 skip=0 (36s)
+  [Ep 1/2 | step  400/750] loss=0.3139 cos10=0.6967 ent=0.6653 lr=2.28e-05 skip=0 (71s)
+  [Ep 1/2 | step  600/750] loss=0.3143 cos10=0.6963 ent=0.6648 lr=1.89e-05 skip=0 (105s)
+[Ep 1 EMA (24.5s)] SOLO: timsNP=0.4442 (POS=0.4377, NEG=0.5384, F0=0.1541) || 50/50 BLEND: timsNP=0.4464 (-0.0015 | POS=0.4377 [-0.0004], NEG=0.5703 [-0.0165], F0=0.1543)
+  >>> [NEW BEST SAVED] sel=0.4456 -> /content/drive/MyDrive/casmi26_v9_tims/ckpts/best_v9_tims_cv_zeroleak.pt (46.1 MB)
+  [Ep 2/2 | step   10/750] loss=0.3188 cos10=0.6925 ent=0.6592 lr=1.51e-05 skip=0 (2s)
+  [Ep 2/2 | step  100/750] loss=0.3015 cos10=0.7092 ent=0.6777 lr=1.28e-05 skip=0 (18s)
+  [Ep 2/2 | step  200/750] loss=0.3012 cos10=0.7094 ent=0.6781 lr=1.02e-05 skip=0 (35s)
+  [Ep 2/2 | step  400/750] loss=0.3035 cos10=0.7070 ent=0.6758 lr=5.90e-06 skip=0 (70s)
+  [Ep 2/2 | step  600/750] loss=0.3025 cos10=0.7082 ent=0.6766 lr=3.16e-06 skip=0 (105s)
+[Ep 2 EMA (24.2s)] SOLO: timsNP=0.4455 (POS=0.4389, NEG=0.5398, F0=0.1521) || 50/50 BLEND: timsNP=0.4487 (+0.0009 | POS=0.4402 [+0.0021], NEG=0.5709 [-0.0160], F0=0.1534)
+  >>> [NEW BEST SAVED] sel=0.4476 -> /content/drive/MyDrive/casmi26_v9_tims/ckpts/best_v9_tims_cv_zeroleak.pt (46.1 MB)
+[KAGGLE VERSION] rc=0 | Starting upload for file best_v9_tims_cv_zeroleak.pt
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Upload successful: best_v9_tims_cv_zeroleak.pt (44MB)
+Dataset version is being created. Please check progress at https://www.kaggle.com/datasets/rohanalexbimal/casmi26-v9-tims-v1
+
+[V9 TIMS FT DONE in 7.5m!]
+[SETUP] V9-FwdFrag FT | mode=full_refit | init=final_v9_fwdfrag.pt | Device=cuda (NVIDIA L4)
+[INSTANT CORPUS LOAD] mols=44,960 | specs=139,941
+[VAL396 READY in 40.1s] 9,660 unique cands
+
+[VANILLA V9 BASELINE (37.0s)] timsNP=0.7158 | timsPOS=0.7108 | timsNEG=0.7875 | Fold0=0.1602
+
+================================================================================
+TRAINING V9-FwdFrag timsTOF/NP FT | mode=full_refit | Ep=2 | BS=24x2 | LR=2.5e-05 | L2SP=2.0e-04
+================================================================================
+  [Ep 1/2 | step   10/750] loss=0.3231 cos10=0.6880 ent=0.6555 lr=2.08e-06 skip=0 (2s)
+  [Ep 1/2 | step  100/750] loss=0.3172 cos10=0.6938 ent=0.6612 lr=2.08e-05 skip=0 (18s)
+  [Ep 1/2 | step  200/750] loss=0.3169 cos10=0.6937 ent=0.6620 lr=2.48e-05 skip=0 (35s)
+  [Ep 1/2 | step  400/750] loss=0.3157 cos10=0.6951 ent=0.6631 lr=2.28e-05 skip=0 (70s)
+  [Ep 1/2 | step  600/750] loss=0.3152 cos10=0.6955 ent=0.6637 lr=1.89e-05 skip=0 (105s)
+[Ep 1 EMA (24.1s)] SOLO: timsNP=0.7204 (POS=0.7106, NEG=0.8604, F0=0.1543) || 50/50 BLEND: timsNP=0.7275 (+0.0117 | POS=0.7182 [+0.0074], NEG=0.8604 [+0.0729], F0=0.1547)
+  >>> [NEW BEST SAVED] sel=0.7250 -> /content/drive/MyDrive/casmi26_v9_tims/ckpts/best_v9_tims_full_refit.pt (46.1 MB)
+  [Ep 2/2 | step   10/750] loss=0.3115 cos10=0.6969 ent=0.6699 lr=1.51e-05 skip=0 (2s)
+  [Ep 2/2 | step  100/750] loss=0.3112 cos10=0.6988 ent=0.6686 lr=1.28e-05 skip=0 (17s)
+  [Ep 2/2 | step  200/750] loss=0.3078 cos10=0.7024 ent=0.6718 lr=1.02e-05 skip=0 (35s)
+  [Ep 2/2 | step  400/750] loss=0.3079 cos10=0.7021 ent=0.6719 lr=5.90e-06 skip=0 (70s)
+  [Ep 2/2 | step  600/750] loss=0.3067 cos10=0.7034 ent=0.6730 lr=3.16e-06 skip=0 (105s)
+[Ep 2 EMA (23.7s)] SOLO: timsNP=0.7152 (POS=0.7051, NEG=0.8604, F0=0.1513) || 50/50 BLEND: timsNP=0.7280 (+0.0122 | POS=0.7188 [+0.0080], NEG=0.8604 [+0.0729], F0=0.1589)
+[KAGGLE VERSION] rc=0 | Starting upload for file best_v9_tims_cv_zeroleak.pt
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Upload successful: best_v9_tims_cv_zeroleak.pt (44MB)
+Starting upload for file best_v9_tims_full_refit.pt
+Upload successful: best_v9_tims_full_refit.pt (44MB)
+Dataset version is being created. Please check progress at https://www.kaggle.com/datasets/rohanalexbimal/casmi26-v9-tims-v1
+
+[V9 TIMS FT DONE in 7.1m!]
+
+[SETUP] Device=cuda (NVIDIA L4)
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Dataset URL: https://www.kaggle.com/datasets/rohanalexbimal/casmi26-offline-val396-cache-v1
+License(s): CC0-1.0
+Downloading casmi26-offline-val396-cache-v1.zip to /content/gold_lab_v3/val396_cache
+100% 5.66M/5.66M [00:01<00:00, 3.97MB/s]
+
+[SLICES] timsNP=246 (POS=230, NEG=16) | Fold0=150
+[CACHED] Loaded neon17_8arch_val396_v1.pt (models=['em_fpformer', 'specconv', 'cross_attn', 'isoset_crossattn', 'molgraph_2d', 'atompeak_bridge', 'fragdiff_emformer', 'fragdiff_bridge'])
+
+================================================================================
+STEP 2: STANDALONE MRR + LEAKAGE/ORTHOGONALITY AUDIT (val396)
+================================================================================
+  OUR 4H-ICEBERG (POS)       | timsNP=0.4767 | timsPOS=0.5098 | timsNEG=0.0000 | Fold0=0.1607
+  OUR V10-FwdFrag            | timsNP=0.4683 | timsPOS=0.4676 | timsNEG=0.4785 | Fold0=0.1541
+  OUR DreaMS v2 BalNP        | timsNP=0.3132 | timsPOS=0.3135 | timsNEG=0.3075 | Fold0=0.1525
+  NEON17 FUSED (8-arch)      | timsNP=0.3216 | timsPOS=0.3216 | timsNEG=0.3210 | Fold0=0.1609
+    - em_fpformer            | timsNP=0.2865 | timsPOS=0.2910 | timsNEG=0.2216 | Fold0=0.1490
+    - specconv               | timsNP=0.2786 | timsPOS=0.2790 | timsNEG=0.2730 | Fold0=0.1455
+    - cross_attn v3          | timsNP=0.2603 | timsPOS=0.2618 | timsNEG=0.2382 | Fold0=0.1275
+    - isoset_crossattn v2    | timsNP=0.2708 | timsPOS=0.2756 | timsNEG=0.2021 | Fold0=0.1565
+    - molgraph_2d v2         | timsNP=0.2311 | timsPOS=0.2300 | timsNEG=0.2469 | Fold0=0.1576
+    - atompeak_bridge v1     | timsNP=0.2323 | timsPOS=0.2373 | timsNEG=0.1603 | Fold0=0.1411
+    - fragdiff_emformer v2   | timsNP=0.2915 | timsPOS=0.2950 | timsNEG=0.2410 | Fold0=0.1715
+    - fragdiff_bridge v1     | timsNP=0.2511 | timsPOS=0.2548 | timsNEG=0.1971 | Fold0=0.1578
+
+  [ORTHOGONALITY on timsNP] Corr(NEON17_8arch, ...): ICE=0.498 | GL=0.324 | V10=0.506 | DM1=0.633 | DM2=0.661
+
+================================================================================
+STEP 3: STRICT 5-FOLD OOF STAGE-2 META-RANKER COMPARISON (vs 8-Mod v1 = 0.88835!)
+================================================================================
+  BASELINE: 8-Mod Meta v1 (0.4Lin+0.6MLP)    | timsNP=0.88835 | timsPOS=0.89543 | timsNEG=0.78646
+  9-Block (Our8 + NEON17_ALL8) [Lin]         | timsNP=0.87636(-0.01199,P=0.00,2W/14L,R1:0W/5L) | timsPOS=0.88551(-0.00992,P=0.00,2W/12L,R1:0W/4L) | timsNEG=0.74479(-0.04167,P=0.00,0W/2L,R1:0W/1L)
+  9-Block (Our8 + NEON17_ALL8) [Ens]         | timsNP=0.88223(-0.00612,P=0.07,4W/9L,R1:1W/3L) | timsPOS=0.88744(-0.00799,P=0.00,3W/8L,R1:0W/3L) | timsNEG=0.80729(+0.02083,P=0.59,1W/1L,R1:1W/0L)
+  10-Block (Our8 + NEON_SPEC + NEON_GR) [Lin] | timsNP=0.87588(-0.01247,P=0.00,1W/14L,R1:0W/5L) | timsPOS=0.88500(-0.01044,P=0.00,1W/12L,R1:0W/4L) | timsNEG=0.74479(-0.04167,P=0.00,0W/2L,R1:0W/1L)
+  10-Block (Our8 + NEON_SPEC + NEON_GR) [Ens] | timsNP=0.88080(-0.00754,P=0.01,4W/8L,R1:0W/3L) | timsPOS=0.88845(-0.00698,P=0.02,4W/6L,R1:0W/3L) | timsNEG=0.77083(-0.01562,P=0.00,0W/2L,R1:0W/0L)
+  16-Model (Our8 + all 8 Neon17, wd0.30) [Lin] | timsNP=0.88056(-0.00779,P=0.04,4W/12L,R1:1W/4L) | timsPOS=0.88855(-0.00688,P=0.08,4W/10L,R1:1W/4L) | timsNEG=0.76562(-0.02083,P=0.00,0W/2L,R1:0W/0L)
+  16-Model (Our8 + all 8 Neon17, wd0.30) [Ens] | timsNP=0.88412(-0.00423,P=0.19,5W/11L,R1:2W/3L) | timsPOS=0.89221(-0.00322,P=0.26,5W/9L,R1:2W/3L) | timsNEG=0.76771(-0.01875,P=0.00,0W/2L,R1:0W/0L)
+  16-Model (Our8 + all 8 Neon17, wd0.50) [Lin] | timsNP=0.87781(-0.01053,P=0.01,4W/16L,R1:1W/5L) | timsPOS=0.88797(-0.00746,P=0.07,4W/13L,R1:1W/4L) | timsNEG=0.73177(-0.05469,P=0.00,0W/3L,R1:0W/1L)
+  16-Model (Our8 + all 8 Neon17, wd0.50) [Ens] | timsNP=0.88402(-0.00433,P=0.19,5W/11L,R1:2W/3L) | timsPOS=0.89211(-0.00332,P=0.24,5W/9L,R1:2W/3L) | timsNEG=0.76771(-0.01875,P=0.00,0W/2L,R1:0W/0L)
+  Cascade: 8-Mod Meta v1 + Neon17 KEEP1      | timsNP=0.88779(-0.00055,P=0.29,4W/6L,R1:0W/0L) | timsPOS=0.89557(+0.00013,P=0.53,4W/5L,R1:0W/0L) | timsNEG=0.77604(-0.01042,P=0.00,0W/1L,R1:0W/0L)
+
+[WINNER] 8-Mod v1 | timsNP=0.88835 (delta vs 8-Mod v1: +0.00000)
+[NOTE] Neon17 did not beat 8-Mod v1 on timsNP OOF; skipping v3 push.
+[GOLD LAB v3 DONE in 513.9s!]

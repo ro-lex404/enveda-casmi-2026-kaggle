@@ -1,0 +1,40 @@
+================================================================================
+STEP 4: FINE-TUNE ICEBERG inten.pt (8 ep | LR=6e-05 | L2_SP=0.0005 | BS=32x2)
+================================================================================
+  [Ep 1/8 |  200/1127] loss=0.5244 ent=0.4582 cos=0.5018 lr=1.35e-05 skip=0 (127s)
+  [Ep 1/8 |  400/1127] loss=0.5000 ent=0.4821 cos=0.5269 lr=2.69e-05 skip=0 (253s)
+  [Ep 1/8 |  600/1127] loss=0.4866 ent=0.4954 cos=0.5404 lr=4.02e-05 skip=0 (379s)
+  [Ep 1/8 |  800/1127] loss=0.4752 ent=0.5067 cos=0.5519 lr=5.36e-05 skip=0 (505s)
+  [Ep 1/8 | 1000/1127] loss=0.4702 ent=0.5117 cos=0.5569 lr=6.00e-05 skip=0 (633s)
+  [Ep 1/8 | 1127/1127] loss=0.4670 ent=0.5150 cos=0.5601 lr=5.99e-05 skip=0 (713s)
+[Ep1_EMA           ] val396_timsNP=0.5169 (n=215) | cv1000_timsNP=0.7664 (n=191) | cv1000_F0pos=0.8373 (n=310) | 611.1s || 50/50 BLEND: val396=0.5460 | cv_timsNP=0.7739 | cv_F0pos=0.8412
+  >>> [NEW BEST SAVED] solo_sel=0.6416 (best=0.6442) | bld_sel=0.6599 (best=0.6599) -> /content/drive/MyDrive/casmi26_iceberg_tims/ckpts/best_timstof_inten_cv_zeroleak.pt
+  [Ep 2/8 |  200/1127] loss=0.4370 ent=0.5454 cos=0.5895 lr=5.96e-05 skip=0 (128s)
+  [Ep 2/8 |  400/1127] loss=0.4331 ent=0.5491 cos=0.5935 lr=5.91e-05 skip=0 (254s)
+  [Ep 2/8 |  600/1127] loss=0.4292 ent=0.5530 cos=0.5974 lr=5.85e-05 skip=0 (380s)
+  [Ep 2/8 |  800/1127] loss=0.4289 ent=0.5534 cos=0.5977 lr=5.76e-05 skip=0 (507s)
+  [Ep 2/8 | 1000/1127] loss=0.4257 ent=0.5566 cos=0.6009 lr=5.66e-05 skip=0 (634s)
+  [Ep 2/8 | 1127/1127] loss=0.4265 ent=0.5558 cos=0.6000 lr=5.59e-05 skip=0 (716s)
+[Ep2_EMA           ] val396_timsNP=0.4893 (n=215) | cv1000_timsNP=0.7550 (n=191) | cv1000_F0pos=0.8343 (n=310) | 611.4s || 50/50 BLEND: val396=0.5271 | cv_timsNP=0.7577 | cv_F0pos=0.8439
+  [Ep 3/8 |  200/1127] loss=0.4115 ent=0.5711 cos=0.6144 lr=5.47e-05 skip=0 (128s)
+  [Ep 3/8 |  400/1127] loss=0.4141 ent=0.5686 cos=0.6117 lr=5.33e-05 skip=0 (255s)
+  [Ep 3/8 |  600/1127] loss=0.4124 ent=0.5703 cos=0.6135 lr=5.17e-05 skip=0 (384s)
+  [Ep 3/8 |  800/1127] loss=0.4122 ent=0.5705 cos=0.6137 lr=5.01e-05 skip=0 (513s)
+  [Ep 3/8 | 1000/1127] loss=0.4115 ent=0.5712 cos=0.6145 lr=4.83e-05 skip=0 (640s)
+  [Ep 3/8 | 1127/1127] loss=0.4110 ent=0.5717 cos=0.6149 lr=4.71e-05 skip=0 (720s)
+[Ep3_EMA           ] val396_timsNP=0.4948 (n=215) | cv1000_timsNP=0.7566 (n=191) | cv1000_F0pos=0.8411 (n=310) | 616.2s || 50/50 BLEND: val396=0.5330 | cv_timsNP=0.7635 | cv_F0pos=0.8417
+  [Ep 4/8 |  200/1127] loss=0.4022 ent=0.5808 cos=0.6233 lr=4.51e-05 skip=0 (129s)
+  [Ep 4/8 |  400/1127] loss=0.3985 ent=0.5845 cos=0.6268 lr=4.31e-05 skip=0 (258s)
+  [Ep 4/8 |  600/1127] loss=0.4011 ent=0.5820 cos=0.6244 lr=4.09e-05 skip=0 (387s)
+  [Ep 4/8 |  800/1127] loss=0.4021 ent=0.5809 cos=0.6234 lr=3.87e-05 skip=0 (516s)
+  [Ep 4/8 | 1000/1127] loss=0.4014 ent=0.5816 cos=0.6241 lr=3.65e-05 skip=0 (644s)
+  [Ep 4/8 | 1127/1127] loss=0.4014 ent=0.5816 cos=0.6241 lr=3.50e-05 skip=0 (727s)
+[Ep4_EMA           ] val396_timsNP=0.4942 (n=215) | cv1000_timsNP=0.7515 (n=191) | cv1000_F0pos=0.8381 (n=310) | 616.5s || 50/50 BLEND: val396=0.5375 | cv_timsNP=0.7651 | cv_F0pos=0.8448
+  [Ep 5/8 |  200/1127] loss=0.3899 ent=0.5931 cos=0.6355 lr=3.27e-05 skip=0 (127s)
+  [Ep 5/8 |  400/1127] loss=0.3956 ent=0.5875 cos=0.6296 lr=3.04e-05 skip=0 (255s)
+  [Ep 5/8 |  600/1127] loss=0.3955 ent=0.5877 cos=0.6297 lr=2.81e-05 skip=0 (381s)
+  [Ep 5/8 |  800/1127] loss=0.3955 ent=0.5877 cos=0.6297 lr=2.57e-05 skip=0 (511s)
+  [Ep 5/8 | 1000/1127] loss=0.3957 ent=0.5875 cos=0.6295 lr=2.35e-05 skip=0 (640s)
+  [Ep 5/8 | 1127/1127] loss=0.3952 ent=0.5880 cos=0.6300 lr=2.20e-05 skip=0 (722s)
+[Ep5_EMA           ] val396_timsNP=0.4921 (n=215) | cv1000_timsNP=0.7599 (n=191) | cv1000_F0pos=0.8409 (n=310) | 608.2s || 50/50 BLEND: val396=0.5306 | cv_timsNP=0.7685 | cv_F0pos=0.8463
+  [Ep 6/8 |  200/1127] loss=0.3909 ent=0.5924 cos=0.6341 lr=1.98e-05 skip=0 (129s)

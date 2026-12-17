@@ -1,0 +1,8 @@
+{
+  "status": "complete",
+  "completed_batches": 2,
+  "total_batches": 2,
+  "model_archive": "catalogue_experiment.zip",
+  "elapsed_hours": 2.0523445102655553,
+  "panel_molecules": 120
+}

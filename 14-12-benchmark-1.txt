@@ -1,0 +1,43 @@
+[CUDA READY] Device=cuda (NVIDIA L4) | AMP=torch.bfloat16
+[INSTANT CACHE LOAD] /content/drive/MyDrive/casmi26_offline_val/new_paradigms_v12_rrkm_v14_val396_v1.pt keys=['v14_cv_cal', 'v14_cv_raw', 'v14_cv_excl', 'v12a_c75', 'v12a_ent', 'v12a_excl', 'v12b_c75', 'v12b_ent', 'rrkm_c75', 'rrkm_ent']
+
+====================================================================================================
+1) ZERO-LEAK STANDALONE MRR@25 ON VAL396 (NEW CC0 ARCHITECTURES vs OUR EXISTING STACK)
+====================================================================================================
+Model                              | timsNP(246) |  timsPOS |  timsNEG | Fold0(150) | NEG_ALL(76)
+----------------------------------------------------------------------------------------------------
+EXISTING: 4H-ICEBERG (POS)         |      0.4767 |   0.5098 |   0.0000 |     0.1607 |      0.1299
+EXISTING: GLACIER                  |      0.5717 |   0.5604 |   0.7344 |     0.7944 |      0.8498
+EXISTING: V10 2-Way (Van+timsCV)   |      0.4814 |   0.4810 |   0.4861 |     0.1606 |      0.2547
+EXISTING: DreaMS v2 BalNP          |      0.3132 |   0.3135 |   0.3075 |     0.1525 |      0.2082
+EXISTING: NEON17 8-Arch            |      0.3216 |   0.3216 |   0.3210 |     0.1609 |      0.2290
+EXISTING: OLD_CORE (7-Mod)         |      0.5646 |   0.5718 |   0.4613 |     0.1736 |      0.2119
+NEW: V14-56ch CV (cal_score)       |      0.3922 |   0.3879 |   0.4547 |     0.1533 |      0.2529
+NEW: V14-56ch CV (raw c75)         |      0.3834 |   0.3772 |   0.4716 |     0.1548 |      0.2560
+NEW: V14-56ch E_excl (IDF)         |      0.3219 |   0.3270 |   0.2491 |     0.1421 |      0.2080
+NEW: V14-56ch Combo (+E_excl)      |      0.3828 |   0.3799 |   0.4243 |     0.1258 |      0.2057
+NEW: GenFwdDAG V12a (ep18)         |      0.4780 |   0.4812 |   0.4314 |     0.1400 |      0.2288
+NEW: GenFwdDAG V12b (ep14)         |      0.4611 |   0.4630 |   0.4351 |     0.1468 |      0.2424
+NEW: GenFwdDAG V12 2-Seed          |      0.4830 |   0.4851 |   0.4532 |     0.1208 |      0.2057
+NEW: GenFwdDAG V12a E_excl         |      0.3810 |   0.3868 |   0.2971 |     0.1245 |      0.1942
+NEW: NeuralRRKM V1 (kinetics)      |      0.4554 |   0.4609 |   0.3763 |     0.1487 |      0.2210
+NEW: Combined (V14+V12+RRKM)       |      0.4404 |   0.4393 |   0.4559 |     0.1174 |      0.2041
+OLD_CORE + NEON17 (V24B proxy)     |      0.5293 |   0.5297 |   0.5244 |     0.1594 |      0.2385
+SUPER-ALL (+V14+V12+RRKM!)         |      0.5206 |   0.5232 |   0.4824 |     0.1418 |      0.2221
+
+[ORTHOGONALITY ON timsNP (n=246)]
+  Corr(V14-56ch  , ...) | ICE=0.696 | V10=0.887 | DM2=0.419 | NEON17=0.508
+  Corr(V12-2Seed , ...) | ICE=0.709 | V10=0.914 | DM2=0.445 | NEON17=0.526
+  Corr(NeuralRRKM, ...) | ICE=0.697 | V10=0.897 | DM2=0.431 | NEON17=0.516
+  Corr(V14_E_excl, ...) | ICE=0.570 | V10=0.717 | DM2=0.355 | NEON17=0.405
+
+[ALL DONE in 0.8m]
+
+[PAIRED BOOTSTRAP vs V24B PROXY (OLD_CORE 0.65 + NEON17 0.35)]
+  + V14-56ch Combo (w=0.25)          | timsNP=-0.01740 (P=0.017 43W/48L) | ALL396=-0.01309 (P=0.018 71W/111L) | NEG=-0.00314 (P=0.429 15W/25L)
+  + GenFwdDAG V12 2-Seed (w=0.25)    | timsNP=+0.00645 (P=0.820 65W/26L) | ALL396=+0.00135 (P=0.584 89W/95L) | NEG=-0.00031 (P=0.484 16W/28L)
+  + NeuralRRKM V1 (w=0.20)           | timsNP=-0.00418 (P=0.281 50W/29L) | ALL396=-0.00479 (P=0.187 67W/83L) | NEG=-0.00858 (P=0.101 10W/21L)
+  + V14 E_excl ONLY (w=0.15)         | timsNP=-0.01455 (P=0.011 30W/40L) | ALL396=-0.01227 (P=0.002 48W/88L) | NEG=-0.00470 (P=0.300 11W/19L)
+  + ALL 3 NEW (w=0.30, SUPER_ALL)    | timsNP=-0.00879 (P=0.164 56W/44L) | ALL396=-0.01212 (P=0.041 86W/118L) | NEG=-0.01645 (P=0.091 15W/28L)
+  + ALL 3 NEW (w=0.40)               | timsNP=-0.00927 (P=0.198 60W/45L) | ALL396=-0.01250 (P=0.055 91W/125L) | NEG=-0.01551 (P=0.118 18W/29L)
+  + ALL 3 NEW (w=0.50)               | timsNP=-0.01621 (P=0.093 66W/51L) | ALL396=-0.01825 (P=0.021 100W/137L) | NEG=-0.02299 (P=0.059 20W/31L)

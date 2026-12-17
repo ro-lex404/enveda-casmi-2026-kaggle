@@ -1,0 +1,64 @@
+
+k = Path('/content/drive/MyDrive/casmi26_modelA/kaggle.json')
+for d in (Path.home() / '.kaggle/kaggle.json', Path.home() / '.config/kaggle/kaggle.json'):
+    d.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(k, d)
+    os.chmod(d, 0o600)
+c = json.loads(k.read_text())
+os.environ['KAGGLE_USERNAME'], os.environ['KAGGLE_KEY'] = c['username'], c['key']
+os.environ['KAGGLE_CONFIG_DIR'] = str(Path.home() / '.kaggle')
+subprocess.run([sys.executable, '-m', 'kaggle.cli', 'datasets', 'download',
+                'rohanalexbimal/casmi26-offline-val396-cache-v1', '-f', 'colab_24_v10_isomerrank_timstof_ft.py',
+
+Mounted at /content/drive
+[SETUP] V10-IsomerRank | Mode=cv_zeroleak | Seed=20261214 | Ep=4 | BS=16x3 | w_rank=0.5 m=0.08 | Device=cuda (NVIDIA L4)
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Dataset URL: https://www.kaggle.com/datasets/jnliang/casmi26-scorer-v10-fwdfrag
+License(s): CC0-1.0
+Downloading casmi26-scorer-v10-fwdfrag.zip to /content/v10_ir_work/v10_kit
+100% 74.7M/74.7M [00:00<00:00, 120MB/s]
+
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Dataset URL: https://www.kaggle.com/datasets/rohanalexbimal/casmi26-offline-val396-cache-v1
+License(s): CC0-1.0
+Downloading casmi26-offline-val396-cache-v1.zip to /content/v10_ir_work/val396_cache
+100% 5.74M/5.74M [00:00<00:00, 78.2MB/s]
+
+[COPIED CORPUS in 10.2s] /content/v10_ir_work/v10_tims_corpus_cv_zeroleak_v1.pt
+[CORPUS LOADED] mols=44,961 | specs=139,815
+[HARD ISOMERS READY in 31.2s] exact_same_FM=29,945/44,961 (66.6%) | total_with_decoy=44,651
+[VAL396 READY in 40.4s] 9,660 unique cands
+[INIT CKPT] best_validation_v10_fwdfrag.pt
+[VANILLA V10] timsNP=0.4675 | POS=0.4668 | NEG=0.4785 | Fold0=0.1532
+[CURRENT V24-B 2-WAY (Van+timsCV)] timsNP=0.4817 | POS=0.4815 | NEG=0.4846 | Fold0=0.1606
+
+========================================================================================
+TRAINING V10-IsomerRank | mode=cv_zeroleak | Ep=4 | specs/ep=28,000 | BS=16x3 | w_rank=0.5
+========================================================================================
+  [Ep 1/4 | step   10/583] spec=0.2853 rank=0.0182 c75_gap=+0.5271 win=95.7% lr=1.88e-06 (4s)
+  [Ep 1/4 | step  100/583] spec=0.2977 rank=0.0245 c75_gap=+0.4964 win=93.0% lr=1.88e-05 (39s)
+  [Ep 1/4 | step  150/583] spec=0.3019 rank=0.0246 c75_gap=+0.4931 win=93.0% lr=2.82e-05 (58s)
+  [Ep 1/4 | step  300/583] spec=0.2962 rank=0.0248 c75_gap=+0.4923 win=92.8% lr=3.48e-05 (116s)
+  [Ep 1/4 | step  450/583] spec=0.2934 rank=0.0247 c75_gap=+0.4933 win=92.8% lr=3.38e-05 (174s)
+[Ep 1 EMA (35.0s)] SOLO: timsNP=0.4681 (POS=0.4662, NEG=0.4962, F0=0.1511) || 2-WAY: timsNP=0.4655 (POS=0.4633, NEG=0.4969) || 3-WAY (40/30/30): timsNP=0.4759 (POS=0.4753, NEG=0.4850)
+  >>> [NEW BEST SAVED] sel=0.4732 -> /content/drive/MyDrive/casmi26_v10_tims/ckpts/best_v10_isomerrank_cv_zeroleak.pt (85.3 MB)
+  [Ep 2/4 | step   10/583] spec=0.2915 rank=0.0232 c75_gap=+0.5019 win=91.9% lr=3.23e-05 (4s)
+  [Ep 2/4 | step  100/583] spec=0.2902 rank=0.0253 c75_gap=+0.4907 win=92.2% lr=3.10e-05 (39s)
+  [Ep 2/4 | step  150/583] spec=0.2895 rank=0.0244 c75_gap=+0.4933 win=92.7% lr=3.02e-05 (58s)
+  [Ep 2/4 | step  300/583] spec=0.2890 rank=0.0241 c75_gap=+0.4956 win=92.7% lr=2.75e-05 (117s)
+  [Ep 2/4 | step  450/583] spec=0.2867 rank=0.0241 c75_gap=+0.4979 win=92.8% lr=2.44e-05 (175s)
+[Ep 2 EMA (34.9s)] SOLO: timsNP=0.4677 (POS=0.4656, NEG=0.4978, F0=0.1465) || 2-WAY: timsNP=0.4628 (POS=0.4605, NEG=0.4962) || 3-WAY (40/30/30): timsNP=0.4733 (POS=0.4718, NEG=0.4950)
+  [Ep 3/4 | step   10/583] spec=0.2758 rank=0.0241 c75_gap=+0.5010 win=93.1% lr=2.12e-05 (4s)
+  [Ep 3/4 | step  100/583] spec=0.2820 rank=0.0229 c75_gap=+0.5092 win=94.0% lr=1.91e-05 (39s)
+  [Ep 3/4 | step  150/583] spec=0.2822 rank=0.0232 c75_gap=+0.5069 win=93.9% lr=1.80e-05 (58s)
+  [Ep 3/4 | step  300/583] spec=0.2845 rank=0.0236 c75_gap=+0.5010 win=93.6% lr=1.46e-05 (117s)
+  [Ep 3/4 | step  450/583] spec=0.2810 rank=0.0237 c75_gap=+0.5027 win=93.2% lr=1.14e-05 (175s)
+[Ep 3 EMA (35.1s)] SOLO: timsNP=0.4668 (POS=0.4649, NEG=0.4938, F0=0.1514) || 2-WAY: timsNP=0.4614 (POS=0.4590, NEG=0.4963) || 3-WAY (40/30/30): timsNP=0.4734 (POS=0.4718, NEG=0.4959)
+  [Ep 4/4 | step   10/583] spec=0.2872 rank=0.0297 c75_gap=+0.4790 win=91.1% lr=8.74e-06 (4s)
+  [Ep 4/4 | step  100/583] spec=0.2751 rank=0.0238 c75_gap=+0.5022 win=92.7% lr=7.29e-06 (39s)
+  [Ep 4/4 | step  150/583] spec=0.2754 rank=0.0235 c75_gap=+0.5032 win=92.7% lr=6.57e-06 (58s)
+  [Ep 4/4 | step  300/583] spec=0.2769 rank=0.0232 c75_gap=+0.5071 win=92.9% lr=4.84e-06 (117s)
+  [Ep 4/4 | step  450/583] spec=0.2782 rank=0.0234 c75_gap=+0.5058 win=92.9% lr=3.80e-06 (175s)
+[Ep 4 EMA (34.8s)] SOLO: timsNP=0.4608 (POS=0.4607, NEG=0.4627, F0=0.1524) || 2-WAY: timsNP=0.4741 (POS=0.4726, NEG=0.4956) || 3-WAY (40/30/30): timsNP=0.4705 (POS=0.4694, NEG=0.4855)
+
+[V10-ISOMERRANK DONE in 20.1m!]

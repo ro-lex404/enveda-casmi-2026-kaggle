@@ -1,0 +1,67 @@
+[DAG BUILD train_full_refit] 44,960 SMILES (8 CPU workers)...
+  [train_full_refit] 5,000/44,960 ok=5,000 (17.4s)
+  [train_full_refit] 10,000/44,960 ok=10,000 (35.0s)
+  [train_full_refit] 15,000/44,960 ok=15,000 (83.2s)
+  [train_full_refit] 20,000/44,960 ok=20,000 (105.4s)
+  [train_full_refit] 25,000/44,960 ok=25,000 (119.2s)
+  [train_full_refit] 30,000/44,960 ok=30,000 (132.0s)
+  [train_full_refit] 35,000/44,960 ok=35,000 (141.9s)
+  [train_full_refit] 40,000/44,960 ok=40,000 (151.9s)
+  [train_full_refit] 44,960/44,960 ok=44,960 (160.4s)
+[DAG SAVED train_full_refit] /content/drive/MyDrive/casmi26_v12_tims/cache/v12_dag_train_full_refit_v1.pt (823.9 MB)
+[DAG LOAD val396] 9,660 mols in 2.6s (v12_dag_val396_v1.pt)
+==========================================================================================
+[SETUP] GenFwdDAG-V12 timsTOF/NP FT | Mode=full_refit | Init=v12_ep18_best.pt | Tag=v12a_tims
+        Device=cuda (NVIDIA L4) | AMP=torch.bfloat16 | BS=24x2 | LR=2.0e-05 | L2SP=2.0e-04 | Ep=2
+        Corpus: mols=44,960 | specs=139,941 | counts={0: 39769, 1: 38715, 2: 5345, 3: 56112}
+==========================================================================================
+[VANILLA v12_ep18_best.pt (56.3s)] timsNP=0.4750 | POS=0.4781 | NEG=0.4314 | NEG_ALL=0.2288
+[VANILLA V12 2-SEED (v12a+v12b)] timsNP=0.4778 | POS=0.4795 | NEG=0.4543 | NEG_ALL=0.2458
+  [Ep 1/2 | step  125/1500] lr=2.00e-05 tot=0.4206 spec=0.3282 c75=0.6304 (42s)
+  [Ep 1/2 | step  250/1500] lr=1.96e-05 tot=0.3692 spec=0.2862 c75=0.6677 (83s)
+  [Ep 1/2 | step  375/1500] lr=1.85e-05 tot=0.3730 spec=0.2891 c75=0.6644 (125s)
+  [Ep 1/2 | step  500/1500] lr=1.68e-05 tot=0.3742 spec=0.2900 c75=0.6632 (166s)
+  [Ep 1/2 | step  625/1500] lr=1.47e-05 tot=0.3706 spec=0.2868 c75=0.6648 (208s)
+  [Ep 1/2 | step  750/1500] lr=1.22e-05 tot=0.3719 spec=0.2880 c75=0.6644 (250s)
+  [EVAL ep1_s750 (62.1s)] SOLO: timsNP=0.4954 (POS=0.4994 NEG=0.4373) NEG_ALL=0.2359 Fold0=0.1433 | 50/50_self=0.4829 | 3Way(30/30/40) timsNP=0.4986 NEG=0.4793 NEG_ALL=0.2465
+    >>> [SAVED BEST] best_v12_v12a_tims_full_refit.pt (sel=750.0000)
+  [Ep 2/2 | step  875/1500] lr=9.67e-06 tot=0.3704 spec=0.2868 c75=0.6653 (43s)
+  [Ep 2/2 | step 1000/1500] lr=7.23e-06 tot=0.3654 spec=0.2827 c75=0.6694 (84s)
+  [Ep 2/2 | step 1125/1500] lr=5.09e-06 tot=0.3653 spec=0.2828 c75=0.6698 (126s)
+  [Ep 2/2 | step 1250/1500] lr=3.42e-06 tot=0.3750 spec=0.2903 c75=0.6613 (168s)
+  [Ep 2/2 | step 1375/1500] lr=2.36e-06 tot=0.3654 spec=0.2826 c75=0.6690 (210s)
+  [Ep 2/2 | step 1500/1500] lr=2.00e-06 tot=0.3594 spec=0.2774 c75=0.6719 (251s)
+  [EVAL ep2_s1500 (55.8s)] SOLO: timsNP=0.4989 (POS=0.5032 NEG=0.4379) NEG_ALL=0.2302 Fold0=0.1396 | 50/50_self=0.4891 | 3Way(30/30/40) timsNP=0.5015 NEG=0.4891 NEG_ALL=0.2469
+    >>> [SAVED BEST] best_v12_v12a_tims_full_refit.pt (sel=1500.0000)
+
+[ALL DONE in 14.8m] Best -> /content/drive/MyDrive/casmi26_v12_tims/ckpts/best_v12_v12a_tims_full_refit.pt
+[DAG LOAD train_full_refit] 44,960 mols in 8.2s (v12_dag_train_full_refit_v1.pt)
+[DAG LOAD val396] 9,660 mols in 1.6s (v12_dag_val396_v1.pt)
+==========================================================================================
+[SETUP] GenFwdDAG-V12 timsTOF/NP FT | Mode=full_refit | Init=v12b_ep14_best.pt | Tag=v12b_tims
+        Device=cuda (NVIDIA L4) | AMP=torch.bfloat16 | BS=24x2 | LR=2.0e-05 | L2SP=2.0e-04 | Ep=2
+        Corpus: mols=44,960 | specs=139,941 | counts={0: 39769, 1: 38715, 2: 5345, 3: 56112}
+==========================================================================================
+[VANILLA v12b_ep14_best.pt (56.9s)] timsNP=0.4607 | POS=0.4625 | NEG=0.4351 | NEG_ALL=0.2424
+[VANILLA V12 2-SEED (v12a+v12b)] timsNP=0.4778 | POS=0.4795 | NEG=0.4543 | NEG_ALL=0.2458
+  [Ep 1/2 | step  125/1500] lr=2.00e-05 tot=0.4444 spec=0.3477 c75=0.6131 (42s)
+  [Ep 1/2 | step  250/1500] lr=1.96e-05 tot=0.3823 spec=0.2965 c75=0.6572 (84s)
+  [Ep 1/2 | step  375/1500] lr=1.85e-05 tot=0.3867 spec=0.3000 c75=0.6534 (126s)
+  [Ep 1/2 | step  500/1500] lr=1.68e-05 tot=0.3772 spec=0.2928 c75=0.6624 (167s)
+  [Ep 1/2 | step  625/1500] lr=1.47e-05 tot=0.3754 spec=0.2906 c75=0.6608 (209s)
+  [Ep 1/2 | step  750/1500] lr=1.22e-05 tot=0.3694 spec=0.2863 c75=0.6677 (251s)
+  [EVAL ep1_s750 (62.3s)] SOLO: timsNP=0.4757 (POS=0.4758 NEG=0.4751) NEG_ALL=0.2462 Fold0=0.1445 | 50/50_self=0.4693 | 3Way(30/30/40) timsNP=0.4770 NEG=0.4873 NEG_ALL=0.2484
+    >>> [SAVED BEST] best_v12_v12b_tims_full_refit.pt (sel=750.0000)
+  [Ep 2/2 | step  875/1500] lr=9.67e-06 tot=0.3768 spec=0.2923 c75=0.6619 (43s)
+  [Ep 2/2 | step 1000/1500] lr=7.23e-06 tot=0.3791 spec=0.2938 c75=0.6589 (85s)
+  [Ep 2/2 | step 1125/1500] lr=5.09e-06 tot=0.3702 spec=0.2866 c75=0.6653 (126s)
+  [Ep 2/2 | step 1250/1500] lr=3.42e-06 tot=0.3650 spec=0.2821 c75=0.6685 (168s)
+  [Ep 2/2 | step 1375/1500] lr=2.36e-06 tot=0.3728 spec=0.2890 c75=0.6649 (210s)
+  [Ep 2/2 | step 1500/1500] lr=2.00e-06 tot=0.3682 spec=0.2851 c75=0.6675 (252s)
+  [EVAL ep2_s1500 (55.9s)] SOLO: timsNP=0.4750 (POS=0.4745 NEG=0.4817) NEG_ALL=0.2506 Fold0=0.1463 | 50/50_self=0.4707 | 3Way(30/30/40) timsNP=0.4762 NEG=0.4921 NEG_ALL=0.2497
+    >>> [SAVED BEST] best_v12_v12b_tims_full_refit.pt (sel=1500.0000)
+
+[ALL DONE in 11.9m] Best -> /content/drive/MyDrive/casmi26_v12_tims/ckpts/best_v12_v12b_tims_full_refit.pt
+Python 3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+=>>> 

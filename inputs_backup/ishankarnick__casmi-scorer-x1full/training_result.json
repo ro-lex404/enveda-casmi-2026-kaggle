@@ -1,0 +1,7 @@
+{
+  "best_epoch": 0,
+  "best_diagnostic_mrr25": null,
+  "completed_epochs": 210,
+  "time_budget_exhausted": false,
+  "final_model_training": "full data refit"
+}

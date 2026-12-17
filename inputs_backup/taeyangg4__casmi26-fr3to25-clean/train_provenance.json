@@ -1,0 +1,107 @@
+{
+ "version": "1.0.0",
+ "item": "H-A-111 s3b",
+ "created": "2026-11-14T20:32:55+0900",
+ "args": {
+  "gpu": 0,
+  "tag": "clean_v1:full",
+  "no_frag": false,
+  "epochs": 12,
+  "d": 128,
+  "layers": 5,
+  "bq": 64,
+  "lr": 0.0005,
+  "wd": 0.0001,
+  "seed": 20261113,
+  "warmup": 500,
+  "trainer": "fr_train_clean_v1.py",
+  "trainer_version": "1.0.0"
+ },
+ "info": {
+  "train_queries": 254971,
+  "train_cands": 4480060,
+  "val_queries": 10812,
+  "val_cands": 189992,
+  "val_masked_leak": 0,
+  "store_bytes": 10265459856,
+  "load_s": 146.2,
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER",
+  "gpu_mem_cap": {
+   "gb": 5.5,
+   "fraction": 0.3439,
+   "device_total_gb": 15.99
+  }
+ },
+ "val_baselines": {
+  "random_expected_mrr": 0.21921048169108323,
+  "share_le2_mrr": 0.6819368799067675,
+  "sqrt_share_le2_mrr": 0.6890462606141542,
+  "share_le1_mrr": 0.677677768359991
+ },
+ "n_params": 767942,
+ "versions": {
+  "python": "3.12.13",
+  "numpy": "2.1.3",
+  "pandas": "2.3.3",
+  "rdkit": "2026.03.3",
+  "numba": "0.61.2",
+  "torch": "2.11.0+cu126",
+  "cuda": "12.6"
+ },
+ "script_sha256": "ea363ad5143d49beb49d5622c8f85d6bb8c18a9a88c1e296e1f2dc98928d4f3c",
+ "modules": {
+  "fragfeat.py": "7b54023d89617fafebbd052e500dba30a7825d8e6893e8bf6567fe11ab7f8ecf",
+  "model.py": "b6276a285903181455df40bfe1215788f31f3ed6466066152efa68d2f21f596d"
+ },
+ "data_summary_sha256": "c142b6c5743e011d801894719bd24d362b5d79409c080a1988049592e63144cc",
+ "data_files": {
+  "train_000.npz": "0844cef3fd23be2c4691da4c3155dfe15bc8e657545b1f1fd3f95d9afc111dd1",
+  "train_001.npz": "0389c77719dded47bf7201a03f40422e2276f72c4f6baf52cbb72bf9df4b1132",
+  "train_002.npz": "87f15e1f191d29f68ebc2f2cce9a30faf7ab250580c9360ccaaebaf1d58f3788",
+  "train_003.npz": "55d1a5ae38b39803c1f78db3325b7d570434ac405d2157f62321e4fef0803bfa",
+  "train_004.npz": "879877a8eee99706e001cafe09164e1ccf0e2b05ad0a4cb0cb2cb7da59ebec00",
+  "train_005.npz": "eac8579b9f325df80f4e91cffee0dc9dfb40e98427f5d17d91f6b0c4bc1755ba",
+  "train_006.npz": "46382eafd45cf248e7114894c3e8e7081d206be4fa3374e7cfa329fc0f3bcbd3",
+  "train_007.npz": "39be4f56696bbe4241abdfd6cca9498277dc502de120d54beac2b4c1bf33467f",
+  "train_008.npz": "7b6c3d07cf31cc55d9ebe2726e1008b7ebbcf4772d86ca8934f63c8a513c4a2a",
+  "train_009.npz": "d0e03952e283d16e3b6cd5642ce876026e90b7517605d91f54bdc15094194894",
+  "train_010.npz": "ad892aa8d1b428d6b6d12713e3b984ac3ba836cff5ea4c78a196af3fdd106c18",
+  "train_011.npz": "0d2fbc1a6bc87abb4a13e0a5a2aa48fb3962107d3df71af1cf79f514f74f4581",
+  "train_012.npz": "8cd2bdb78d6ad2cef4d232fdaa703c4182b0e28a568dbfba67ebb27bd26578e7",
+  "train_013.npz": "49aa844b01cfdb0e05b3cd9fb56e28fbd827365306b11054ba71d57fa10afbbe",
+  "train_014.npz": "dd321bb9d847bf6af4fb61552a5ad91b6db0c48dbc1e2737a8c7e51f5d631924",
+  "train_015.npz": "b2d3ea51bff524b2075b4ef905ee7e6af72804989920b573902220ad05f52b29",
+  "train_016.npz": "f61ff0b68def607b1799e2bc9988194db30c1a4f78ac18c22ed28e174e67c148",
+  "train_017.npz": "7a7dfcb65fc2a9b08d37548a9fc4fc8056b00f986c7adc2a46068450136307a3",
+  "train_018.npz": "1849ddf8964ae21014e28a71c27f4d8acccd52fc3a50b53ab10b4687d181315d",
+  "train_019.npz": "5493bd71d1842c303e03dabe37552eae0964c84eee31acee5f30a6099f1778e9",
+  "train_020.npz": "b77ab80150c03b736a5d5f3a97ef97ccf9e5768b969c47c3f8db026d806e04c9",
+  "train_021.npz": "0827de547b01d9cef1cfcb70267457cea11d355e868bdaee66b43ff3013d571d",
+  "train_022.npz": "2960f6a413aebb4c381a5f7bcbd25e364e64dce08c27fd0ff1443ef709d871fa",
+  "train_023.npz": "596275767eec6175a63e6ccfbdea898c5062f64b2c0729a498ee08b6f48db104",
+  "train_024.npz": "e1c5bfd1c282f6b48b32bb91740829ba14fd0def4d7c83ff700ad4d5c31e2fdc",
+  "train_025.npz": "096beb5294ebf2e9dad2ad3de94b40161f6c890561f6d06ef86e07866a2308fe",
+  "train_026.npz": "ff10ed8e5b384e3aad9d71d3cba5dac0a3509b034a2241523b4d118848629291",
+  "train_027.npz": "f28c98364304086c48a91a0b562fe3c576cf2d15c8e1793220dcac972eb58e0a",
+  "train_028.npz": "045f02ddfa2998a8c770dad8cc2e3f91a8f12545c07d8ea04ffac0ab9d6d53a2",
+  "train_029.npz": "f118c398cfb4ea0186ec3ff40fa176fe3f87b7bb8107bc2b17db9c8027dc9dd6",
+  "train_030.npz": "73c5e3b313afc4a9efd2846a3de4970e27f68a1080e06584657308f6678e7bcf",
+  "train_031.npz": "2bdf3668bb57fdfe7c38b4fa17c13b50c15960f33e889b9478d7f44dd8716a0d",
+  "val_000.npz": "9887e4bf4e4466a54897e2f9a17014e9ff1ba89ae873db160d97d17d380ae4ea",
+  "val_001.npz": "c808be57b7ce3a8ef39379a44865f0277c486a1f7d95651802cf537c04061b58"
+ },
+ "inputs": {
+  "data/queries.parquet": "f84a0242f057f0ad8bc8b2c3c30d82c7c75be9a854d8ef96b6f37240a15779d5",
+  "data/pool.parquet": "8d61ee36ed699044c2e122ae947beb189e4a331cfde7e3ccb72c2ececd92ceef"
+ },
+ "whitelist": {
+  "data/raw/train.parquet": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+  "data/derived/structure_keys.parquet": "9c68c4a3b12395c61c8f430d5e2f333f6d88a0caa5540657d1043b3b86facc7f",
+  "data/derived/structdb_v1/entries.parquet": "b976eff78cd20981d5dbe5e1dc1f9ae3de5d368ced9a414b0b2c008f03cc6e01",
+  "runs/20261104_h54_s2/pool_chem/pool_chemistry.json": "d84cd40ea83271997539749b9e3e7c140b4536116911a0b1c6e4482fa765c767",
+  "runs/20261113_h111_s2_fr2to25/dataset/fragfeat.py": "7b54023d89617fafebbd052e500dba30a7825d8e6893e8bf6567fe11ab7f8ecf",
+  "runs/20261113_h111_s2_fr2to25/dataset/model.py": "b6276a285903181455df40bfe1215788f31f3ed6466066152efa68d2f21f596d"
+ },
+ "determinism": "seeded (torch, numpy, per-epoch permutation); CUDA index_add_ atomics and TF32 make runs close but not bit-identical"
+}

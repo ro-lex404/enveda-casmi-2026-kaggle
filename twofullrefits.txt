@@ -1,0 +1,107 @@
+[SETUP] GPU=Tesla T4 | RUN_FULL_REFIT=True | PUSH_KAGGLE_DS=True
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Dataset URL: https://www.kaggle.com/datasets/ahmedberatozer/casmi26-iceberg
+License(s): other
+Downloading casmi26-iceberg.zip to /content/ice_ft_work/casmi26_iceberg
+100%|██████████| 61.2M/61.2M [00:04<00:00, 15.9MB/s]
+
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Dataset URL: https://www.kaggle.com/datasets/rohanalexbimal/casmi26-offline-val396-cache-v1
+License(s): CC0-1.0
+Downloading casmi26-offline-val396-cache-v1.zip to /content/ice_ft_work/val396_cache
+100%|██████████| 5.59M/5.59M [00:01<00:00, 3.18MB/s]
+
+[LOADED] gen.pt (FROZEN) + 3 inten heads: ['msg_all', 'tims_cv', 'pure_cv']
+
+================================================================================
+PART A: 3-HEAD timsTOF-ICEBERG ZERO-LEAK END-TO-END VAL396 GATE
+================================================================================
+[3-HEAD PASS] Scoring 349 POS mols (16,499 unique jobs, gen.pt ONCE + 3 inten heads)...
+/content/ice_ft_work/casmi26_iceberg/src/ms_pred/nn_utils/nn_utils.py:1155: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/Context.cpp:848.)
+  adj = torch.sparse_coo_tensor(indices=torch.stack((row, col)), values=value, size=(N, N))
+[TIMING PROOF] gen.pt=367.5s | ALL 3 inten.pt heads=174.8s (58.3s/head!) | total=572.2s
+[SAVED] /content/drive/MyDrive/casmi26_offline_val/timstof_iceberg_val396_v1.pt
+
+--- [1] SAME-FORMULA SOLO MRR@25 (ALL 302 POS MOLS IN VAL396!) ---
+  [SAME-FM SOLO] Vanilla msg_all (1-Head)         | ALL_396=0.4289(346) | timsNP=0.5344(215) | Fold0=0.2558(131)
+  [SAME-FM SOLO] 2-Head: 0.50 msg + 0.50 tims_cv  | ALL_396=0.4379(346) | timsNP=0.5484(215) | Fold0=0.2567(131)
+  [SAME-FM SOLO] 2-Head: 0.50 msg + 0.50 pure_cv  | ALL_396=0.4336(346) | timsNP=0.5396(215) | Fold0=0.2597(131)
+  [SAME-FM SOLO] 3-Head A: 0.40 msg+0.30 tims+0.30 pure | ALL_396=0.4334(346) | timsNP=0.5397(215) | Fold0=0.2589(131)
+  [SAME-FM SOLO] 3-Head B: 0.50 msg+0.25 tims+0.25 pure | ALL_396=0.4381(346) | timsNP=0.5464(215) | Fold0=0.2603(131)
+  [SAME-FM SOLO] 3-Head C: 0.34 msg+0.33 tims+0.33 pure | ALL_396=0.4261(346) | timsNP=0.5300(215) | Fold0=0.2556(131)
+
+--- [2] ZERO-LEAK END-TO-END STEP-6 POS (`gl_fuse`, KEEP1=True, vs Vanilla msg_all!) ---
+  2H (0.50 msg + 0.50 tims_cv)               | ALL_396=0.88359 (+0.00000, P=0.00, 0W/0L) | timsNP=0.85767 (+0.00000, P=0.00, 0W/0L) | Fold0=0.92611 (+0.00000, P=0.00, 0W/0L)
+  2H (0.50 msg + 0.50 pure_cv)               | ALL_396=0.88359 (+0.00000, P=0.00, 0W/0L) | timsNP=0.85767 (+0.00000, P=0.00, 0W/0L) | Fold0=0.92611 (+0.00000, P=0.00, 0W/0L)
+  3H A (0.40 msg + 0.30 tims + 0.30 pure)    | ALL_396=0.88359 (+0.00000, P=0.00, 0W/0L) | timsNP=0.85767 (+0.00000, P=0.00, 0W/0L) | Fold0=0.92611 (+0.00000, P=0.00, 0W/0L)
+  3H B (0.50 msg + 0.25 tims + 0.25 pure)    | ALL_396=0.88359 (+0.00000, P=0.00, 0W/0L) | timsNP=0.85767 (+0.00000, P=0.00, 0W/0L) | Fold0=0.92611 (+0.00000, P=0.00, 0W/0L)
+  3H A + gentle MIST wPos=0.08               | ALL_396=0.88359 (+0.00000, P=0.00, 0W/0L) | timsNP=0.85767 (+0.00000, P=0.00, 0W/0L) | Fold0=0.92611 (+0.00000, P=0.00, 0W/0L)
+  3H A + gentle MIST wPos=0.12               | ALL_396=0.88354 (-0.00005, P=0.40, 2W/2L) | timsNP=0.85755 (-0.00011, P=0.33, 1W/2L) | Fold0=0.92616 (+0.00005, P=0.63, 1W/0L)
+  3H A + gentle MIST wPos=0.18               | ALL_396=0.88355 (-0.00004, P=0.44, 4W/3L) | timsNP=0.85753 (-0.00013, P=0.34, 3W/3L) | Fold0=0.92622 (+0.00011, P=0.63, 1W/0L)
+
+================================================================================
+PART B: FAST 2-EPOCH PURE-timsTOF FULL REFIT (Seed 20261209, ~25m on L4)
+================================================================================
+Downloading train.parquet to /content/ice_ft_work/comp
+100%|██████████| 2.82G/2.82G [03:27<00:00, 14.6MB/s]
+
+[FULL SCAN 616.6s] Selected 36,000/605,096 pure timsTOF spectra -> /content/drive/MyDrive/casmi26_iceberg_tims/cache/ice_puretims_pos_full_refit_v1.pt
+  [FullRefit Ep 1/2 |  300/1501] loss=0.5026 ent=0.4790 cos=0.5251 skip=0 (229s)
+  [FullRefit Ep 1/2 |  600/1501] loss=0.4771 ent=0.5040 cos=0.5513 skip=0 (455s)
+  [FullRefit Ep 1/2 |  900/1501] loss=0.4639 ent=0.5171 cos=0.5645 skip=0 (681s)
+  [FullRefit Ep 1/2 | 1200/1501] loss=0.4583 ent=0.5229 cos=0.5700 skip=0 (912s)
+  [FullRefit Ep 1/2 | 1500/1501] loss=0.4522 ent=0.5289 cos=0.5760 skip=0 (1142s)
+  [FullRefit Ep 1/2 | 1501/1501] loss=0.4522 ent=0.5290 cos=0.5760 skip=0 (1142s)
+  [FullRefit Ep 2/2 |  300/1501] loss=0.4219 ent=0.5593 cos=0.6061 skip=0 (229s)
+  [FullRefit Ep 2/2 |  600/1501] loss=0.4213 ent=0.5602 cos=0.6065 skip=0 (458s)
+  [FullRefit Ep 2/2 |  900/1501] loss=0.4211 ent=0.5603 cos=0.6067 skip=0 (687s)
+  [FullRefit Ep 2/2 | 1200/1501] loss=0.4227 ent=0.5587 cos=0.6051 skip=0 (915s)
+  [FullRefit Ep 2/2 | 1500/1501] loss=0.4226 ent=0.5589 cos=0.6052 skip=0 (1141s)
+  [FullRefit Ep 2/2 | 1501/1501] loss=0.4226 ent=0.5589 cos=0.6052 skip=0 (1142s)
+[FULL REFIT STRICT RELOAD OK] /content/drive/MyDrive/casmi26_iceberg_tims/ckpts/best_puretims_inten_full_refit.pt (16.56 MB)
+
+=== PART A ZERO-LEAK VAL396 RESULTS ===
+ 15.9MB/s]
+
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Dataset URL: https://www.kaggle.com/datasets/rohanalexbimal/casmi26-offline-val396-cache-v1
+License(s): CC0-1.0
+Downloading casmi26-offline-val396-cache-v1.zip to /content/ice_ft_work/val396_cache
+
+  0%|          | 0.00/5.59M [00:00<?, ?B/s]
+ 18%|█▊        | 1.00M/5.59M [00:01<00:05, 846kB/s]
+ 36%|███▌      | 2.00M/5.59M [00:01<00:02, 1.61MB/s]
+ 54%|█████▎    | 3.00M/5.59M [00:01<00:01, 2.51MB/s]
+ 72%|███████▏  | 4.00M/5.59M [00:01<00:00, 3.59MB/s]
+100%|██████████| 5.59M/5.59M [00:01<00:00, 5.50MB/s]
+100%|██████████| 5.59M/5.59M [00:01<00:00, 3.18MB/s]
+
+[LOADED] gen.pt (FROZEN) + 3 inten heads: ['msg_all', 'tims_cv', 'pure_cv']
+
+================================================================================
+PART A: 3-HEAD timsTOF-ICEBERG ZERO-LEAK END-TO-END VAL396 GATE
+================================================================================
+[3-HEAD PASS] Scoring 349 POS mols (16,499 unique jobs, gen.pt ONCE + 3 inten heads)...
+/content/ice_ft_work/casmi26_iceberg/src/ms_pred/nn_utils/nn_utils.py:1155: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/Context.cpp:848.)
+  adj = torch.sparse_coo_tensor(indices=torch.stack((row, col)), values=value, size=(N, N))
+[TIMING PROOF] gen.pt=367.5s | ALL 3 inten.pt heads=174.8s (58.3s/head!) | total=572.2s
+[SAVED] /content/drive/MyDrive/casmi26_offline_val/timstof_iceberg_val396_v1.pt
+
+--- [1] SAME-FORMULA SOLO MRR@25 (ALL 302 POS MOLS IN VAL396!) ---
+  [SAME-FM SOLO] Vanilla msg_all (1-Head)         | ALL_396=0.4289(346) | timsNP=0.5344(215) | Fold0=0.2558(131)
+  [SAME-FM SOLO] 2-Head: 0.50 msg + 0.50 tims_cv  | ALL_396=0.4379(346) | timsNP=0.5484(215) | Fold0=0.2567(131)
+  [SAME-FM SOLO] 2-Head: 0.50 msg + 0.50 pure_cv  | ALL_396=0.4336(346) | timsNP=0.5396(215) | Fold0=0.2597(131)
+  [SAME-FM SOLO] 3-Head A: 0.40 msg+0.30 tims+0.30 pure | ALL_396=0.4334(346) | timsNP=0.5397(215) | Fold0=0.2589(131)
+  [SAME-FM SOLO] 3-Head B: 0.50 msg+0.25 tims+0.25 pure | ALL_396=0.4381(346) | timsNP=0.5464(215) | Fold0=0.2603(131)
+  [SAME-FM SOLO] 3-Head C: 0.34 msg+0.33 tims+0.33 pure | ALL_396=0.4261(346) | timsNP=0.5300(215) | Fold0=0.2556(131)
+
+--- [2] ZERO-LEAK END-TO-END STEP-6 POS (`gl_fuse`, KEEP1=True, vs Vanilla msg_all!) ---
+  2H (0.50 msg + 0.50 tims_cv)               | ALL_396=0.88359 (+0.00000, P=0.00, 0W/0L) | timsNP=0.85767 (+0.00000, P=0.00, 0W/0L) | Fold0=0.92611 (+0.00000, P=0.00, 0W/0L)
+  2H (0.50 msg + 0.50 pure_cv)               | ALL_396=0.88359 (+0.00000, P=0.00, 0W/0L) | timsNP=0.85767 (+0.00000, P=0.00, 0W/0L) | Fold0=0.92611 (+0.00000, P=0.00, 0W/0L)
+  3H A (0.40 msg + 0.30 tims + 0.30 pure)    | ALL_396=0.88359 (+0.00000, P=0.00, 0W/0L) | timsNP=0.85767 (+0.00000, P=0.00, 0W/0L) | Fold0=0.92611 (+0.00000, P=0.00, 0W/0L)
+  3H B (0.50 msg + 0.25 tims + 0.25 pure)    | ALL_396=0.88359 (+0.00000, P=0.00, 0W/0L) | timsNP=0.85767 (+0.00000, P=0.00, 0W/0L) | Fold0=0.92611 (+0.00000, P=0.00, 0W/0L)
+  3H A + gentle MIST wPos=0.08               | ALL_396=0.88359 (+0.00000, P=0.00, 0W/0L) | timsNP=0.85767 (+0.00000, P=0.00, 0W/0L) | Fold0=0.92611 (+0.00000, P=0.00, 0W/0L)
+  3H A + gentle MIST wPos=0.12               | ALL_396=0.88354 (-0.00005, P=0.40, 2W/2L) | timsNP=0.85755 (-0.00011, P=0.33, 1W/2L) | Fold0=0.92616 (+0.00005, P=0.63, 1W/0L)
+  3H A + gentle MIST wPos=0.18               | ALL_396=0.88355 (-0.00004, P=0.44, 4W/3L) | timsNP=0.85753 (-0.00013, P=0.34, 3W/3L) | Fold0=0.92622 (+0.00011, P=0.63, 1W/0L)
+
+================================================================================

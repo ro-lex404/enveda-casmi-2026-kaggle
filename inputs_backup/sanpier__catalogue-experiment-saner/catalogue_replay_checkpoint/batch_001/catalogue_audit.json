@@ -1,0 +1,10 @@
+{
+  "catalogue_structures": 275810,
+  "reference_structures": 248258,
+  "catalogue_structures_absent_from_reference": 27552,
+  "structure_only_columns": [
+    "inchikey14",
+    "normalized_smiles"
+  ],
+  "path": "/kaggle/working/combiner_temp/structure_catalogue.parquet"
+}

@@ -1,0 +1,179 @@
+Mounted at /content/drive
+[SETUP] Device=Tesla T4 | RDKit=2026.03.3
+  [DL] rohanalexbimal/casmi26-offline-val396-cache-v1 -> /content/val396_p3/val396_cache (3.0s)
+[SLICES] ALL_396=396 | timsNP=246 | Fold0=150 | NEG_76=31 | POS_320=365 | timsNP_POS=230 | timsNP_NEG=16
+[INSTANT LOAD] 2-Fold DreaMS cache (396 mols)
+[INSTANT LOAD] Old IN-SAMPLE jnliang cache loaded for comparison
+
+================================================================================
+PART 1: ZERO-LEAK jnliang SCORER CACHE (Murcko-Disjoint best_validation_*.pt)
+================================================================================
+  [DL] jnliang/casmi26-scorer-v10-fwdfrag -> /content/val396_p3/jnl_v10 (2.9s)
+  [DL] jnliang/casmi26-scorer-v9-fwdfrag -> /content/val396_p3/jnl_v9 (2.2s)
+  [DL] jnliang/casmi26-scorer-v7-crossphys -> /content/val396_p3/jnl_cp (1.7s)
+  [DL] jnliang/casmi26-scorer-v7-xinst -> /content/val396_p3/jnl_v7x (2.5s)
+  [DL] jnliang/casmi26-scorer-v11-isomercross -> /content/val396_p3/jnl_v11 (2.9s)
+[val396_ZEROLEAK] Featurizing 9660 unique SMILES (graphs + MAGMA cleavage)...
+[val396_ZEROLEAK] Featurized 9660 SMILES in 46.0s
+[val396_ZEROLEAK] V10_CV scored 396 mols in 101.6s
+[val396_ZEROLEAK] V9_CV  scored 396 mols in 67.3s
+[val396_ZEROLEAK] CP_CV  scored 396 mols in 60.7s
+[val396_ZEROLEAK] V11_CV scored 396 mols in 44.4s (total 320.0s)
+[SAVED] /content/drive/MyDrive/casmi26_offline_val/jnliang_val396_scores_ZEROLK_v2.pt
+
+================================================================================
+PART 2: OFFICIAL ZERO-LEAK MIST BENCHMARK (ahmedberatozer/casmi26-mist-msg-v1)
+================================================================================
+  [DL] ahmedberatozer/casmi26-mist-msg-v1 -> /content/val396_p3/mist_msg_v1 (4.4s)
+[MIST_MSG_FP] Scored 348/365 mols in 35.2s (0.10s/mol) | fails={}
+[SAVED] /content/drive/MyDrive/casmi26_offline_val/mist_val396_scores_v1.pt
+[MIST OOF Modified Platt] Computed strictly 5-fold OOF Bayesian LLR for 348 mols
+
+================================================================================
+PART 3: SOLO MRR@25 (IN-SAMPLE final_*.pt vs ZERO-LEAK best_validation_*.pt)
+================================================================================
+  [SOLO] ICEBERG (Zero-Leak)          | ALL_396=0.5995(302/396) | timsNP=0.5723(214/246) | Fold0=0.6656(88/150) | NEG_76=0.5000(1/31) | POS_320=0.5999(301/365)
+  [SOLO] GLACIER H1N1 (Zero-Leak)     | ALL_396=0.6034(316/396) | timsNP=0.5508(226/246) | Fold0=0.7354(90/150) | NEG_76=0.3333(1/31) | POS_320=0.6042(315/365)
+  [SOLO] DreaMS 2-Fold Cos (Zero-Leak) | ALL_396=0.2597(396/396) | timsNP=0.3230(246/246) | Fold0=0.1560(150/150) | NEG_76=0.2404(31/31) | POS_320=0.2614(365/365)
+  [SOLO] MIST MSG Cos (Zero-Leak)     | ALL_396=0.5017(348/396) | timsNP=0.7166(215/246) | Fold0=0.1543(133/150) | NEG_76=nan(0/31) | POS_320=0.5017(348/365)
+  [SOLO] MIST MSG Platt (Zero-Leak)   | ALL_396=0.4728(348/396) | timsNP=0.6786(215/246) | Fold0=0.1401(133/150) | NEG_76=nan(0/31) | POS_320=0.4728(348/365)
+  ---------------------------------------------------------------------------------------------------------
+  [SOLO] V10 [OLD IN-SAMPLE final+cv] | ALL_396=0.4599(396/396) | timsNP=0.6457(246/246) | Fold0=0.1552(150/150) | NEG_76=0.3945(31/31) | POS_320=0.4655(365/365)
+  [SOLO] V10 [ZERO-LEAK best_val]     | ALL_396=0.3493(396/396) | timsNP=0.4683(246/246) | Fold0=0.1541(150/150) | NEG_76=0.3479(31/31) | POS_320=0.3494(365/365)
+  [SOLO] V9  [OLD IN-SAMPLE final]    | ALL_396=0.5066(396/396) | timsNP=0.7178(246/246) | Fold0=0.1602(150/150) | NEG_76=0.5148(31/31) | POS_320=0.5059(365/365)
+  [SOLO] V9  [ZERO-LEAK best_val]     | ALL_396=0.3372(396/396) | timsNP=0.4474(246/246) | Fold0=0.1564(150/150) | NEG_76=0.4374(31/31) | POS_320=0.3286(365/365)
+  [SOLO] CP  [OLD IN-SAMPLE final]    | ALL_396=0.3107(396/396) | timsNP=0.4191(246/246) | Fold0=0.1331(150/150) | NEG_76=0.2962(31/31) | POS_320=0.3120(365/365)
+  [SOLO] CP  [ZERO-LEAK best_val]     | ALL_396=0.2393(396/396) | timsNP=0.2968(246/246) | Fold0=0.1450(150/150) | NEG_76=0.1807(31/31) | POS_320=0.2443(365/365)
+  [SOLO] V11 [OLD IN-SAMPLE 0.6/0.4]  | ALL_396=0.2335(396/396) | timsNP=0.3086(246/246) | Fold0=0.1103(150/150) | NEG_76=0.1647(31/31) | POS_320=0.2393(365/365)
+  [SOLO] V11 [ZERO-LEAK best_val]     | ALL_396=0.2220(396/396) | timsNP=0.2867(246/246) | Fold0=0.1159(150/150) | NEG_76=0.1525(31/31) | POS_320=0.2279(365/365)
+
+
+
+
+log 2 :
+
+[SETUP] Device=Tesla T4 | RDKit=2026.03.3
+[SLICES] ALL_396=396 | timsNP=246 | Fold0=150 | ICE_BLIND=76 | NEG_31=31 | POS_365=365 | timsNP_POS=230 | timsNP_NEG=16
+[INSTANT LOAD] 2-Fold DreaMS cache (396 mols)
+[INSTANT LOAD] Old IN-SAMPLE jnliang cache loaded for comparison
+
+================================================================================
+PART 1: ZERO-LEAK jnliang SCORER CACHE (Murcko-Disjoint best_validation_*.pt)
+================================================================================
+[INSTANT LOAD] Zero-Leak jnliang cache from /content/drive/MyDrive/casmi26_offline_val/jnliang_val396_scores_ZEROLK_v2.pt
+
+================================================================================
+PART 2: OFFICIAL ZERO-LEAK MIST BENCHMARK (ahmedberatozer/casmi26-mist-msg-v1)
+================================================================================
+[INSTANT LOAD] MIST cache (348 mols) from /content/drive/MyDrive/casmi26_offline_val/mist_val396_scores_v1.pt
+[MIST OOF Modified Platt] Computed strictly 5-fold OOF Bayesian LLR for 348 mols
+
+================================================================================
+PART 3: TRUE APPLES-TO-APPLES SAME-FORMULA SOLO MRR@25 (IN-SAMPLE vs ZERO-LEAK)
+================================================================================
+
+--- SAME-FORMULA ISOMERS ONLY (Apples-to-Apples!) ---
+  [SAME-FM SOLO] ICEBERG (Zero-Leak)          | ALL_396=0.5985(298/396) | timsNP=0.5727(214/246) | Fold0=0.6642(84/150) | ICE_BLIND=nan(0/76) | POS_365=0.5989(297/365)
+  [SAME-FM SOLO] GLACIER H1N1 (Zero-Leak)     | ALL_396=0.6030(312/396) | timsNP=0.5512(226/246) | Fold0=0.7392(86/150) | ICE_BLIND=nan(0/76) | POS_365=0.6039(311/365)
+  [SAME-FM SOLO] DreaMS 2-Fold Cos (Zero-Leak) | ALL_396=0.2858(393/396) | timsNP=0.3265(246/246) | Fold0=0.2177(147/150) | ICE_BLIND=0.2372(75/76) | POS_365=0.2880(362/365)
+  [SAME-FM SOLO] MIST MSG Cos (Zero-Leak)     | ALL_396=0.5394(345/396) | timsNP=0.7272(215/246) | Fold0=0.2288(130/150) | ICE_BLIND=0.1555(45/76) | POS_365=0.5394(345/365)
+  [SAME-FM SOLO] MIST MSG Platt (Zero-Leak)   | ALL_396=0.5026(345/396) | timsNP=0.6920(215/246) | Fold0=0.1892(130/150) | ICE_BLIND=0.1657(45/76) | POS_365=0.5026(345/365)
+  ---------------------------------------------------------------------------------------------------------
+  [SAME-FM SOLO] V10 [OLD IN-SAMPLE final+cv] | ALL_396=0.4919(393/396) | timsNP=0.6457(246/246) | Fold0=0.2346(147/150) | ICE_BLIND=0.2962(75/76) | POS_365=0.4957(362/365)
+  [SAME-FM SOLO] V10 [ZERO-LEAK best_val]     | ALL_396=0.3830(393/396) | timsNP=0.4692(246/246) | Fold0=0.2387(147/150) | ICE_BLIND=0.2799(75/76) | POS_365=0.3813(362/365)
+  [SAME-FM SOLO] V9  [OLD IN-SAMPLE final]    | ALL_396=0.5356(393/396) | timsNP=0.7178(246/246) | Fold0=0.2308(147/150) | ICE_BLIND=0.3602(75/76) | POS_365=0.5330(362/365)
+  [SAME-FM SOLO] V9  [ZERO-LEAK best_val]     | ALL_396=0.3633(393/396) | timsNP=0.4474(246/246) | Fold0=0.2226(147/150) | ICE_BLIND=0.3176(75/76) | POS_365=0.3525(362/365)
+  [SAME-FM SOLO] CP  [OLD IN-SAMPLE final]    | ALL_396=0.3397(393/396) | timsNP=0.4212(246/246) | Fold0=0.2032(147/150) | ICE_BLIND=0.2755(75/76) | POS_365=0.3410(362/365)
+  [SAME-FM SOLO] CP  [ZERO-LEAK best_val]     | ALL_396=0.2606(393/396) | timsNP=0.2995(246/246) | Fold0=0.1956(147/150) | ICE_BLIND=0.2305(75/76) | POS_365=0.2648(362/365)
+  [SAME-FM SOLO] V11 [OLD IN-SAMPLE 0.6/0.4]  | ALL_396=0.2617(393/396) | timsNP=0.3090(246/246) | Fold0=0.1826(147/150) | ICE_BLIND=0.1613(75/76) | POS_365=0.2683(362/365)
+  [SAME-FM SOLO] V11 [ZERO-LEAK best_val]     | ALL_396=0.2452(393/396) | timsNP=0.2872(246/246) | Fold0=0.1750(147/150) | ICE_BLIND=0.1642(75/76) | POS_365=0.2506(362/365)
+
+--- ALL TOP-25 MULTI-FORMULA ---
+  [ALL-25  SOLO] ICEBERG (Zero-Leak)          | ALL_396=0.5995(302/396) | timsNP=0.5723(214/246) | Fold0=0.6656(88/150) | ICE_BLIND=nan(0/76) | POS_365=0.5999(301/365)
+  [ALL-25  SOLO] GLACIER H1N1 (Zero-Leak)     | ALL_396=0.6034(316/396) | timsNP=0.5508(226/246) | Fold0=0.7354(90/150) | ICE_BLIND=nan(0/76) | POS_365=0.6042(315/365)
+  [ALL-25  SOLO] DreaMS 2-Fold Cos (Zero-Leak) | ALL_396=0.2597(396/396) | timsNP=0.3230(246/246) | Fold0=0.1560(150/150) | ICE_BLIND=0.1997(76/76) | POS_365=0.2614(365/365)
+  [ALL-25  SOLO] MIST MSG Cos (Zero-Leak)     | ALL_396=0.5017(348/396) | timsNP=0.7166(215/246) | Fold0=0.1543(133/150) | ICE_BLIND=0.1107(46/76) | POS_365=0.5017(348/365)
+  [ALL-25  SOLO] MIST MSG Platt (Zero-Leak)   | ALL_396=0.4728(348/396) | timsNP=0.6786(215/246) | Fold0=0.1401(133/150) | ICE_BLIND=0.1172(46/76) | POS_365=0.4728(348/365)
+  ---------------------------------------------------------------------------------------------------------
+  [ALL-25  SOLO] V10 [OLD IN-SAMPLE final+cv] | ALL_396=0.4599(396/396) | timsNP=0.6457(246/246) | Fold0=0.1552(150/150) | ICE_BLIND=0.2601(76/76) | POS_365=0.4655(365/365)
+  [ALL-25  SOLO] V10 [ZERO-LEAK best_val]     | ALL_396=0.3493(396/396) | timsNP=0.4683(246/246) | Fold0=0.1541(150/150) | ICE_BLIND=0.2437(76/76) | POS_365=0.3494(365/365)
+  [ALL-25  SOLO] V9  [OLD IN-SAMPLE final]    | ALL_396=0.5066(396/396) | timsNP=0.7178(246/246) | Fold0=0.1602(150/150) | ICE_BLIND=0.3143(76/76) | POS_365=0.5059(365/365)
+  [ALL-25  SOLO] V9  [ZERO-LEAK best_val]     | ALL_396=0.3372(396/396) | timsNP=0.4474(246/246) | Fold0=0.1564(150/150) | ICE_BLIND=0.2811(76/76) | POS_365=0.3286(365/365)
+  [ALL-25  SOLO] CP  [OLD IN-SAMPLE final]    | ALL_396=0.3107(396/396) | timsNP=0.4191(246/246) | Fold0=0.1331(150/150) | ICE_BLIND=0.2142(76/76) | POS_365=0.3120(365/365)
+  [ALL-25  SOLO] CP  [ZERO-LEAK best_val]     | ALL_396=0.2393(396/396) | timsNP=0.2968(246/246) | Fold0=0.1450(150/150) | ICE_BLIND=0.1807(76/76) | POS_365=0.2443(365/365)
+  [ALL-25  SOLO] V11 [OLD IN-SAMPLE 0.6/0.4]  | ALL_396=0.2335(396/396) | timsNP=0.3086(246/246) | Fold0=0.1103(150/150) | ICE_BLIND=0.1166(76/76) | POS_365=0.2393(365/365)
+  [ALL-25  SOLO] V11 [ZERO-LEAK best_val]     | ALL_396=0.2220(396/396) | timsNP=0.2867(246/246) | Fold0=0.1159(150/150) | ICE_BLIND=0.1274(76/76) | POS_365=0.2279(365/365)
+
+================================================================================
+PART 3B: ZERO-LEAK STEP-6 WEIGHTS & MIST ABLATION (best_validation_*.pt ONLY!)
+================================================================================
+  00_ZeroLeak_0526_KEEP1 (vs Base)         | ALL_396=0.88280 (-0.00122, P=0.07, 3W/10L, R1:0W/0L) | timsNP=0.85738 (+0.00004, P=0.49, 3W/6L, R1:0W/0L) | Fold0=0.92449 (-0.00328, P=0.00, 0W/4L, R1:0W/0L) | ICE_BLIND=0.84264 (-0.00714, P=0.00, 0W/5L, R1:0W/0L)
+  V18-A_ZeroLeak_wNeg=0.20 (vs 0526)       | ALL_396=0.88377 (+0.00097, P=0.95, 3W/0L, R1:0W/0L) | timsNP=0.85758 (+0.00020, P=0.63, 1W/0L, R1:0W/0L) | Fold0=0.92672 (+0.00222, P=0.88, 2W/0L, R1:0W/0L) | ICE_BLIND=0.84769 (+0.00504, P=0.96, 3W/0L, R1:0W/0L)
+  V18-A_ZeroLeak_wNeg=0.28 (vs 0526)       | ALL_396=0.88377 (+0.00097, P=0.95, 3W/0L, R1:0W/0L) | timsNP=0.85758 (+0.00020, P=0.62, 1W/0L, R1:0W/0L) | Fold0=0.92672 (+0.00222, P=0.86, 2W/0L, R1:0W/0L) | ICE_BLIND=0.84769 (+0.00504, P=0.97, 3W/0L, R1:0W/0L)
+  V18-A_ZeroLeak_wNeg=0.35 (vs 0526)       | ALL_396=0.88375 (+0.00095, P=0.95, 3W/1L, R1:0W/0L) | timsNP=0.85758 (+0.00020, P=0.63, 1W/0L, R1:0W/0L) | Fold0=0.92667 (+0.00217, P=0.86, 2W/1L, R1:0W/0L) | ICE_BLIND=0.84759 (+0.00494, P=0.95, 3W/1L, R1:0W/0L)
+  V18-A_ZeroLeak_wNeg=0.45 (vs 0526)       | ALL_396=0.88372 (+0.00092, P=0.95, 3W/1L, R1:0W/0L) | timsNP=0.85758 (+0.00020, P=0.65, 1W/0L, R1:0W/0L) | Fold0=0.92659 (+0.00209, P=0.88, 2W/1L, R1:0W/0L) | ICE_BLIND=0.84743 (+0.00479, P=0.95, 3W/1L, R1:0W/0L)
+  +DreaMS_Pos w=0.08 (vs V18-A_ZL)         | ALL_396=0.88377 (+0.00000, P=0.00, 0W/0L, R1:0W/0L) | timsNP=0.85758 (+0.00000, P=0.00, 0W/0L, R1:0W/0L) | Fold0=0.92672 (+0.00000, P=0.00, 0W/0L, R1:0W/0L) | ICE_BLIND=0.84769 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  +DreaMS_Pos w=0.12 (vs V18-A_ZL)         | ALL_396=0.88361 (-0.00016, P=0.00, 0W/4L, R1:0W/0L) | timsNP=0.85732 (-0.00027, P=0.00, 0W/4L, R1:0W/0L) | Fold0=0.92672 (+0.00000, P=0.00, 0W/0L, R1:0W/0L) | ICE_BLIND=0.84769 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  +DreaMS_Pos w=0.16 (vs V18-A_ZL)         | ALL_396=0.88359 (-0.00018, P=0.00, 0W/3L, R1:0W/0L) | timsNP=0.85729 (-0.00029, P=0.00, 0W/3L, R1:0W/0L) | Fold0=0.92672 (+0.00000, P=0.00, 0W/0L, R1:0W/0L) | ICE_BLIND=0.84769 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  +MIST_Cos wPos=0.08 (vs V18-A_ZL)        | ALL_396=0.88379 (+0.00002, P=0.88, 2W/0L, R1:0W/0L) | timsNP=0.85762 (+0.00004, P=0.88, 2W/0L, R1:0W/0L) | Fold0=0.92672 (+0.00000, P=0.00, 0W/0L, R1:0W/0L) | ICE_BLIND=0.84769 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  +MIST_Cos wPos=0.12 (vs V18-A_ZL)        | ALL_396=0.88378 (+0.00001, P=0.58, 2W/1L, R1:0W/0L) | timsNP=0.85760 (+0.00002, P=0.60, 2W/1L, R1:0W/0L) | Fold0=0.92672 (+0.00000, P=0.00, 0W/0L, R1:0W/0L) | ICE_BLIND=0.84769 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  +MIST_Cos wPos=0.18 (vs V18-A_ZL)        | ALL_396=0.88385 (+0.00008, P=0.82, 2W/1L, R1:0W/0L) | timsNP=0.85771 (+0.00012, P=0.82, 2W/1L, R1:0W/0L) | Fold0=0.92672 (+0.00000, P=0.00, 0W/0L, R1:0W/0L) | ICE_BLIND=0.84769 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  +MIST_Cos wPos=0.25 (vs V18-A_ZL)        | ALL_396=0.88418 (+0.00041, P=0.80, 4W/3L, R1:0W/0L) | timsNP=0.85824 (+0.00065, P=0.80, 4W/3L, R1:0W/0L) | Fold0=0.92672 (+0.00000, P=0.00, 0W/0L, R1:0W/0L) | ICE_BLIND=0.84769 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  +MIST_Platt wPos=0.08 (vs V18-A_ZL)      | ALL_396=0.88379 (+0.00002, P=0.88, 2W/0L, R1:0W/0L) | timsNP=0.85762 (+0.00004, P=0.87, 2W/0L, R1:0W/0L) | Fold0=0.92672 (+0.00000, P=0.00, 0W/0L, R1:0W/0L) | ICE_BLIND=0.84769 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  +MIST_Platt wPos=0.12 (vs V18-A_ZL)      | ALL_396=0.88378 (+0.00001, P=0.60, 2W/1L, R1:0W/0L) | timsNP=0.85760 (+0.00002, P=0.59, 2W/1L, R1:0W/0L) | Fold0=0.92672 (+0.00000, P=0.00, 0W/0L, R1:0W/0L) | ICE_BLIND=0.84769 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  +MIST_Platt wPos=0.18 (vs V18-A_ZL)      | ALL_396=0.88379 (+0.00002, P=0.60, 2W/1L, R1:0W/0L) | timsNP=0.85762 (+0.00004, P=0.62, 2W/1L, R1:0W/0L) | Fold0=0.92672 (+0.00000, P=0.00, 0W/0L, R1:0W/0L) | ICE_BLIND=0.84769 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  +MIST_Platt wPos=0.25 (vs V18-A_ZL)      | ALL_396=0.88377 (-0.00000, P=0.46, 2W/2L, R1:0W/0L) | timsNP=0.85758 (-0.00000, P=0.45, 2W/2L, R1:0W/0L) | Fold0=0.92672 (+0.00000, P=0.00, 0W/0L, R1:0W/0L) | ICE_BLIND=0.84769 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+
+================================================================================
+PART 3C: ZERO-LEAK ARM b (6v vs 7v vs 8v+MIST) & SYNTHETIC _WEAK_GROUP STRESS TEST
+================================================================================
+  ArmB_6v_ZL (c<=3, z>=0.02) (n=10)        | ALL_396=0.88756 (+0.00379, P=0.85, 5W/3L, R1:5W/2L) | timsNP=0.86639 (+0.00881, P=0.95, 5W/1L, R1:5W/1L) | Fold0=0.92227 (-0.00444, P=0.00, 0W/2L, R1:0W/1L) | ICE_BLIND=0.84769 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  ArmB_7v_ZL_V18C (c<=3, z>=0.02) (n=7)    | ALL_396=0.88756 (+0.00379, P=0.89, 4W/2L, R1:4W/1L) | timsNP=0.86639 (+0.00881, P=0.99, 4W/0L, R1:4W/0L) | Fold0=0.92227 (-0.00444, P=0.00, 0W/2L, R1:0W/1L) | ICE_BLIND=0.84769 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  ArmB_7v_ZL_WithinFM_Z (c<=3, z>=0.02) (n=7) | ALL_396=0.88756 (+0.00379, P=0.89, 4W/2L, R1:4W/1L) | timsNP=0.86639 (+0.00881, P=0.98, 4W/0L, R1:4W/0L) | Fold0=0.92227 (-0.00444, P=0.00, 0W/2L, R1:0W/1L) | ICE_BLIND=0.84769 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  ArmB_8v_ZL_+MIST_Cos (c<=3, z>=0.02) (n=6) | ALL_396=0.88587 (+0.00210, P=0.76, 3W/2L, R1:3W/1L) | timsNP=0.86368 (+0.00610, P=0.96, 3W/0L, R1:3W/0L) | Fold0=0.92227 (-0.00444, P=0.00, 0W/2L, R1:0W/1L) | ICE_BLIND=0.84769 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  ArmB_8v_ZL_+MIST_Platt (c<=3, z>=0.02) (n=6) | ALL_396=0.88587 (+0.00210, P=0.76, 3W/2L, R1:3W/1L) | timsNP=0.86368 (+0.00610, P=0.95, 3W/0L, R1:3W/0L) | Fold0=0.92227 (-0.00444, P=0.00, 0W/2L, R1:0W/1L) | ICE_BLIND=0.84769 (+0.00000, P=0.00, 0W/0L, R1:0W/0L)
+  [SYNTHETIC _WEAK_GROUP STRESS TEST on 230 timsNP_POS (R2-25 truth deleted)]: Arm b 7v FIRED 1 times | 0 WINS | DESTROYED 0 true R1s (MRR tax = -0.00000)!
+
+================================================================================
+PART 4: MULTI-PARADIGM V18-E COCONUT 477k OUTSIDE CHECK (ZERO-LEAK V10..V11 + DreaMS + MIST)
+================================================================================
+  [DL] coltondowning/natural-product-structure-library-full -> /content/val396_p3/coconut477k (7.3s)
+[COCONUT Stage-2A DreaMS] Built 245 deduped Top-20 pools in 104.7s
+[COCONUT_Top20_ZEROLEAK] Featurizing 4037 unique SMILES (graphs + MAGMA cleavage)...
+[COCONUT_Top20_ZEROLEAK] Featurized 4037 SMILES in 19.6s
+[COCONUT_Top20_ZEROLEAK] V10_CV scored 245 mols in 46.5s
+[COCONUT_Top20_ZEROLEAK] V9_CV  scored 245 mols in 29.0s
+[COCONUT_Top20_ZEROLEAK] CP_CV  scored 245 mols in 28.7s
+[COCONUT_Top20_ZEROLEAK] V11_CV scored 245 mols in 18.4s (total 142.2s)
+[COCONUT_Top20_MIST] Scored 214/245 mols in 14.1s (0.07s/mol) | fails={}
+[SAVED] /content/drive/MyDrive/casmi26_offline_val/coconut_top20_multimodel_ZEROLK_v1.pt
+[COCONUT POOL STRATIFICATION] ALL=245 | DENSE(>=100 cands)=58 | SPARSE(<100 cands)=187
+
+--- [ALL 246 timsNP Blind Outside Check] ---
+  V18-D Baseline: DreaMS_2F SOLO             (n=245) | MRR=0.4981 | R@1=31.4% R@3=63.7% R@5=72.7% R@8=79.2% | EV(R4-11)=0.1588 EV(R3-12)=0.2047
+  V10_CV SOLO                                (n=245) | MRR=0.6430 | R@1=52.2% R@3=73.9% R@5=81.2% R@8=85.7% | EV(R4-11)=0.1855 EV(R3-12)=0.2420
+  MIST_MSG SOLO (POS-only)                   (n=245) | MRR=0.6417 | R@1=56.7% R@3=67.8% R@5=73.5% R@8=77.1% | EV(R4-11)=0.1737 EV(R3-12)=0.2287
+  4-Model jnliang_CV (V10+V9+CP+V11)         (n=245) | MRR=0.6423 | R@1=51.4% R@3=74.3% R@5=82.0% R@8=86.1% | EV(R4-11)=0.1865 EV(R3-12)=0.2424
+  V18-E Blend A: 0.35 DM + 0.65 JNL_CV       (n=245) | MRR=0.6460 | R@1=51.4% R@3=75.5% R@5=80.8% R@8=84.9% | EV(R4-11)=0.1860 EV(R3-12)=0.2425
+  V18-E Blend B: 0.25 DM + 0.75 JNL_CV       (n=245) | MRR=0.6474 | R@1=51.4% R@3=76.3% R@5=80.4% R@8=85.3% | EV(R4-11)=0.1867 EV(R3-12)=0.2441
+  V18-E +MIST A: 0.25 DM+0.25 MIST+0.50 JNL  (n=245) | MRR=0.7061 | R@1=60.4% R@3=78.8% R@5=84.1% R@8=86.1% | EV(R4-11)=0.1955 EV(R3-12)=0.2567
+  V18-E +MIST B: 0.20 DM+0.35 MIST+0.45 JNL  (n=245) | MRR=0.7271 | R@1=63.3% R@3=80.4% R@5=84.1% R@8=86.9% | EV(R4-11)=0.1992 EV(R3-12)=0.2617
+
+--- [HARD DENSE POOLS >=100 cands @ 5ppm (n=58)] ---
+  V18-D Baseline: DreaMS_2F SOLO             (n= 58) | MRR=0.3555 | R@1=24.1% R@3=43.1% R@5=48.3% R@8=53.4% | EV(R4-11)=0.1074 EV(R3-12)=0.1433
+  V10_CV SOLO                                (n= 58) | MRR=0.4188 | R@1=27.6% R@3=55.2% R@5=60.3% R@8=70.7% | EV(R4-11)=0.1369 EV(R3-12)=0.1737
+  MIST_MSG SOLO (POS-only)                   (n= 58) | MRR=0.5204 | R@1=44.8% R@3=56.9% R@5=58.6% R@8=63.8% | EV(R4-11)=0.1426 EV(R3-12)=0.1864
+  4-Model jnliang_CV (V10+V9+CP+V11)         (n= 58) | MRR=0.4086 | R@1=24.1% R@3=56.9% R@5=63.8% R@8=69.0% | EV(R4-11)=0.1361 EV(R3-12)=0.1724
+  V18-E Blend A: 0.35 DM + 0.65 JNL_CV       (n= 58) | MRR=0.4363 | R@1=27.6% R@3=56.9% R@5=60.3% R@8=65.5% | EV(R4-11)=0.1360 EV(R3-12)=0.1772
+  V18-E Blend B: 0.25 DM + 0.75 JNL_CV       (n= 58) | MRR=0.4162 | R@1=24.1% R@3=56.9% R@5=60.3% R@8=67.2% | EV(R4-11)=0.1351 EV(R3-12)=0.1750
+  V18-E +MIST A: 0.25 DM+0.25 MIST+0.50 JNL  (n= 58) | MRR=0.5023 | R@1=36.2% R@3=62.1% R@5=67.2% R@8=67.2% | EV(R4-11)=0.1482 EV(R3-12)=0.1934
+  V18-E +MIST B: 0.20 DM+0.35 MIST+0.45 JNL  (n= 58) | MRR=0.5337 | R@1=41.4% R@3=63.8% R@5=67.2% R@8=69.0% | EV(R4-11)=0.1536 EV(R3-12)=0.2011
+
+--- [IN-POOL DISTRACTOR TAX ON val396 timsNP (Worst-Case if V66AG already had truth!)] ---
+  Unconditional R4-11 (V18-D exact) (fired=242) | timsNP=0.85582 (-0.00176, P=0.00, 0W/7L, R1:0W/0L)
+  Unconditional R3-10 (lock R1-2) (fired=244) | timsNP=0.85107 (-0.00652, P=0.00, 1W/14L, R1:0W/0L)
+  Conf-Gated R4-11 (coco_dm>=0.55) (fired=223) | timsNP=0.85582 (-0.00176, P=0.00, 0W/7L, R1:0W/0L)
+  Conf-Gated R4-11 (coco_dm>=0.65) (fired=133) | timsNP=0.85626 (-0.00133, P=0.00, 0W/5L, R1:0W/0L)
+  Conf-Gated R3-10 (coco_dm>=0.65) (fired=140) | timsNP=0.85266 (-0.00492, P=0.00, 0W/10L, R1:0W/0L)
+
+[PHASE 3 ZERO-LEAK VERIFIER COMPLETE in 354.1s!]

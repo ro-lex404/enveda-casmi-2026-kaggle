@@ -1,0 +1,163 @@
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Dataset URL: https://www.kaggle.com/datasets/rohanalexbimal/casmi26-offline-val396-cache-v1
+License(s): CC0-1.0
+Downloading casmi26-offline-val396-cache-v1.zip to /content/holdout_250_lab/val396
+100% 5.77M/5.77M [00:00<00:00, 19.2MB/s]
+
+[LOADED] V10 = 50/50 V10_CV + v10_tims_cv_zeroleak_val396_v1.pt
+
+=============================================================================================================================
+PART 1: EXACT V24-B (0.541) END-TO-END ABLATION WITH NEW CC0 FORWARD-PHYSICS MODELS (V12 + RRKM + V14-NEG)
+=============================================================================================================================
+00. EXACT V24-B BASELINE (8V)            | timsNP=0.84371 (+0.00000 P=0.00 0W/0L R1:0W/0L) | ALL=+0.00000 (P=0.00) | NEG=+0.00000
+01. V34 (aj=0.55 + All16 KEEP1)          | timsNP=0.84677 (+0.00306 P=0.80 21W/14L R1:0W/0L) | ALL=+0.00145 (P=0.72) | NEG=-0.00475
+02. KEEP1-ONLY + V12+RRKM+V14N (w=0.25)  | timsNP=0.85082 (+0.00711 P=0.99 23W/11L R1:0W/0L) | ALL=+0.00269 (P=0.88) | NEG=-0.00794
+03. KEEP1-ONLY + V12+RRKM+V14N (w=0.35)  | timsNP=0.85207 (+0.00836 P=0.99 26W/9L R1:0W/0L) | ALL=+0.00347 (P=0.92) | NEG=-0.00754
+04. ArmB 9V (+V12 8/9) ONLY              | timsNP=0.84167 (-0.00203 P=0.00 0W/1L R1:0W/1L) | ALL=-0.00229 (P=0.32) | NEG=+0.00658
+05. ArmB 9V (+V12 8/9) + All20 KEEP1     | timsNP=0.84722 (+0.00351 P=0.80 24W/13L R1:0W/1L) | ALL=-0.00042 (P=0.47) | NEG=-0.00156
+06. ArmB 10V (+V12+RRKM 8/10) + All20    | timsNP=0.84722 (+0.00351 P=0.80 24W/13L R1:0W/1L) | ALL=-0.00042 (P=0.47) | NEG=-0.00156
+07. ArmB 11V (+V12+RRKM+Neon) + All20    | timsNP=0.84712 (+0.00341 P=0.79 24W/13L R1:0W/1L) | ALL=-0.00385 (P=0.24) | NEG=-0.00805
+08. ArmB 10V Soft(0.75/0.90 c40) +All20  | timsNP=0.85026 (+0.00656 P=0.91 25W/13L R1:1W/1L) | ALL=-0.01457 (P=0.01) | NEG=-0.00150
+09. 10V + ArmA(+V12+V14N 6/7) + All20    | timsNP=0.84654 (+0.00283 P=0.71 25W/14L R1:1W/2L) | ALL=-0.00286 (P=0.31) | NEG=-0.01428
+10. 10V + ArmA(+V12+V14N 7/7) + All20    | timsNP=0.84722 (+0.00351 P=0.80 24W/13L R1:0W/1L) | ALL=-0.00042 (P=0.47) | NEG=-0.00156
+
+=============================================================================================================================
+PART 2: 5-FOLD MOLECULE-DISJOINT ANTISYMMETRIC PAIRWISE ISOMER COMPARATOR (ALL 20 MODELS, STRICT KEEP1!)
+=============================================================================================================================
+P1. V24B + 5F Pairwise LogReg (l2=25)    | timsNP=0.84917 (+0.00546 P=0.86 24W/17L R1:0W/0L) | ALL=+0.00990 (P=0.99) | NEG=+0.02421
+P2. V24B + 5F Pairwise LogReg (l2=80)    | timsNP=0.84293 (-0.00078 P=0.44 20W/18L R1:0W/0L) | ALL=+0.00163 (P=0.66) | NEG=+0.00517
+P3. V24B + 5F Antisym Pairwise MLP       | timsNP=0.83763 (-0.00608 P=0.11 17W/20L R1:0W/0L) | ALL=-0.00226 (P=0.27) | NEG=-0.00544
+P4. 10V-ArmB + 5F Pairwise LogReg        | timsNP=0.84239 (-0.00131 P=0.41 20W/18L R1:0W/1L) | ALL=+0.00201 (P=0.64) | NEG=+0.01886
+P5. 10V-ArmB + 5F Antisym Pairwise MLP   | timsNP=0.83470 (-0.00901 P=0.04 17W/22L R1:0W/1L) | ALL=-0.00451 (P=0.20) | NEG=+0.00223
+
+[ALL DONE in 80.2s]
+
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Dataset URL: https://www.kaggle.com/datasets/rohanalexbimal/casmi26-offline-val396-cache-v1
+License(s): CC0-1.0
+Downloading casmi26-offline-val396-cache-v1.zip to /content/v12_tims_work/val396
+100% 5.77M/5.77M [00:00<00:00, 22.7MB/s]
+
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Dataset URL: https://www.kaggle.com/datasets/jnliang/casmi26-scorer-v10-fwdfrag
+License(s): CC0-1.0
+Downloading casmi26-scorer-v10-fwdfrag.zip to /content/v12_tims_work/v10_kit
+100% 74.7M/74.7M [00:01<00:00, 77.1MB/s]
+
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Dataset URL: https://www.kaggle.com/datasets/raykkretzschmar/casmi26-gen-v12-rrkm
+License(s): CC0-1.0
+Downloading casmi26-gen-v12-rrkm.zip to /content/v12_tims_work/v12_rrkm
+100% 165M/165M [00:01<00:00, 155MB/s]
+
+[DAG BUILD train_cv_zeroleak] 44,961 SMILES (8 CPU workers)...
+  [train_cv_zeroleak] 5,000/44,961 ok=5,000 (17.6s)
+  [train_cv_zeroleak] 10,000/44,961 ok=10,000 (35.2s)
+  [train_cv_zeroleak] 15,000/44,961 ok=15,000 (86.3s)
+  [train_cv_zeroleak] 20,000/44,961 ok=20,000 (106.2s)
+  [train_cv_zeroleak] 25,000/44,961 ok=25,000 (119.9s)
+  [train_cv_zeroleak] 30,000/44,961 ok=30,000 (134.0s)
+  [train_cv_zeroleak] 35,000/44,961 ok=35,000 (143.9s)
+  [train_cv_zeroleak] 40,000/44,961 ok=40,000 (154.4s)
+  [train_cv_zeroleak] 44,961/44,961 ok=44,961 (163.2s)
+[DAG SAVED train_cv_zeroleak] /content/drive/MyDrive/casmi26_v12_tims/cache/v12_dag_train_cv_zeroleak_v1.pt (825.5 MB)
+[DAG BUILD val396] 9,660 SMILES (8 CPU workers)...
+  [val396] 5,000/9,660 ok=5,000 (18.7s)
+  [val396] 9,660/9,660 ok=9,660 (27.6s)
+[DAG SAVED val396] /content/drive/MyDrive/casmi26_v12_tims/cache/v12_dag_val396_v1.pt (164.1 MB)
+==========================================================================================
+[SETUP] GenFwdDAG-V12 timsTOF/NP FT | Mode=cv_zeroleak | Init=v12_ep18_best.pt | Tag=v12a_tims
+        Device=cuda (NVIDIA L4) | AMP=torch.bfloat16 | BS=24x2 | LR=2.0e-05 | L2SP=2.0e-04 | Ep=3
+        Corpus: mols=44,961 | specs=139,815 | counts={0: 39623, 1: 38598, 2: 5391, 3: 56203}
+==========================================================================================
+[VANILLA v12_ep18_best.pt (57.1s)] timsNP=0.4777 | POS=0.4809 | NEG=0.4314 | NEG_ALL=0.2288
+[VANILLA V12 2-SEED (v12a+v12b)] timsNP=0.4778 | POS=0.4795 | NEG=0.4543 | NEG_ALL=0.2458
+  [Ep 1/3 | step  125/2250] lr=1.40e-05 tot=0.4196 spec=0.3278 c75=0.6328 (43s)
+  [Ep 1/3 | step  250/2250] lr=1.99e-05 tot=0.3733 spec=0.2895 c75=0.6648 (86s)
+  [Ep 1/3 | step  375/2250] lr=1.96e-05 tot=0.3768 spec=0.2920 c75=0.6607 (129s)
+  [EVAL ep1_s375 (62.4s)] SOLO: timsNP=0.4802 (POS=0.4834 NEG=0.4335) NEG_ALL=0.2328 Fold0=0.1426 | 50/50_self=0.4734 | 3Way(30/30/40) timsNP=0.4963 NEG=0.4736 NEG_ALL=0.2463
+    >>> [SAVED BEST] best_v12_v12a_tims_cv_zeroleak.pt (sel=0.4173)
+  [Ep 1/3 | step  500/2250] lr=1.90e-05 tot=0.3660 spec=0.2830 c75=0.6682 (235s)
+  [Ep 1/3 | step  625/2250] lr=1.80e-05 tot=0.3658 spec=0.2834 c75=0.6703 (278s)
+  [Ep 1/3 | step  750/2250] lr=1.68e-05 tot=0.3691 spec=0.2856 c75=0.6660 (321s)
+  [EVAL ep1_s750 (56.3s)] SOLO: timsNP=0.4884 (POS=0.4918 NEG=0.4396) NEG_ALL=0.2344 Fold0=0.1418 | 50/50_self=0.4804 | 3Way(30/30/40) timsNP=0.5021 NEG=0.4839 NEG_ALL=0.2501
+    >>> [SAVED BEST] best_v12_v12a_tims_cv_zeroleak.pt (sel=0.4237)
+  [Ep 2/3 | step  875/2250] lr=1.54e-05 tot=0.3631 spec=0.2807 c75=0.6705 (43s)
+  [Ep 2/3 | step 1000/2250] lr=1.39e-05 tot=0.3629 spec=0.2806 c75=0.6708 (87s)
+  [Ep 2/3 | step 1125/2250] lr=1.22e-05 tot=0.3623 spec=0.2800 c75=0.6707 (130s)
+  [EVAL ep2_s1125 (56.7s)] SOLO: timsNP=0.4854 (POS=0.4909 NEG=0.4063) NEG_ALL=0.2274 Fold0=0.1417 | 50/50_self=0.4860 | 3Way(30/30/40) timsNP=0.5018 NEG=0.4839 NEG_ALL=0.2500
+  [Ep 2/3 | step 1250/2250] lr=1.05e-05 tot=0.3643 spec=0.2816 c75=0.6692 (230s)
+  [Ep 2/3 | step 1375/2250] lr=8.84e-06 tot=0.3619 spec=0.2804 c75=0.6742 (272s)
+  [Ep 2/3 | step 1500/2250] lr=7.23e-06 tot=0.3603 spec=0.2783 c75=0.6721 (315s)
+  [EVAL ep2_s1500 (56.4s)] SOLO: timsNP=0.4926 (POS=0.4966 NEG=0.4358) NEG_ALL=0.2337 Fold0=0.1411 | 50/50_self=0.4869 | 3Way(30/30/40) timsNP=0.4986 NEG=0.4883 NEG_ALL=0.2509
+    >>> [SAVED BEST] best_v12_v12a_tims_cv_zeroleak.pt (sel=0.4270)
+  [Ep 3/3 | step 1625/2250] lr=5.75e-06 tot=0.3669 spec=0.2842 c75=0.6692 (43s)
+  [Ep 3/3 | step 1750/2250] lr=4.47e-06 tot=0.3579 spec=0.2767 c75=0.6754 (86s)
+  [Ep 3/3 | step 1875/2250] lr=3.42e-06 tot=0.3573 spec=0.2762 c75=0.6757 (129s)
+  [EVAL ep3_s1875 (56.2s)] SOLO: timsNP=0.4852 (POS=0.4907 NEG=0.4055) NEG_ALL=0.2260 Fold0=0.1402 | 50/50_self=0.4867 | 3Way(30/30/40) timsNP=0.4990 NEG=0.4879 NEG_ALL=0.2508
+  [Ep 3/3 | step 2000/2250] lr=2.64e-06 tot=0.3585 spec=0.2773 c75=0.6754 (228s)
+  [Ep 3/3 | step 2125/2250] lr=2.16e-06 tot=0.3533 spec=0.2728 c75=0.6782 (271s)
+  [Ep 3/3 | step 2250/2250] lr=2.00e-06 tot=0.3579 spec=0.2766 c75=0.6750 (313s)
+  [EVAL ep3_s2250 (56.2s)] SOLO: timsNP=0.4883 (POS=0.4940 NEG=0.4061) NEG_ALL=0.2264 Fold0=0.1405 | 50/50_self=0.4884 | 3Way(30/30/40) timsNP=0.4977 NEG=0.4879 NEG_ALL=0.2510
+
+[ALL DONE in 23.7m] Best -> /content/drive/MyDrive/casmi26_v12_tims/ckpts/best_v12_v12a_tims_cv_zeroleak.pt
+
+
+[DAG LOAD train_cv_zeroleak] 44,961 mols in 7.2s (v12_dag_train_cv_zeroleak_v1.pt)
+[DAG LOAD val396] 9,660 mols in 1.6s (v12_dag_val396_v1.pt)
+==========================================================================================
+[SETUP] GenFwdDAG-V12 timsTOF/NP FT | Mode=cv_zeroleak | Init=v12b_ep14_best.pt | Tag=v12b_tims
+        Device=cuda (NVIDIA L4) | AMP=torch.bfloat16 | BS=24x2 | LR=2.0e-05 | L2SP=2.0e-04 | Ep=2
+        Corpus: mols=44,961 | specs=139,815 | counts={0: 39623, 1: 38598, 2: 5391, 3: 56203}
+==========================================================================================
+[VANILLA v12b_ep14_best.pt (56.0s)] timsNP=0.4628 | POS=0.4647 | NEG=0.4351 | NEG_ALL=0.2424
+[VANILLA V12 2-SEED (v12a+v12b)] timsNP=0.4778 | POS=0.4795 | NEG=0.4543 | NEG_ALL=0.2458
+  [Ep 1/2 | step  125/1500] lr=2.00e-05 tot=0.4396 spec=0.3440 c75=0.6176 (42s)
+  [Ep 1/2 | step  250/1500] lr=1.96e-05 tot=0.3853 spec=0.2992 c75=0.6555 (84s)
+  [Ep 1/2 | step  375/1500] lr=1.85e-05 tot=0.3724 spec=0.2885 c75=0.6645 (125s)
+  [EVAL ep1_s375 (61.8s)] SOLO: timsNP=0.4676 (POS=0.4655 NEG=0.4967) NEG_ALL=0.2516 Fold0=0.1445 | 50/50_self=0.4536 | 3Way(30/30/40) timsNP=0.4767 NEG=0.5033 NEG_ALL=0.2539
+    >>> [SAVED BEST] best_v12_v12b_tims_cv_zeroleak.pt (sel=0.4115)
+  [Ep 1/2 | step  500/1500] lr=1.68e-05 tot=0.3733 spec=0.2894 c75=0.6642 (229s)
+  [Ep 1/2 | step  625/1500] lr=1.47e-05 tot=0.3806 spec=0.2947 c75=0.6565 (271s)
+  [Ep 1/2 | step  750/1500] lr=1.22e-05 tot=0.3658 spec=0.2831 c75=0.6696 (312s)
+  [EVAL ep1_s750 (56.2s)] SOLO: timsNP=0.4608 (POS=0.4609 NEG=0.4583) NEG_ALL=0.2414 Fold0=0.1425 | 50/50_self=0.4616 | 3Way(30/30/40) timsNP=0.4793 NEG=0.5031 NEG_ALL=0.2524
+  [Ep 2/2 | step  875/1500] lr=9.67e-06 tot=0.3757 spec=0.2911 c75=0.6618 (42s)
+  [Ep 2/2 | step 1000/1500] lr=7.23e-06 tot=0.3631 spec=0.2810 c75=0.6717 (83s)
+  [Ep 2/2 | step 1125/1500] lr=5.09e-06 tot=0.3702 spec=0.2870 c75=0.6673 (125s)
+  [EVAL ep2_s1125 (55.3s)] SOLO: timsNP=0.4708 (POS=0.4696 NEG=0.4874) NEG_ALL=0.2492 Fold0=0.1438 | 50/50_self=0.4659 | 3Way(30/30/40) timsNP=0.4753 NEG=0.4924 NEG_ALL=0.2517
+    >>> [SAVED BEST] best_v12_v12b_tims_cv_zeroleak.pt (sel=0.4147)
+  [Ep 2/2 | step 1250/1500] lr=3.42e-06 tot=0.3702 spec=0.2865 c75=0.6654 (222s)
+  [Ep 2/2 | step 1375/1500] lr=2.36e-06 tot=0.3568 spec=0.2757 c75=0.6754 (263s)
+  [Ep 2/2 | step 1500/1500] lr=2.00e-06 tot=0.3687 spec=0.2856 c75=0.6677 (305s)
+  [EVAL ep2_s1500 (55.5s)] SOLO: timsNP=0.4704 (POS=0.4691 NEG=0.4888) NEG_ALL=0.2493 Fold0=0.1434 | 50/50_self=0.4654 | 3Way(30/30/40) timsNP=0.4762 NEG=0.4915 NEG_ALL=0.2527
+
+[ALL DONE in 13.7m] Best -> /content/drive/MyDrive/casmi26_v12_tims/ckpts/best_v12_v12b_tims_cv_zeroleak.pt
+[LOADED] V10 = 50/50 V10_CV + v10_tims_cv_zeroleak_val396_v1.pt
+[LOADED NEW FT] v12_timsnp_ft_v12a_tims_cv_zeroleak_val396_v1.pt
+[LOADED NEW FT] v12_timsnp_ft_v12b_tims_cv_zeroleak_val396_v1.pt
+
+=============================================================================================================================
+PART 1: EXACT V24-B (0.541) END-TO-END ABLATION WITH NEW CC0 FORWARD-PHYSICS MODELS (V12 + RRKM + V14-NEG)
+=============================================================================================================================
+00. EXACT V24-B BASELINE (8V)            | timsNP=0.84371 (+0.00000 P=0.00 0W/0L R1:0W/0L) | ALL=+0.00000 (P=0.00) | NEG=+0.00000
+01. V34 (aj=0.55 + All16 KEEP1)          | timsNP=0.84677 (+0.00306 P=0.80 21W/14L R1:0W/0L) | ALL=+0.00145 (P=0.72) | NEG=-0.00475
+02. KEEP1-ONLY + V12+RRKM+V14N (w=0.25)  | timsNP=0.85083 (+0.00712 P=0.99 23W/11L R1:0W/0L) | ALL=+0.00273 (P=0.89) | NEG=-0.00776
+03. KEEP1-ONLY + V12+RRKM+V14N (w=0.35)  | timsNP=0.85156 (+0.00785 P=0.99 25W/10L R1:0W/0L) | ALL=+0.00322 (P=0.91) | NEG=-0.00713
+04. ArmB 9V (+V12 8/9) ONLY              | timsNP=0.84167 (-0.00203 P=0.00 0W/1L R1:0W/1L) | ALL=-0.00233 (P=0.18) | NEG=+0.00658
+05. ArmB 9V (+V12 8/9) + All20 KEEP1     | timsNP=0.84808 (+0.00438 P=0.84 24W/12L R1:0W/1L) | ALL=+0.00008 (P=0.52) | NEG=-0.00133
+06. ArmB 10V (+V12+RRKM 8/10) + All20    | timsNP=0.84808 (+0.00438 P=0.84 24W/12L R1:0W/1L) | ALL=+0.00016 (P=0.51) | NEG=-0.00133
+07. ArmB 11V (+V12+RRKM+Neon) + All20    | timsNP=0.84799 (+0.00428 P=0.84 24W/12L R1:0W/1L) | ALL=-0.00328 (P=0.28) | NEG=-0.00791
+08. ArmB 10V Soft(0.75/0.90 c40) +All20  | timsNP=0.85113 (+0.00743 P=0.94 25W/12L R1:1W/1L) | ALL=-0.01404 (P=0.02) | NEG=-0.00127
+09. 10V + ArmA(+V12+V14N 6/7) + All20    | timsNP=0.84741 (+0.00370 P=0.76 25W/13L R1:1W/2L) | ALL=-0.00228 (P=0.35) | NEG=-0.01405
+10. 10V + ArmA(+V12+V14N 7/7) + All20    | timsNP=0.84808 (+0.00438 P=0.84 24W/12L R1:0W/1L) | ALL=+0.00016 (P=0.51) | NEG=-0.00133
+
+=============================================================================================================================
+PART 2: 5-FOLD MOLECULE-DISJOINT ANTISYMMETRIC PAIRWISE ISOMER COMPARATOR (ALL 20 MODELS, STRICT KEEP1!)
+=============================================================================================================================
+P1. V24B + 5F Pairwise LogReg (l2=25)    | timsNP=0.85009 (+0.00638 P=0.89 24W/17L R1:0W/0L) | ALL=+0.00986 (P=0.99) | NEG=+0.02431
+P2. V24B + 5F Pairwise LogReg (l2=80)    | timsNP=0.84286 (-0.00085 P=0.43 20W/18L R1:0W/0L) | ALL=+0.00159 (P=0.66) | NEG=+0.00521
+P3. V24B + 5F Antisym Pairwise MLP       | timsNP=0.83909 (-0.00462 P=0.19 18W/20L R1:0W/0L) | ALL=-0.00141 (P=0.35) | NEG=-0.00357
+P4. 10V-ArmB + 5F Pairwise LogReg        | timsNP=0.84336 (-0.00034 P=0.48 22W/18L R1:0W/1L) | ALL=+0.00253 (P=0.68) | NEG=+0.01899
+P5. 10V-ArmB + 5F Antisym Pairwise MLP   | timsNP=0.83761 (-0.00609 P=0.14 18W/21L R1:0W/1L) | ALL=-0.00238 (P=0.33) | NEG=+0.00727
+
+[ALL DONE in 78.9s]

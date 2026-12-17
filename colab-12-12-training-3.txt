@@ -1,0 +1,103 @@
+Mounted at /content/drive
+[OK] Written & backed up: /content/colab_14_v11_isomercross_timstof_ft.py
+[SETUP] V11-IsomerCross FT | mode=cv_zeroleak | init=best_validation_v11_isomercross.pt | Device=cuda (NVIDIA L4) | AMP=torch.bfloat16
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Dataset URL: https://www.kaggle.com/datasets/jnliang/casmi26-scorer-v10-fwdfrag
+License(s): CC0-1.0
+Downloading casmi26-scorer-v10-fwdfrag.zip to /content/v11_ft_work/v10_kit
+100%|██████████| 74.7M/74.7M [00:04<00:00, 17.5MB/s]
+
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Dataset URL: https://www.kaggle.com/datasets/jnliang/casmi26-scorer-v11-isomercross
+License(s): CC0-1.0
+Downloading casmi26-scorer-v11-isomercross.zip to /content/v11_ft_work/v11_kit
+100%|██████████| 43.4M/43.4M [00:03<00:00, 14.1MB/s]
+
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Dataset URL: https://www.kaggle.com/datasets/rohanalexbimal/casmi26-offline-val396-cache-v1
+License(s): CC0-1.0
+Downloading casmi26-offline-val396-cache-v1.zip to /content/v11_ft_work/val396_cache
+100%|██████████| 5.66M/5.66M [00:01<00:00, 4.12MB/s]
+
+[INSTANT CORPUS LOAD] mols=44,961 | specs=139,815
+[FORMULA INDEX BUILT in 30.1s] indexed=44,961
+[ISOMER SLATES READY] query_mols=44,961 | multi_isomer_mols=29,945
+[VAL396 READY in 40.0s] 9,660 unique cands
+
+[VANILLA V11 BASELINE (41.9s)] timsNP=0.2894 | timsPOS=0.2979 | timsNEG=0.1660 | Fold0=0.1153
+
+================================================================================
+TRAINING V11-IsomerCross timsTOF/NP FT | mode=cv_zeroleak | Ep=2 | BS=8x4 (K=8) | LR=2.5e-05 | L2SP=2.0e-04
+================================================================================
+  [Ep 1/2 | step  10/375] loss=106.7024 iso=123.7460 glob=10.1221 lr=4.17e-06 skip=0 (18s)
+  [Ep 1/2 | step  50/375] loss=103.6052 iso=120.5060 glob=7.8342 lr=2.08e-05 skip=0 (64s)
+  [Ep 1/2 | step 100/375] loss=104.0909 iso=121.5549 glob=5.1281 lr=2.48e-05 skip=0 (116s)
+  [Ep 1/2 | step 200/375] loss=104.9400 iso=122.9390 glob=2.9456 lr=2.28e-05 skip=0 (208s)
+  [Ep 1/2 | step 300/375] loss=103.6026 iso=121.5121 glob=2.1149 lr=1.90e-05 skip=0 (292s)
+[Ep 1 EMA (18.4s)] SOLO: timsNP=0.2977 (POS=0.3077, NEG=0.1543, F0=0.1199) || 50/50 BLEND: timsNP=0.2950 (+0.0056 | POS=0.3039 [+0.0060], NEG=0.1666 [+0.0006], F0=0.1166)
+  >>> [NEW BEST SAVED] sel=0.2959 -> /content/drive/MyDrive/casmi26_v11_tims/ckpts/best_v11_tims_cv_zeroleak.pt (49.5 MB)
+  [Ep 2/2 | step  10/375] loss=105.0216 iso=123.4887 glob=0.3747 lr=1.48e-05 skip=0 (8s)
+  [Ep 2/2 | step  50/375] loss=105.0744 iso=123.5644 glob=0.2976 lr=1.28e-05 skip=0 (39s)
+  [Ep 2/2 | step 100/375] loss=106.3655 iso=125.0760 glob=0.3392 lr=1.03e-05 skip=0 (76s)
+  [Ep 2/2 | step 200/375] loss=106.1450 iso=124.8200 glob=0.3200 lr=5.92e-06 skip=0 (149s)
+  [Ep 2/2 | step 300/375] loss=105.6162 iso=124.2012 glob=0.3009 lr=3.17e-06 skip=0 (221s)
+[Ep 2 EMA (16.1s)] SOLO: timsNP=0.2919 (POS=0.3012, NEG=0.1583, F0=0.1163) || 50/50 BLEND: timsNP=0.2901 (+0.0008 | POS=0.2986 [+0.0007], NEG=0.1680 [+0.0020], F0=0.1252)
+[KAGGLE CREATE] rc=0 | Starting upload for file best_v11_tims_cv_zeroleak.pt
+Error while trying to load upload info: KaggleObject.from_dict() got an unexpected keyword argument 'token'
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Upload successful: best_v11_tims_cv_zeroleak.pt (47MB)
+Your private Dataset is being created. Please check progress at https://www.kaggle.com/datasets/rohanalexbimal/casmi26-v11-tims-v1 0%|          | 0.00/47.2M [00:00<?, ?B/s]
+  1%|▏         | 672k/47.2M [00:00<00:35, 1.36MB/s]
+  2%|▏         | 864k/47.2M [00:00<00:44, 1.09MB/s]
+  2%|▏         | 1.03M/47.2M [00:00<00:46, 1.03MB/s]
+  3%|▎         | 1.58M/47.2M [00:01<00:32, 1.49MB/s]
+  6%|▌         | 2.62M/47.2M [00:01<00:15, 3.09MB/s]
+ 24%|██▍       | 11.4M/47.2M [00:01<00:01, 20.1MB/s]
+ 31%|███       | 14.5M/47.2M [00:01<00:01, 20.7MB/s]
+ 37%|███▋      | 17.3M/47.2M [00:01<00:01, 17.7MB/s]
+ 42%|████▏     | 19.6M/47.2M [00:01<00:01, 17.3MB/s]
+ 48%|████▊     | 22.5M/47.2M [00:02<00:01, 19.1MB/s]
+ 54%|█████▍    | 25.5M/47.2M [00:02<00:01, 20.1MB/s]
+ 60%|██████    | 28.5M/47.2M [00:02<00:00, 20.7MB/s]
+ 66%|██████▋   | 31.3M/47.2M [00:02<00:00, 21.5MB/s]
+ 73%|███████▎  | 34.3M/47.2M [00:02<00:00, 22.8MB/s]
+ 79%|███████▉  | 37.2M/47.2M [00:02<00:00, 22.2MB/s]
+ 85%|████████▌ | 40.2M/47.2M [00:02<00:00, 22.2MB/s]
+ 92%|█████████▏| 43.2M/47.2M [00:03<00:00, 22.3MB/s]
+ 98%|█████████▊| 46.1M/47.2M [00:03<00:00, 22.5MB/s]
+100%|██████████| 47.2M/47.2M [00:04<00:00, 11.4MB/s]
+
+[V11 TIMS FT DONE in 14.0m!]
+[SETUP] V11-IsomerCross FT | mode=full_refit | init=final_v11_isomercross.pt | Device=cuda (NVIDIA L4) | AMP=torch.bfloat16
+[INSTANT CORPUS LOAD] mols=44,960 | specs=139,941
+[FORMULA INDEX BUILT in 31.1s] indexed=44,960
+[ISOMER SLATES READY] query_mols=44,960 | multi_isomer_mols=30,006
+[VAL396 READY in 39.7s] 9,660 unique cands
+
+[VANILLA V11 BASELINE (39.0s)] timsNP=0.2965 | timsPOS=0.3056 | timsNEG=0.1652 | Fold0=0.1026
+
+================================================================================
+TRAINING V11-IsomerCross timsTOF/NP FT | mode=full_refit | Ep=2 | BS=8x4 (K=8) | LR=2.5e-05 | L2SP=2.0e-04
+================================================================================
+  [Ep 1/2 | step  10/375] loss=102.4959 iso=119.1316 glob=8.2268 lr=4.17e-06 skip=0 (15s)
+  [Ep 1/2 | step  50/375] loss=104.2666 iso=121.4263 glob=7.0278 lr=2.08e-05 skip=0 (62s)
+  [Ep 1/2 | step 100/375] loss=104.2742 iso=121.8770 glob=4.5252 lr=2.48e-05 skip=0 (115s)
+  [Ep 1/2 | step 200/375] loss=103.3761 iso=121.1575 glob=2.6149 lr=2.28e-05 skip=0 (210s)
+  [Ep 1/2 | step 300/375] loss=103.2199 iso=121.1030 glob=1.8819 lr=1.90e-05 skip=0 (294s)
+[Ep 1 EMA (18.5s)] SOLO: timsNP=0.3188 (POS=0.3296, NEG=0.1628, F0=0.1143) || 50/50 BLEND: timsNP=0.3160 (+0.0195 | POS=0.3267 [+0.0211], NEG=0.1619 [-0.0034], F0=0.1138)
+  >>> [NEW BEST SAVED] sel=0.3170 -> /content/drive/MyDrive/casmi26_v11_tims/ckpts/best_v11_tims_full_refit.pt (49.5 MB)
+  [Ep 2/2 | step  10/375] loss=111.7102 iso=131.3732 glob=0.2861 lr=1.48e-05 skip=0 (8s)
+  [Ep 2/2 | step  50/375] loss=103.4661 iso=121.6736 glob=0.2903 lr=1.28e-05 skip=0 (38s)
+  [Ep 2/2 | step 100/375] loss=103.8281 iso=122.0993 glob=0.2916 lr=1.03e-05 skip=0 (76s)
+  [Ep 2/2 | step 200/375] loss=104.2053 iso=122.5460 glob=0.2747 lr=5.92e-06 skip=0 (150s)
+  [Ep 2/2 | step 300/375] loss=104.3520 iso=122.7190 glob=0.2721 lr=3.17e-06 skip=0 (222s)
+[Ep 2 EMA (16.0s)] SOLO: timsNP=0.3182 (POS=0.3273, NEG=0.1868, F0=0.1089) || 50/50 BLEND: timsNP=0.3229 (+0.0264 | POS=0.3341 [+0.0284], NEG=0.1622 [-0.0030], F0=0.1039)
+  >>> [NEW BEST SAVED] sel=0.3212 -> /content/drive/MyDrive/casmi26_v11_tims/ckpts/best_v11_tims_full_refit.pt (49.5 MB)
+[KAGGLE VERSION] rc=0 | Starting upload for file best_v11_tims_cv_zeroleak.pt
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Upload successful: best_v11_tims_cv_zeroleak.pt (47MB)
+Starting upload for file best_v11_tims_full_refit.pt
+Upload successful: best_v11_tims_full_refit.pt (47MB)
+Dataset version is being created. Please check progress at https://www.kaggle.com/datasets/rohanalexbimal/casmi26-v11-tims-v1
+
+[V11 TIMS FT DONE in 13.5m!]

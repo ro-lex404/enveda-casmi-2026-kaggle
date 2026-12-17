@@ -1,0 +1,73 @@
+[SETUP] Device=cuda (NVIDIA L4)
+[SLICES] timsNP=246 (POS=230, NEG=16) | Fold0=150
+[DOWNLOAD] Downloading cosmorin/casmi26-neon-3neural-scorers (~1.2 GB)...
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Dataset URL: https://www.kaggle.com/datasets/cosmorin/casmi26-neon-3neural-scorers
+License(s): CC0-1.0
+Downloading casmi26-neon-3neural-scorers.zip to /content/gold_lab_v3/neon_models
+100%|██████████| 1.05G/1.05G [01:12<00:00, 15.6MB/s]
+
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Dataset URL: https://www.kaggle.com/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets
+License(s): CC-BY-NC-SA-4.0
+Downloading fp_bits.npy to /content/gold_lab_v3/tmp_dl
+100%|██████████| 40.1k/40.1k [00:00<00:00, 770kB/s]
+
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Dataset URL: https://www.kaggle.com/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets
+License(s): CC-BY-NC-SA-4.0
+Downloading chem.py to /content/gold_lab_v3/tmp_dl
+100%|██████████| 12.0k/12.0k [00:00<00:00, 34.6MB/s]
+
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Dataset URL: https://www.kaggle.com/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets
+License(s): CC-BY-NC-SA-4.0
+Downloading fpnet6.py to /content/gold_lab_v3/tmp_dl
+100%|██████████| 14.3k/14.3k [00:00<00:00, 40.0MB/s]
+
+[neon17_12arch] Scored em_fpformer (w=0.19) on 396 mols in 2.93s
+[neon17_12arch] Scored specconv (w=0.15) on 396 mols in 2.70s
+[neon17_12arch] Scored cross_attn (w=0.10) on 396 mols in 1.95s
+[neon17_12arch] Scored isoset_crossattn (w=0.07) on 396 mols in 2.44s
+[neon17_12arch] Scored molgraph_2d (w=0.07) in 2.41s
+[neon17_12arch] Scored atompeak_bridge (w=0.11) in 6.16s
+[neon17_12arch] Scored fragdiff_emformer (w=0.21) in 2.54s
+[neon17_12arch] Scored fragdiff_bridge (w=0.10) in 2.55s
+[NEON17 AUDIT] all_eight=True | seconds=73.48 | timings={'em_fpformer': 2.93, 'specconv': 2.7, 'cross_attn': 1.95, 'isoset_crossattn': 2.44, 'molgraph_2d': 2.41, 'atompeak_bridge': 6.16, 'fragdiff_emformer': 2.54, 'fragdiff_bridge': 2.55}
+[SAVED] /content/drive/MyDrive/casmi26_offline_val/neon17_8arch_val396_v1.pt in 176.3s
+
+================================================================================
+STEP 2: STANDALONE MRR + LEAKAGE/ORTHOGONALITY AUDIT (val396)
+================================================================================
+  OUR 4H-ICEBERG (POS)       | timsNP=0.4767 | timsPOS=0.5098 | timsNEG=0.0000 | Fold0=0.1607
+  OUR V10-FwdFrag            | timsNP=0.4683 | timsPOS=0.4676 | timsNEG=0.4785 | Fold0=0.1541
+  OUR DreaMS v2 BalNP        | timsNP=0.3132 | timsPOS=0.3135 | timsNEG=0.3075 | Fold0=0.1525
+  NEON17 FUSED (8-arch)      | timsNP=0.3216 | timsPOS=0.3216 | timsNEG=0.3210 | Fold0=0.1609
+    - em_fpformer            | timsNP=0.2865 | timsPOS=0.2910 | timsNEG=0.2216 | Fold0=0.1490
+    - specconv               | timsNP=0.2786 | timsPOS=0.2790 | timsNEG=0.2730 | Fold0=0.1455
+    - cross_attn v3          | timsNP=0.2603 | timsPOS=0.2618 | timsNEG=0.2382 | Fold0=0.1275
+    - isoset_crossattn v2    | timsNP=0.2708 | timsPOS=0.2756 | timsNEG=0.2021 | Fold0=0.1565
+    - molgraph_2d v2         | timsNP=0.2311 | timsPOS=0.2300 | timsNEG=0.2469 | Fold0=0.1576
+    - atompeak_bridge v1     | timsNP=0.2323 | timsPOS=0.2373 | timsNEG=0.1603 | Fold0=0.1411
+    - fragdiff_emformer v2   | timsNP=0.2915 | timsPOS=0.2950 | timsNEG=0.2410 | Fold0=0.1715
+    - fragdiff_bridge v1     | timsNP=0.2511 | timsPOS=0.2548 | timsNEG=0.1971 | Fold0=0.1578
+
+  [ORTHOGONALITY on timsNP] Corr(NEON17_8arch, ...): ICE=0.498 | GL=0.324 | V10=0.506 | DM1=0.633 | DM2=0.661
+
+================================================================================
+STEP 3: STRICT 5-FOLD OOF STAGE-2 META-RANKER COMPARISON (vs 8-Mod v1 = 0.88835!)
+================================================================================
+  BASELINE: 8-Mod Meta v1 (0.4Lin+0.6MLP)    | timsNP=0.88835 | timsPOS=0.89543 | timsNEG=0.78646
+  9-Block (Our8 + NEON17_ALL8) [Lin]         | timsNP=0.87636(-0.01199,P=0.00,2W/14L,R1:0W/5L) | timsPOS=0.88551(-0.00992,P=0.00,2W/12L,R1:0W/4L) | timsNEG=0.74479(-0.04167,P=0.00,0W/2L,R1:0W/1L)
+  9-Block (Our8 + NEON17_ALL8) [Ens]         | timsNP=0.88223(-0.00612,P=0.07,4W/9L,R1:1W/3L) | timsPOS=0.88744(-0.00799,P=0.00,3W/8L,R1:0W/3L) | timsNEG=0.80729(+0.02083,P=0.59,1W/1L,R1:1W/0L)
+  10-Block (Our8 + NEON_SPEC + NEON_GR) [Lin] | timsNP=0.87588(-0.01247,P=0.00,1W/14L,R1:0W/5L) | timsPOS=0.88500(-0.01044,P=0.00,1W/12L,R1:0W/4L) | timsNEG=0.74479(-0.04167,P=0.00,0W/2L,R1:0W/1L)
+  10-Block (Our8 + NEON_SPEC + NEON_GR) [Ens] | timsNP=0.88080(-0.00754,P=0.01,4W/8L,R1:0W/3L) | timsPOS=0.88845(-0.00698,P=0.02,4W/6L,R1:0W/3L) | timsNEG=0.77083(-0.01562,P=0.00,0W/2L,R1:0W/0L)
+  16-Model (Our8 + all 8 Neon17, wd0.30) [Lin] | timsNP=0.88056(-0.00779,P=0.04,4W/12L,R1:1W/4L) | timsPOS=0.88855(-0.00688,P=0.08,4W/10L,R1:1W/4L) | timsNEG=0.76562(-0.02083,P=0.00,0W/2L,R1:0W/0L)
+  16-Model (Our8 + all 8 Neon17, wd0.30) [Ens] | timsNP=0.88412(-0.00423,P=0.19,5W/11L,R1:2W/3L) | timsPOS=0.89221(-0.00322,P=0.26,5W/9L,R1:2W/3L) | timsNEG=0.76771(-0.01875,P=0.00,0W/2L,R1:0W/0L)
+  16-Model (Our8 + all 8 Neon17, wd0.50) [Lin] | timsNP=0.87781(-0.01053,P=0.01,4W/16L,R1:1W/5L) | timsPOS=0.88797(-0.00746,P=0.07,4W/13L,R1:1W/4L) | timsNEG=0.73177(-0.05469,P=0.00,0W/3L,R1:0W/1L)
+  16-Model (Our8 + all 8 Neon17, wd0.50) [Ens] | timsNP=0.88402(-0.00433,P=0.19,5W/11L,R1:2W/3L) | timsPOS=0.89211(-0.00332,P=0.24,5W/9L,R1:2W/3L) | timsNEG=0.76771(-0.01875,P=0.00,0W/2L,R1:0W/0L)
+  Cascade: 8-Mod Meta v1 + Neon17 KEEP1      | timsNP=0.88779(-0.00055,P=0.29,4W/6L,R1:0W/0L) | timsPOS=0.89557(+0.00013,P=0.53,4W/5L,R1:0W/0L) | timsNEG=0.77604(-0.01042,P=0.00,0W/1L,R1:0W/0L)
+
+[WINNER] 8-Mod v1 | timsNP=0.88835 (delta vs 8-Mod v1: +0.00000)
+[NOTE] Neon17 did not beat 8-Mod v1 on timsNP OOF; skipping v3 push.
+[GOLD LAB v3 DONE in 696.1s!]

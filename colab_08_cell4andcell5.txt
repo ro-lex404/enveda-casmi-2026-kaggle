@@ -1,0 +1,387 @@
+
+# ── CELL 4: Train DreaMS Dual-Head (2 Frozen Warmup + 12 LLRD=0.85 Full FT + EMA + Auto-Resume) ──
+import copy, gc, json, math, random, time
+import numpy as np
+import pandas as pd
+import torch
+import torch.nn.functional as F
+from torch.utils.data import Dataset, DataLoader
+
+WARMUP_FROZEN_EPOCHS = 2
+FULL_FT_EPOCHS = 12
+
+Phase 1 ready | trainable=31.3M | groups=2 | steps=4,322
+  Ep 01 (P1) step  250/2161 | tot=5.6370 (cos=0.364 gNCE=3.325 hNCE=3.048) | tau=0.0681 | 84s
+  Ep 01 (P1) step  500/2161 | tot=5.0017 (cos=0.326 gNCE=2.781 hNCE=2.852) | tau=0.0644 | 162s
+  Ep 01 (P1) step  750/2161 | tot=4.6424 (cos=0.311 gNCE=2.465 hNCE=2.731) | tau=0.0601 | 239s
+  Ep 01 (P1) step 1000/2161 | tot=4.3909 (cos=0.303 gNCE=2.244 hNCE=2.639) | tau=0.0562 | 317s
+  Ep 01 (P1) step 1250/2161 | tot=4.1961 (cos=0.297 gNCE=2.075 hNCE=2.565) | tau=0.0525 | 395s
+  Ep 01 (P1) step 1500/2161 | tot=4.0373 (cos=0.293 gNCE=1.939 hNCE=2.501) | tau=0.0495 | 472s
+  Ep 01 (P1) step 1750/2161 | tot=3.9061 (cos=0.290 gNCE=1.827 hNCE=2.446) | tau=0.0471 | 550s
+  Ep 01 (P1) step 2000/2161 | tot=3.7932 (cos=0.287 gNCE=1.731 hNCE=2.399) | tau=0.0450 | 628s
+[Ep 01 EMA] (6.1s)
+  DreaMS SOLO Comb: ALL=0.4739 | timsNP=0.4032 | F0pos=0.5065 | F0neg=0.4903 (Cos=0.4742, Tani=0.2615, LO=0.3259)
+  ModelA + DreaMS : ALL=0.5942 | timsNP=0.4810 | F0pos=0.6605 | F0neg=0.6044
+  UltraMS+DreaMS  : ALL=0.5929 | timsNP=0.4912 | F0pos=0.6663 | F0neg=0.5864
+==> Ep 01 done in 684s | sel_score=0.4888 (best=-1.0000)
+  [NEW BEST] Saved -> /content/drive/MyDrive/casmi26_dreams_dh/ckpts/best_dreams_fold0.pt (331.2 MB)
+  Ep 02 (P1) step  250/2161 | tot=2.6981 (cos=0.266 gNCE=0.851 hNCE=1.877) | tau=0.0417 | 78s
+  Ep 02 (P1) step  500/2161 | tot=2.6620 (cos=0.266 gNCE=0.824 hNCE=1.857) | tau=0.0403 | 156s
+  Ep 02 (P1) step  750/2161 | tot=2.6218 (cos=0.265 gNCE=0.794 hNCE=1.835) | tau=0.0392 | 233s
+  Ep 02 (P1) step 1000/2161 | tot=2.5875 (cos=0.265 gNCE=0.768 hNCE=1.816) | tau=0.0383 | 311s
+  Ep 02 (P1) step 1250/2161 | tot=2.5546 (cos=0.264 gNCE=0.745 hNCE=1.797) | tau=0.0377 | 389s
+  Ep 02 (P1) step 1500/2161 | tot=2.5244 (cos=0.264 gNCE=0.722 hNCE=1.780) | tau=0.0373 | 467s
+  Ep 02 (P1) step 1750/2161 | tot=2.4981 (cos=0.264 gNCE=0.703 hNCE=1.765) | tau=0.0370 | 544s
+  Ep 02 (P1) step 2000/2161 | tot=2.4755 (cos=0.263 gNCE=0.687 hNCE=1.752) | tau=0.0369 | 622s
+[Ep 02 EMA] (10.8s)
+  DreaMS SOLO Comb: ALL=0.5204 | timsNP=0.4524 | F0pos=0.5583 | F0neg=0.5288 (Cos=0.5048, Tani=0.2818, LO=0.3630)
+  ModelA + DreaMS : ALL=0.6151 | timsNP=0.5133 | F0pos=0.6842 | F0neg=0.6136
+  UltraMS+DreaMS  : ALL=0.6071 | timsNP=0.5086 | F0pos=0.6689 | F0neg=0.6113
+  368k-DB RETR    : ALL MRR25=0.4361 R@1=0.3082 R@25=0.9068 R@50=0.9749 | timsNP R@25=0.9269 | F0neg R@25=0.9066
+==> Ep 02 done in 683s | sel_score=0.5283 (best=0.4888)
+  [NEW BEST] Saved -> /content/drive/MyDrive/casmi26_dreams_dh/ckpts/best_dreams_fold0.pt (331.2 MB)
+Phase 2 ready | trainable=126.8M | groups=18 | steps=25,932
+  Ep 03 (P2) step  250/2161 | tot=2.1704 (cos=0.260 gNCE=0.501 hNCE=1.540) | tau=0.0366 | 177s
+  Ep 03 (P2) step  500/2161 | tot=2.1696 (cos=0.260 gNCE=0.498 hNCE=1.542) | tau=0.0362 | 354s
+  Ep 03 (P2) step  750/2161 | tot=2.1688 (cos=0.260 gNCE=0.495 hNCE=1.544) | tau=0.0356 | 531s
+  Ep 03 (P2) step 1000/2161 | tot=2.1755 (cos=0.260 gNCE=0.498 hNCE=1.551) | tau=0.0349 | 708s
+  Ep 03 (P2) step 1250/2161 | tot=2.1813 (cos=0.260 gNCE=0.499 hNCE=1.557) | tau=0.0343 | 885s
+  Ep 03 (P2) step 1500/2161 | tot=2.1864 (cos=0.259 gNCE=0.501 hNCE=1.563) | tau=0.0338 | 1062s
+  Ep 03 (P2) step 1750/2161 | tot=2.1867 (cos=0.259 gNCE=0.500 hNCE=1.564) | tau=0.0333 | 1239s
+  Ep 03 (P2) step 2000/2161 | tot=2.1834 (cos=0.259 gNCE=0.497 hNCE=1.564) | tau=0.0328 | 1416s
+[Ep 03 EMA] (6.0s)
+  DreaMS SOLO Comb: ALL=0.5448 | timsNP=0.4561 | F0pos=0.6016 | F0neg=0.5473 (Cos=0.5541, Tani=0.3122, LO=0.3853)
+  ModelA + DreaMS : ALL=0.6345 | timsNP=0.5307 | F0pos=0.7129 | F0neg=0.6238
+  UltraMS+DreaMS  : ALL=0.6190 | timsNP=0.5235 | F0pos=0.6857 | F0neg=0.6153
+==> Ep 03 done in 1536s | sel_score=0.5454 (best=0.5283)
+  [NEW BEST] Saved -> /content/drive/MyDrive/casmi26_dreams_dh/ckpts/best_dreams_fold0.pt (331.2 MB)
+  Ep 04 (P2) step  250/2161 | tot=1.9949 (cos=0.255 gNCE=0.393 hNCE=1.427) | tau=0.0315 | 177s
+  Ep 04 (P2) step  500/2161 | tot=1.9983 (cos=0.255 gNCE=0.394 hNCE=1.432) | tau=0.0309 | 354s
+  Ep 04 (P2) step  750/2161 | tot=1.9921 (cos=0.254 gNCE=0.391 hNCE=1.427) | tau=0.0304 | 531s
+  Ep 04 (P2) step 1000/2161 | tot=1.9897 (cos=0.254 gNCE=0.388 hNCE=1.429) | tau=0.0301 | 708s
+  Ep 04 (P2) step 1250/2161 | tot=1.9860 (cos=0.254 gNCE=0.386 hNCE=1.426) | tau=0.0298 | 885s
+  Ep 04 (P2) step 1500/2161 | tot=1.9812 (cos=0.253 gNCE=0.384 hNCE=1.423) | tau=0.0294 | 1062s
+  Ep 04 (P2) step 1750/2161 | tot=1.9747 (cos=0.253 gNCE=0.380 hNCE=1.419) | tau=0.0291 | 1239s
+  Ep 04 (P2) step 2000/2161 | tot=1.9698 (cos=0.253 gNCE=0.376 hNCE=1.416) | tau=0.0288 | 1416s
+[Ep 04 EMA] (10.8s)
+  DreaMS SOLO Comb: ALL=0.5600 | timsNP=0.4770 | F0pos=0.6158 | F0neg=0.5594 (Cos=0.5754, Tani=0.3381, LO=0.4156)
+  ModelA + DreaMS : ALL=0.6428 | timsNP=0.5364 | F0pos=0.7150 | F0neg=0.6415
+  UltraMS+DreaMS  : ALL=0.6283 | timsNP=0.5232 | F0pos=0.7005 | F0neg=0.6258
+  368k-DB RETR    : ALL MRR25=0.4994 R@1=0.3656 R@25=0.9319 R@50=0.9797 | timsNP R@25=0.9498 | F0neg R@25=0.9239
+==> Ep 04 done in 1541s | sel_score=0.5599 (best=0.5454)
+  [NEW BEST] Saved -> /content/drive/MyDrive/casmi26_dreams_dh/ckpts/best_dreams_fold0.pt (331.2 MB)
+  Ep 05 (P2) step  250/2161 | tot=1.7615 (cos=0.249 gNCE=0.279 hNCE=1.245) | tau=0.0279 | 177s
+  Ep 05 (P2) step  500/2161 | tot=1.7662 (cos=0.249 gNCE=0.282 hNCE=1.250) | tau=0.0275 | 354s
+  Ep 05 (P2) step  750/2161 | tot=1.7702 (cos=0.249 gNCE=0.285 hNCE=1.253) | tau=0.0273 | 531s
+  Ep 05 (P2) step 1000/2161 | tot=1.7725 (cos=0.248 gNCE=0.284 hNCE=1.257) | tau=0.0271 | 708s
+  Ep 05 (P2) step 1250/2161 | tot=1.7717 (cos=0.248 gNCE=0.284 hNCE=1.257) | tau=0.0269 | 885s
+  Ep 05 (P2) step 1500/2161 | tot=1.7709 (cos=0.248 gNCE=0.283 hNCE=1.257) | tau=0.0267 | 1062s
+  Ep 05 (P2) step 1750/2161 | tot=1.7694 (cos=0.248 gNCE=0.283 hNCE=1.256) | tau=0.0264 | 1239s
+  Ep 05 (P2) step 2000/2161 | tot=1.7674 (cos=0.248 gNCE=0.281 hNCE=1.255) | tau=0.0263 | 1416s
+[Ep 05 EMA] (6.0s)
+  DreaMS SOLO Comb: ALL=0.5873 | timsNP=0.4935 | F0pos=0.6329 | F0neg=0.6064 (Cos=0.5910, Tani=0.3538, LO=0.4403)
+  ModelA + DreaMS : ALL=0.6546 | timsNP=0.5560 | F0pos=0.7229 | F0neg=0.6515
+  UltraMS+DreaMS  : ALL=0.6349 | timsNP=0.5139 | F0pos=0.7084 | F0neg=0.6431
+==> Ep 05 done in 1536s | sel_score=0.5835 (best=0.5599)
+  [NEW BEST] Saved -> /content/drive/MyDrive/casmi26_dreams_dh/ckpts/best_dreams_fold0.pt (331.2 MB)
+  Ep 06 (P2) step  250/2161 | tot=1.6060 (cos=0.244 gNCE=0.219 hNCE=1.112) | tau=0.0255 | 177s
+  Ep 06 (P2) step  500/2161 | tot=1.6096 (cos=0.244 gNCE=0.219 hNCE=1.117) | tau=0.0252 | 354s
+  Ep 06 (P2) step  750/2161 | tot=1.6143 (cos=0.244 gNCE=0.220 hNCE=1.122) | tau=0.0250 | 531s
+  Ep 06 (P2) step 1000/2161 | tot=1.6176 (cos=0.244 gNCE=0.221 hNCE=1.125) | tau=0.0249 | 708s
+  Ep 06 (P2) step 1250/2161 | tot=1.6197 (cos=0.244 gNCE=0.222 hNCE=1.128) | tau=0.0248 | 885s
+  Ep 06 (P2) step 1500/2161 | tot=1.6206 (cos=0.244 gNCE=0.222 hNCE=1.129) | tau=0.0247 | 1063s
+  Ep 06 (P2) step 1750/2161 | tot=1.6218 (cos=0.244 gNCE=0.222 hNCE=1.130) | tau=0.0247 | 1240s
+  Ep 06 (P2) step 2000/2161 | tot=1.6217 (cos=0.244 gNCE=0.222 hNCE=1.131) | tau=0.0246 | 1417s
+[Ep 06 EMA] (10.9s)
+  DreaMS SOLO Comb: ALL=0.5962 | timsNP=0.5124 | F0pos=0.6443 | F0neg=0.6049 (Cos=0.5987, Tani=0.3644, LO=0.4560)
+  ModelA + DreaMS : ALL=0.6634 | timsNP=0.5655 | F0pos=0.7258 | F0neg=0.6666
+  UltraMS+DreaMS  : ALL=0.6400 | timsNP=0.5341 | F0pos=0.7117 | F0neg=0.6386
+  368k-DB RETR    : ALL MRR25=0.5336 R@1=0.4122 R@25=0.9415 R@50=0.9845 | timsNP R@25=0.9589 | F0neg R@25=0.9481
+==> Ep 06 done in 1542s | sel_score=0.5934 (best=0.5835)
+  [NEW BEST] Saved -> /content/drive/MyDrive/casmi26_dreams_dh/ckpts/best_dreams_fold0.pt (331.2 MB)
+  Ep 07 (P2) step  250/2161 | tot=1.4869 (cos=0.241 gNCE=0.175 hNCE=1.007) | tau=0.0239 | 177s
+  Ep 07 (P2) step  500/2161 | tot=1.4901 (cos=0.241 gNCE=0.175 hNCE=1.010) | tau=0.0236 | 354s
+  Ep 07 (P2) step  750/2161 | tot=1.4972 (cos=0.241 gNCE=0.177 hNCE=1.018) | tau=0.0234 | 531s
+  Ep 07 (P2) step 1000/2161 | tot=1.4986 (cos=0.241 gNCE=0.177 hNCE=1.019) | tau=0.0233 | 709s
+  Ep 07 (P2) step 1250/2161 | tot=1.5007 (cos=0.241 gNCE=0.178 hNCE=1.022) | tau=0.0232 | 886s
+  Ep 07 (P2) step 1500/2161 | tot=1.5019 (cos=0.241 gNCE=0.178 hNCE=1.023) | tau=0.0232 | 1063s
+  Ep 07 (P2) step 1750/2161 | tot=1.5021 (cos=0.241 gNCE=0.178 hNCE=1.024) | tau=0.0231 | 1240s
+  Ep 07 (P2) step 2000/2161 | tot=1.5025 (cos=0.241 gNCE=0.177 hNCE=1.025) | tau=0.0230 | 1417s
+[Ep 07 EMA] (6.0s)
+  DreaMS SOLO Comb: ALL=0.6043 | timsNP=0.5175 | F0pos=0.6523 | F0neg=0.6155 (Cos=0.6125, Tani=0.3762, LO=0.4576)
+  ModelA + DreaMS : ALL=0.6594 | timsNP=0.5549 | F0pos=0.7257 | F0neg=0.6633
+  UltraMS+DreaMS  : ALL=0.6431 | timsNP=0.5413 | F0pos=0.7097 | F0neg=0.6443
+==> Ep 07 done in 1537s | sel_score=0.5981 (best=0.5934)
+  [NEW BEST] Saved -> /content/drive/MyDrive/casmi26_dreams_dh/ckpts/best_dreams_fold0.pt (331.2 MB)
+  Ep 08 (P2) step  250/2161 | tot=1.3847 (cos=0.238 gNCE=0.140 hNCE=0.912) | tau=0.0225 | 177s
+  Ep 08 (P2) step  500/2161 | tot=1.3854 (cos=0.238 gNCE=0.140 hNCE=0.914) | tau=0.0222 | 354s
+  Ep 08 (P2) step  750/2161 | tot=1.3924 (cos=0.238 gNCE=0.141 hNCE=0.921) | tau=0.0221 | 532s
+  Ep 08 (P2) step 1000/2161 | tot=1.3927 (cos=0.238 gNCE=0.141 hNCE=0.922) | tau=0.0219 | 709s
+  Ep 08 (P2) step 1250/2161 | tot=1.3949 (cos=0.238 gNCE=0.141 hNCE=0.925) | tau=0.0219 | 886s
+  Ep 08 (P2) step 1500/2161 | tot=1.3962 (cos=0.238 gNCE=0.141 hNCE=0.927) | tau=0.0218 | 1063s
+  Ep 08 (P2) step 1750/2161 | tot=1.3978 (cos=0.238 gNCE=0.141 hNCE=0.929) | tau=0.0218 | 1240s
+  Ep 08 (P2) step 2000/2161 | tot=1.3982 (cos=0.238 gNCE=0.141 hNCE=0.930) | tau=0.0217 | 1417s
+[Ep 08 EMA] (11.3s)
+  DreaMS SOLO Comb: ALL=0.6103 | timsNP=0.5274 | F0pos=0.6664 | F0neg=0.6091 (Cos=0.6004, Tani=0.3844, LO=0.4726)
+  ModelA + DreaMS : ALL=0.6662 | timsNP=0.5741 | F0pos=0.7258 | F0neg=0.6680
+  UltraMS+DreaMS  : ALL=0.6439 | timsNP=0.5452 | F0pos=0.7101 | F0neg=0.6432
+  368k-DB RETR    : ALL MRR25=0.5527 R@1=0.4301 R@25=0.9438 R@50=0.9857 | timsNP R@25=0.9589 | F0neg R@25=0.9412
+==> Ep 08 done in 1542s | sel_score=0.6034 (best=0.5981)
+  [NEW BEST] Saved -> /content/drive/MyDrive/casmi26_dreams_dh/ckpts/best_dreams_fold0.pt (331.2 MB)
+  Ep 09 (P2) step  250/2161 | tot=1.2966 (cos=0.236 gNCE=0.114 hNCE=0.827) | tau=0.0213 | 177s
+  Ep 09 (P2) step  500/2161 | tot=1.3015 (cos=0.236 gNCE=0.114 hNCE=0.833) | tau=0.0210 | 355s
+  Ep 09 (P2) step  750/2161 | tot=1.3048 (cos=0.236 gNCE=0.115 hNCE=0.838) | tau=0.0209 | 532s
+  Ep 09 (P2) step 1000/2161 | tot=1.3038 (cos=0.236 gNCE=0.113 hNCE=0.838) | tau=0.0207 | 709s
+  Ep 09 (P2) step 1250/2161 | tot=1.3046 (cos=0.236 gNCE=0.113 hNCE=0.839) | tau=0.0207 | 886s
+  Ep 09 (P2) step 1500/2161 | tot=1.3070 (cos=0.236 gNCE=0.113 hNCE=0.842) | tau=0.0207 | 1063s
+  Ep 09 (P2) step 1750/2161 | tot=1.3076 (cos=0.236 gNCE=0.113 hNCE=0.843) | tau=0.0206 | 1240s
+  Ep 09 (P2) step 2000/2161 | tot=1.3079 (cos=0.236 gNCE=0.113 hNCE=0.844) | tau=0.0205 | 1417s
+[Ep 09 EMA] (6.1s)
+  DreaMS SOLO Comb: ALL=0.6225 | timsNP=0.5508 | F0pos=0.6762 | F0neg=0.6155 (Cos=0.6057, Tani=0.3962, LO=0.4778)
+  ModelA + DreaMS : ALL=0.6668 | timsNP=0.5737 | F0pos=0.7291 | F0neg=0.6663
+  UltraMS+DreaMS  : ALL=0.6439 | timsNP=0.5509 | F0pos=0.7155 | F0neg=0.6328
+==> Ep 09 done in 1537s | sel_score=0.6146 (best=0.6034)
+  [NEW BEST] Saved -> /content/drive/MyDrive/casmi26_dreams_dh/ckpts/best_dreams_fold0.pt (331.2 MB)
+  Ep 10 (P2) step  250/2161 | tot=1.2159 (cos=0.234 gNCE=0.087 hNCE=0.753) | tau=0.0202 | 177s
+  Ep 10 (P2) step  500/2161 | tot=1.2189 (cos=0.234 gNCE=0.087 hNCE=0.756) | tau=0.0199 | 355s
+  Ep 10 (P2) step  750/2161 | tot=1.2220 (cos=0.234 gNCE=0.088 hNCE=0.759) | tau=0.0198 | 532s
+  Ep 10 (P2) step 1000/2161 | tot=1.2238 (cos=0.234 gNCE=0.089 hNCE=0.761) | tau=0.0198 | 709s
+  Ep 10 (P2) step 1250/2161 | tot=1.2255 (cos=0.234 gNCE=0.089 hNCE=0.763) | tau=0.0197 | 886s
+  Ep 10 (P2) step 1500/2161 | tot=1.2275 (cos=0.234 gNCE=0.089 hNCE=0.765) | tau=0.0196 | 1063s
+  Ep 10 (P2) step 1750/2161 | tot=1.2289 (cos=0.234 gNCE=0.089 hNCE=0.767) | tau=0.0195 | 1240s
+  Ep 10 (P2) step 2000/2161 | tot=1.2288 (cos=0.234 gNCE=0.089 hNCE=0.767) | tau=0.0195 | 1417s
+[Ep 10 EMA] (10.9s)
+  DreaMS SOLO Comb: ALL=0.6214 | timsNP=0.5313 | F0pos=0.6742 | F0neg=0.6294 (Cos=0.6154, Tani=0.3970, LO=0.4821)
+  ModelA + DreaMS : ALL=0.6748 | timsNP=0.5766 | F0pos=0.7422 | F0neg=0.6726
+  UltraMS+DreaMS  : ALL=0.6498 | timsNP=0.5415 | F0pos=0.7242 | F0neg=0.6470
+  368k-DB RETR    : ALL MRR25=0.5645 R@1=0.4456 R@25=0.9474 R@50=0.9845 | timsNP R@25=0.9635 | F0neg R@25=0.9412
+==> Ep 10 done in 1542s | sel_score=0.6134 (best=0.6146)
+  Ep 11 (P2) step  250/2161 | tot=1.1613 (cos=0.232 gNCE=0.074 hNCE=0.697) | tau=0.0192 | 177s
+  Ep 11 (P2) step  500/2161 | tot=1.1608 (cos=0.232 gNCE=0.074 hNCE=0.697) | tau=0.0191 | 355s
+  Ep 11 (P2) step  750/2161 | tot=1.1605 (cos=0.232 gNCE=0.073 hNCE=0.697) | tau=0.0190 | 532s
+  Ep 11 (P2) step 1000/2161 | tot=1.1627 (cos=0.232 gNCE=0.074 hNCE=0.699) | tau=0.0189 | 709s
+  Ep 11 (P2) step 1250/2161 | tot=1.1639 (cos=0.232 gNCE=0.073 hNCE=0.702) | tau=0.0188 | 886s
+  Ep 11 (P2) step 1500/2161 | tot=1.1654 (cos=0.232 gNCE=0.073 hNCE=0.704) | tau=0.0187 | 1063s
+  Ep 11 (P2) step 1750/2161 | tot=1.1665 (cos=0.232 gNCE=0.073 hNCE=0.705) | tau=0.0187 | 1240s
+  Ep 11 (P2) step 2000/2161 | tot=1.1658 (cos=0.232 gNCE=0.073 hNCE=0.704) | tau=0.0186 | 1417s
+[Ep 11 EMA] (6.0s)
+  DreaMS SOLO Comb: ALL=0.6278 | timsNP=0.5280 | F0pos=0.6781 | F0neg=0.6461 (Cos=0.6182, Tani=0.3985, LO=0.4871)
+  ModelA + DreaMS : ALL=0.6763 | timsNP=0.5771 | F0pos=0.7398 | F0neg=0.6793
+  UltraMS+DreaMS  : ALL=0.6460 | timsNP=0.5403 | F0pos=0.7184 | F0neg=0.6436
+==> Ep 11 done in 1537s | sel_score=0.6177 (best=0.6146)
+  [NEW BEST] Saved -> /content/drive/MyDrive/casmi26_dreams_dh/ckpts/best_dreams_fold0.pt (331.2 MB)
+  Ep 12 (P2) step  250/2161 | tot=1.1179 (cos=0.232 gNCE=0.065 hNCE=0.650) | tau=0.0185 | 177s
+  Ep 12 (P2) step  250/2161 | tot=1.1179 (cos=0.232 gNCE=0.065 hNCE=0.650) | tau=0.0185 | 177s
+  Ep 12 (P2) step  500/2161 | tot=1.1154 (cos=0.232 gNCE=0.063 hNCE=0.649) | tau=0.0184 | 355s
+  Ep 12 (P2) step  500/2161 | tot=1.1154 (cos=0.232 gNCE=0.063 hNCE=0.649) | tau=0.0184 | 355s
+  Ep 12 (P2) step  750/2161 | tot=1.1162 (cos=0.231 gNCE=0.063 hNCE=0.651) | tau=0.0183 | 532s
+  Ep 12 (P2) step  750/2161 | tot=1.1162 (cos=0.231 gNCE=0.063 hNCE=0.651) | tau=0.0183 | 532s
+  Ep 12 (P2) step 1000/2161 | tot=1.1169 (cos=0.231 gNCE=0.063 hNCE=0.653) | tau=0.0183 | 709s
+  Ep 12 (P2) step 1000/2161 | tot=1.1169 (cos=0.231 gNCE=0.063 hNCE=0.653) | tau=0.0183 | 709s
+  Ep 12 (P2) step 1250/2161 | tot=1.1178 (cos=0.231 gNCE=0.063 hNCE=0.654) | tau=0.0182 | 886s
+  Ep 12 (P2) step 1250/2161 | tot=1.1178 (cos=0.231 gNCE=0.063 hNCE=0.654) | tau=0.0182 | 886s
+  Ep 12 (P2) step 1500/2161 | tot=1.1186 (cos=0.231 gNCE=0.063 hNCE=0.655) | tau=0.0182 | 1063s
+  Ep 12 (P2) step 1500/2161 | tot=1.1186 (cos=0.231 gNCE=0.063 hNCE=0.655) | tau=0.0182 | 1063s
+  Ep 12 (P2) step 1750/2161 | tot=1.1185 (cos=0.231 gNCE=0.063 hNCE=0.655) | tau=0.0181 | 1240s
+  Ep 12 (P2) step 1750/2161 | tot=1.1185 (cos=0.231 gNCE=0.063 hNCE=0.655) | tau=0.0181 | 1240s
+  Ep 12 (P2) step 2000/2161 | tot=1.1181 (cos=0.231 gNCE=0.062 hNCE=0.655) | tau=0.0181 | 1417s
+  Ep 12 (P2) step 2000/2161 | tot=1.1181 (cos=0.231 gNCE=0.062 hNCE=0.655) | tau=0.0181 | 1417s
+[Ep 12 EMA] (10.8s)
+[Ep 12 EMA] (10.8s)
+  DreaMS SOLO Comb: ALL=0.6257 | timsNP=0.5389 | F0pos=0.6747 | F0neg=0.6358 (Cos=0.6180, Tani=0.3988, LO=0.4902)
+  DreaMS SOLO Comb: ALL=0.6257 | timsNP=0.5389 | F0pos=0.6747 | F0neg=0.6358 (Cos=0.6180, Tani=0.3988, LO=0.4902)
+  ModelA + DreaMS : ALL=0.6747 | timsNP=0.5740 | F0pos=0.7346 | F0neg=0.6829
+  UltraMS+DreaMS  : ALL=0.6506 | timsNP=0.5469 | F0pos=0.7197 | F0neg=0.6505
+  368k-DB RETR    : ALL MRR25=0.5724 R@1=0.4564 R@25=0.9462 R@50=0.9833 | timsNP R@25=0.9635 | F0neg R@25=0.9412
+==> Ep 12 done in 1542s | sel_score=0.6178 (best=0.6177)
+  ModelA + DreaMS : ALL=0.6747 | timsNP=0.5740 | F0pos=0.7346 | F0neg=0.6829
+  UltraMS+DreaMS  : ALL=0.6506 | timsNP=0.5469 | F0pos=0.7197 | F0neg=0.6505
+  368k-DB RETR    : ALL MRR25=0.5724 R@1=0.4564 R@25=0.9462 R@50=0.9833 | timsNP R@25=0.9635 | F0neg R@25=0.9412
+==> Ep 12 done in 1542s | sel_score=0.6178 (best=0.6177)
+  [NEW BEST] Saved -> /content/drive/MyDrive/casmi26_dreams_dh/ckpts/best_dreams_fold0.pt (331.2 MB)
+  [NEW BEST] Saved -> /content/drive/MyDrive/casmi26_dreams_dh/ckpts/best_dreams_fold0.pt (331.2 MB)
+  Ep 13 (P2) step  250/2161 | tot=1.0864 (cos=0.230 gNCE=0.055 hNCE=0.622) | tau=0.0180 | 177s
+  Ep 13 (P2) step  250/2161 | tot=1.0864 (cos=0.230 gNCE=0.055 hNCE=0.622) | tau=0.0180 | 177s
+  Ep 13 (P2) step  500/2161 | tot=1.0824 (cos=0.231 gNCE=0.055 hNCE=0.615) | tau=0.0179 | 354s
+  Ep 13 (P2) step  500/2161 | tot=1.0824 (cos=0.231 gNCE=0.055 hNCE=0.615) | tau=0.0179 | 354s
+  Ep 13 (P2) step  750/2161 | tot=1.0837 (cos=0.231 gNCE=0.055 hNCE=0.617) | tau=0.0179 | 532s
+  Ep 13 (P2) step  750/2161 | tot=1.0837 (cos=0.231 gNCE=0.055 hNCE=0.617) | tau=0.0179 | 532s
+  Ep 13 (P2) step 1000/2161 | tot=1.0837 (cos=0.230 gNCE=0.055 hNCE=0.618) | tau=0.0178 | 709s
+  Ep 13 (P2) step 1000/2161 | tot=1.0837 (cos=0.230 gNCE=0.055 hNCE=0.618) | tau=0.0178 | 709s
+  Ep 13 (P2) step 1250/2161 | tot=1.0848 (cos=0.230 gNCE=0.055 hNCE=0.620) | tau=0.0178 | 886s
+  Ep 13 (P2) step 1250/2161 | tot=1.0848 (cos=0.230 gNCE=0.055 hNCE=0.620) | tau=0.0178 | 886s
+  Ep 13 (P2) step 1500/2161 | tot=1.0846 (cos=0.230 gNCE=0.055 hNCE=0.620) | tau=0.0178 | 1063s
+  Ep 13 (P2) step 1500/2161 | tot=1.0846 (cos=0.230 gNCE=0.055 hNCE=0.620) | tau=0.0178 | 1063s
+  Ep 13 (P2) step 1750/2161 | tot=1.0845 (cos=0.230 gNCE=0.055 hNCE=0.620) | tau=0.0177 | 1240s
+  Ep 13 (P2) step 1750/2161 | tot=1.0845 (cos=0.230 gNCE=0.055 hNCE=0.620) | tau=0.0177 | 1240s
+  Ep 13 (P2) step 2000/2161 | tot=1.0845 (cos=0.230 gNCE=0.054 hNCE=0.620) | tau=0.0177 | 1417s
+  Ep 13 (P2) step 2000/2161 | tot=1.0845 (cos=0.230 gNCE=0.054 hNCE=0.620) | tau=0.0177 | 1417s
+[Ep 13 EMA] (6.0s)
+[Ep 13 EMA] (6.0s)
+  DreaMS SOLO Comb: ALL=0.6245 | timsNP=0.5329 | F0pos=0.6805 | F0neg=0.6303 (Cos=0.6159, Tani=0.3991, LO=0.4921)
+  ModelA + DreaMS : ALL=0.6746 | timsNP=0.5732 | F0pos=0.7358 | F0neg=0.6817
+  UltraMS+DreaMS  : ALL=0.6464 | timsNP=0.5446 | F0pos=0.7181 | F0neg=0.6421
+==> Ep 13 done in 1537s | sel_score=0.6150 (best=0.6178)
+  DreaMS SOLO Comb: ALL=0.6245 | timsNP=0.5329 | F0pos=0.6805 | F0neg=0.6303 (Cos=0.6159, Tani=0.3991, LO=0.4921)
+  ModelA + DreaMS : ALL=0.6746 | timsNP=0.5732 | F0pos=0.7358 | F0neg=0.6817
+  UltraMS+DreaMS  : ALL=0.6464 | timsNP=0.5446 | F0pos=0.7181 | F0neg=0.6421
+==> Ep 13 done in 1537s | sel_score=0.6150 (best=0.6178)
+  Ep 14 (P2) step  250/2161 | tot=1.0628 (cos=0.230 gNCE=0.050 hNCE=0.596) | tau=0.0177 | 177s
+  Ep 14 (P2) step  250/2161 | tot=1.0628 (cos=0.230 gNCE=0.050 hNCE=0.596) | tau=0.0177 | 177s
+  Ep 14 (P2) step  500/2161 | tot=1.0633 (cos=0.230 gNCE=0.050 hNCE=0.597) | tau=0.0176 | 355s
+  Ep 14 (P2) step  500/2161 | tot=1.0633 (cos=0.230 gNCE=0.050 hNCE=0.597) | tau=0.0176 | 355s
+  Ep 14 (P2) step  750/2161 | tot=1.0659 (cos=0.230 gNCE=0.051 hNCE=0.600) | tau=0.0176 | 532s
+  Ep 14 (P2) step  750/2161 | tot=1.0659 (cos=0.230 gNCE=0.051 hNCE=0.600) | tau=0.0176 | 532s
+  Ep 14 (P2) step 1000/2161 | tot=1.0669 (cos=0.230 gNCE=0.051 hNCE=0.602) | tau=0.0176 | 709s
+  Ep 14 (P2) step 1000/2161 | tot=1.0669 (cos=0.230 gNCE=0.051 hNCE=0.602) | tau=0.0176 | 709s
+  Ep 14 (P2) step 1250/2161 | tot=1.0671 (cos=0.230 gNCE=0.051 hNCE=0.602) | tau=0.0176 | 886s
+  Ep 14 (P2) step 1250/2161 | tot=1.0671 (cos=0.230 gNCE=0.051 hNCE=0.602) | tau=0.0176 | 886s
+  Ep 14 (P2) step 1500/2161 | tot=1.0656 (cos=0.230 gNCE=0.051 hNCE=0.600) | tau=0.0176 | 1063s
+  Ep 14 (P2) step 1500/2161 | tot=1.0656 (cos=0.230 gNCE=0.051 hNCE=0.600) | tau=0.0176 | 1063s
+  Ep 14 (P2) step 1750/2161 | tot=1.0663 (cos=0.230 gNCE=0.051 hNCE=0.601) | tau=0.0176 | 1240s
+  Ep 14 (P2) step 1750/2161 | tot=1.0663 (cos=0.230 gNCE=0.051 hNCE=0.601) | tau=0.0176 | 1240s
+  Ep 14 (P2) step 2000/2161 | tot=1.0663 (cos=0.230 gNCE=0.051 hNCE=0.601) | tau=0.0175 | 1417s
+  Ep 14 (P2) step 2000/2161 | tot=1.0663 (cos=0.230 gNCE=0.051 hNCE=0.601) | tau=0.0175 | 1417s
+[Ep 14 EMA] (10.8s)
+  DreaMS SOLO Comb: ALL=0.6245 | timsNP=0.5302 | F0pos=0.6810 | F0neg=0.6316 (Cos=0.6184, Tani=0.4004, LO=0.4921)
+  ModelA + DreaMS : ALL=0.6739 | timsNP=0.5720 | F0pos=0.7343 | F0neg=0.6824
+  UltraMS+DreaMS  : ALL=0.6485 | timsNP=0.5471 | F0pos=0.7171 | F0neg=0.6471
+  368k-DB RETR    : ALL MRR25=0.5694 R@1=0.4528 R@25=0.9474 R@50=0.9845 | timsNP R@25=0.9635 | F0neg R@25=0.9343
+==> Ep 14 done in 1542s | sel_score=0.6143 (best=0.6178)
+[Ep 14 EMA] (10.8s)
+  DreaMS SOLO Comb: ALL=0.6245 | timsNP=0.5302 | F0pos=0.6810 | F0neg=0.6316 (Cos=0.6184, Tani=0.4004, LO=0.4921)
+  ModelA + DreaMS : ALL=0.6739 | timsNP=0.5720 | F0pos=0.7343 | F0neg=0.6824
+  UltraMS+DreaMS  : ALL=0.6485 | timsNP=0.5471 | F0pos=0.7171 | F0neg=0.6471
+  368k-DB RETR    : ALL MRR25=0.5694 R@1=0.4528 R@25=0.9474 R@50=0.9845 | timsNP R@25=0.9635 | F0neg R@25=0.9343
+==> Ep 14 done in 1542s | sel_score=0.6143 (best=0.6178)
+
+Training complete! Best sel_score=0.6178 | Checkpoint: /content/drive/MyDrive/casmi26_dreams_dh/ckpts/best_dreams_fold0.pt
+
+Training complete! Best sel_score=0.6178 | Checkpoint: /content/drive/MyDrive/casmi26_dreams_dh/ckpts/best_dreams_fold0.pt
+[DreaMS Fold0 BEST (Reload Verified)] (10.6s)
+  DreaMS SOLO Comb: ALL=0.6257 | timsNP=0.5387 | F0pos=0.6747 | F0neg=0.6358 (Cos=0.6180, Tani=0.3982, LO=0.4897)
+  ModelA + DreaMS : ALL=0.6747 | timsNP=0.5739 | F0pos=0.7346 | F0neg=0.6829
+  UltraMS+DreaMS  : ALL=0.6507 | timsNP=0.5470 | F0pos=0.7202 | F0neg=0.6503
+  368k-DB RETR    : ALL MRR25=0.5718 R@1=0.4552 R@25=0.9462 R@50=0.9833 | timsNP R@25=0.9635 | F0neg R@25=0.9412
+
+================ FINAL ZERO-LEAK CV_1000 SUMMARY ================
+Model A ONLY             : {'ALL': (0.6216, 0.4827, 837), 'timsNP': (0.4649, 0.2968, 219), 'F0pos': (0.7224, 0.6049, 329), 'F0neg': (0.6255, 0.4844, 289)}
+UltraMS Cos ONLY         : {'ALL': (0.6052, 0.4624, 837), 'timsNP': (0.4891, 0.3059, 219), 'F0pos': (0.6915, 0.5836, 329), 'F0neg': (0.595, 0.4429, 289)}
+DreaMS BEST SOLO         : {'ALL': (0.6257, 0.4875, 837), 'timsNP': (0.5387, 0.3881, 219), 'F0pos': (0.6747, 0.5471, 329), 'F0neg': (0.6358, 0.4948, 289)}
+Model A + DreaMS BLEND   : {'ALL': (0.6747, 0.5484, 837), 'timsNP': (0.5739, 0.4201, 219), 'F0pos': (0.7346, 0.6261, 329), 'F0neg': (0.6829, 0.5571, 289)}
+UltraMS + DreaMS SYNERGY : {'ALL': (0.6507, 0.5221, 837), 'timsNP': (0.547, 0.3927, 219), 'F0pos': (0.7202, 0.614, 329), 'F0neg': (0.6503, 0.5156, 289)}
+368k-DB RETRIEVAL        : {'ALL': {'MRR25': 0.5718, 'R@1': 0.4552, 'R@25': 0.9462, 'R@50': 0.9833, 'n': 837}, 'timsNP': {'MRR25': 0.5145, 'R@1': 0.3836, 'R@25': 0.9635, 'R@50': 0.9909, 'n': 219}, 'F0pos': {'MRR25': 0.6241, 'R@1': 0.5228, 'R@25': 0.9392, 'R@50': 0.9757, 'n': 329}, 'F0neg': {'MRR25': 0.5559, 'R@1': 0.4325, 'R@25': 0.9412, 'R@50': 0.9862, 'n': 289}}
+Saved OOF channels -> /content/drive/MyDrive/casmi26_dreams_dh/cv/cv_1000_dreams_fold0_oof.parquet
+Starting upload for file dreams_infer.py
+Error while trying to load upload info: KaggleObject.from_dict() got an unexpected keyword argument 'token'
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Upload successful: dreams_infer.py (26KB)
+Starting upload for file best_dreams_fold0.pt
+Error while trying to load upload info: KaggleObject.from_dict() got an unexpected keyword argument 'token'
+Upload successful: best_dreams_fold0.pt (316MB)
+Starting upload for file metrics_fold0.json
+Error while trying to load upload info: KaggleObject.from_dict() got an unexpected keyword argument 'token'
+Upload successful: metrics_fold0.json (3KB)
+Your private Dataset is being created. Please check progress at https://www.kaggle.com/datasets/rohanalexbimal/casmi26-dreams-dualhead-v1
+ 
+  0%|          | 0.00/25.9k [00:00<?, ?B/s]
+100%|██████████| 25.9k/25.9k [00:00<00:00, 32.6kB/s]
+
+  0%|          | 0.00/316M [00:00<?, ?B/s]
+  1%|          | 2.66M/316M [00:01<02:37, 2.08MB/s]
+  1%|▏         | 4.69M/316M [00:01<01:23, 3.93MB/s]
+  4%|▍         | 13.2M/316M [00:01<00:24, 13.0MB/s]
+  5%|▌         | 16.1M/316M [00:01<00:25, 12.2MB/s]
+  6%|▌         | 19.4M/316M [00:02<00:22, 14.1MB/s]
+  7%|▋         | 22.8M/316M [00:02<00:18, 16.7MB/s]
+  8%|▊         | 25.8M/316M [00:02<00:16, 18.0MB/s]
+  9%|▉         | 28.8M/316M [00:02<00:15, 19.0MB/s]
+ 10%|█         | 31.8M/316M [00:02<00:14, 19.9MB/s]
+ 11%|█         | 34.9M/316M [00:02<00:14, 20.2MB/s]
+ 12%|█▏        | 38.1M/316M [00:02<00:12, 22.6MB/s]
+ 13%|█▎        | 41.0M/316M [00:03<00:12, 22.6MB/s]
+ 14%|█▎        | 43.3M/316M [00:03<00:12, 22.9MB/s]
+ 14%|█▍        | 45.6M/316M [00:03<00:13, 21.4MB/s]
+ 15%|█▌        | 48.8M/316M [00:03<00:11, 23.7MB/s]
+ 16%|█▋        | 51.8M/316M [00:03<00:12, 22.4MB/s]
+ 17%|█▋        | 55.0M/316M [00:03<00:12, 22.8MB/s]
+ 18%|█▊        | 58.0M/316M [00:03<00:11, 23.2MB/s]
+ 19%|█▉        | 61.0M/316M [00:03<00:12, 22.2MB/s]
+ 20%|██        | 64.5M/316M [00:04<00:11, 23.9MB/s]
+ 21%|██▏       | 67.7M/316M [00:04<00:11, 23.5MB/s]
+ 22%|██▏       | 71.0M/316M [00:04<00:11, 23.3MB/s]
+ 24%|██▎       | 74.4M/316M [00:04<00:10, 23.6MB/s]
+ 25%|██▍       | 77.5M/316M [00:04<00:10, 23.4MB/s]
+ 25%|██▌       | 80.5M/316M [00:04<00:11, 22.4MB/s]
+ 27%|██▋       | 83.9M/316M [00:04<00:10, 23.4MB/s]
+ 27%|██▋       | 86.8M/316M [00:05<00:09, 24.4MB/s]
+ 28%|██▊       | 89.8M/316M [00:05<00:10, 23.2MB/s]
+ 29%|██▉       | 93.0M/316M [00:05<00:09, 23.6MB/s]
+ 30%|███       | 95.5M/316M [00:05<00:09, 24.2MB/s]
+ 31%|███       | 97.9M/316M [00:05<00:09, 23.5MB/s]
+ 32%|███▏      | 101M/316M [00:05<00:09, 22.9MB/s] 
+ 33%|███▎      | 104M/316M [00:05<00:09, 23.3MB/s]
+ 34%|███▍      | 108M/316M [00:06<00:10, 20.7MB/s]
+ 35%|███▍      | 110M/316M [00:06<00:11, 18.3MB/s]
+ 36%|███▌      | 112M/316M [00:06<00:11, 18.9MB/s]
+ 37%|███▋      | 117M/316M [00:06<00:09, 21.0MB/s]
+ 38%|███▊      | 120M/316M [00:06<00:09, 21.3MB/s]
+ 39%|███▉      | 123M/316M [00:06<00:09, 21.2MB/s]
+ 41%|████      | 128M/316M [00:07<00:08, 22.7MB/s]
+ 42%|████▏     | 132M/316M [00:07<00:08, 22.4MB/s]
+ 43%|████▎     | 135M/316M [00:07<00:08, 22.6MB/s]
+ 44%|████▍     | 140M/316M [00:07<00:07, 23.9MB/s]
+ 45%|████▌     | 143M/316M [00:07<00:07, 22.9MB/s]
+ 46%|████▋     | 146M/316M [00:07<00:07, 23.1MB/s]
+ 48%|████▊     | 151M/316M [00:08<00:07, 23.7MB/s]
+ 49%|████▉     | 154M/316M [00:08<00:07, 23.3MB/s]
+ 50%|█████     | 159M/316M [00:08<00:06, 23.8MB/s]
+ 51%|█████     | 162M/316M [00:08<00:06, 23.1MB/s]
+ 52%|█████▏    | 165M/316M [00:08<00:06, 23.1MB/s]
+ 54%|█████▎    | 170M/316M [00:08<00:06, 23.4MB/s]
+ 55%|█████▍    | 173M/316M [00:09<00:06, 23.3MB/s]
+ 56%|█████▌    | 176M/316M [00:09<00:06, 22.8MB/s]
+ 57%|█████▋    | 180M/316M [00:09<00:06, 22.6MB/s]
+ 58%|█████▊    | 185M/316M [00:09<00:05, 23.9MB/s]
+ 59%|█████▉    | 188M/316M [00:09<00:05, 23.4MB/s]
+ 60%|██████    | 191M/316M [00:09<00:05, 22.6MB/s]
+ 62%|██████▏   | 195M/316M [00:10<00:05, 23.3MB/s]
+ 63%|██████▎   | 199M/316M [00:10<00:05, 23.1MB/s]
+ 64%|██████▎   | 201M/316M [00:10<00:05, 20.8MB/s]
+ 64%|██████▍   | 204M/316M [00:10<00:05, 19.7MB/s]
+ 66%|██████▌   | 208M/316M [00:10<00:05, 22.0MB/s]
+ 67%|██████▋   | 212M/316M [00:10<00:05, 21.9MB/s]
+ 68%|██████▊   | 216M/316M [00:11<00:04, 23.5MB/s]
+ 69%|██████▉   | 219M/316M [00:11<00:04, 22.5MB/s]
+ 70%|███████   | 223M/316M [00:11<00:04, 22.1MB/s]
+ 72%|███████▏  | 228M/316M [00:11<00:03, 24.0MB/s]
+ 73%|███████▎  | 231M/316M [00:11<00:03, 22.6MB/s]
+ 75%|███████▍  | 235M/316M [00:11<00:03, 24.1MB/s]
+ 76%|███████▌  | 239M/316M [00:12<00:03, 23.4MB/s]
+ 76%|███████▋  | 242M/316M [00:12<00:03, 22.7MB/s]
+ 78%|███████▊  | 246M/316M [00:12<00:03, 23.9MB/s]
+ 79%|███████▉  | 250M/316M [00:12<00:02, 23.3MB/s]
+ 80%|████████  | 253M/316M [00:12<00:02, 22.7MB/s]
+ 82%|████████▏ | 258M/316M [00:12<00:02, 23.9MB/s]
+ 83%|████████▎ | 261M/316M [00:13<00:02, 22.9MB/s]
+ 84%|████████▎ | 264M/316M [00:13<00:02, 23.0MB/s]
+ 85%|████████▌ | 269M/316M [00:13<00:02, 23.3MB/s]
+ 86%|████████▌ | 272M/316M [00:13<00:01, 23.1MB/s]
+ 87%|████████▋ | 275M/316M [00:13<00:01, 22.7MB/s]
+ 89%|████████▊ | 280M/316M [00:13<00:01, 23.9MB/s]
+ 90%|████████▉ | 283M/316M [00:14<00:01, 22.8MB/s]
+ 91%|█████████ | 288M/316M [00:14<00:01, 23.9MB/s]
+ 92%|█████████▏| 291M/316M [00:14<00:01, 23.8MB/s]
+ 93%|█████████▎| 294M/316M [00:14<00:01, 22.7MB/s]
+ 95%|█████████▍| 299M/316M [00:14<00:00, 24.1MB/s]
+ 96%|█████████▌| 302M/316M [00:14<00:00, 22.9MB/s]
+ 97%|█████████▋| 305M/316M [00:15<00:00, 23.2MB/s]
+ 98%|█████████▊| 310M/316M [00:15<00:00, 23.6MB/s]
+ 99%|█████████▉| 312M/316M [00:15<00:00, 20.4MB/s]
+100%|██████████| 316M/316M [00:16<00:00, 19.5MB/s]
+
+  0%|          | 0.00/2.86k [00:00<?, ?B/s]
+100%|██████████| 2.86k/2.86k [00:00<00:00, 3.90kB/s]
+
+
+[SUCCESS] Pushed DreaMS Dual-Head Fold 0 -> https://www.kaggle.com/datasets/rohanalexbimal/casmi26-dreams-dualhead-v1

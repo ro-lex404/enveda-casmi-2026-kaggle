@@ -1,0 +1,49 @@
+[SETUP] V10-BalNP Gentle FT | Mode=cv_zeroleak | Seed=20261214 | Ep=3 | BS=24x2 | LR=2.0e-05 L2SP=2.5e-04 w_c75=0.25 | Device=cuda
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Dataset URL: https://www.kaggle.com/datasets/jnliang/casmi26-scorer-v10-fwdfrag
+License(s): CC0-1.0
+Downloading casmi26-scorer-v10-fwdfrag.zip to /content/v10_bal_work/v10_kit
+100% 74.7M/74.7M [00:00<00:00, 125MB/s]
+
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Dataset URL: https://www.kaggle.com/datasets/rohanalexbimal/casmi26-offline-val396-cache-v1
+License(s): CC0-1.0
+Downloading casmi26-offline-val396-cache-v1.zip to /content/v10_bal_work/val396_cache
+100% 5.74M/5.74M [00:00<00:00, 40.8MB/s]
+
+[COPIED CORPUS in 0.7s] /content/v10_bal_work/v10_tims_corpus_cv_zeroleak_v1.pt
+[REBALANCED CORPUS] mols=44,961 | specs=139,815 | counts={0: 39623, 1: 38598, 2: 5391, 3: 56203}
+                    shares -> POS=60.0% | NEG=40.0% | ENV=35.0% (was 28.4% POS / 71.6% NEG / 8.7% ENV!)
+[VAL396 READY in 39.9s] 9,660 unique cands
+[INIT CKPT] best_validation_v10_fwdfrag.pt
+[VANILLA V10] timsNP=0.4675 | POS=0.4667 | NEG=0.4785 | Fold0=0.1532
+[CURRENT V24-B 2-WAY (Van+oldTims)] timsNP=0.4818 | POS=0.4815 | NEG=0.4861 | Fold0=0.1606
+
+============================================================================================
+TRAINING V10-BalNP Gentle FT | mode=cv_zeroleak | Ep=3 | steps/ep=750 | eval_every=375
+============================================================================================
+  [Ep 1/3 | step   10/750] spec=0.2888 c75=0.6545 lr=1.11e-06 (3s)
+  [Ep 1/3 | step  150/750] spec=0.2767 c75=0.6699 lr=1.67e-05 (36s)
+  [Ep 1/3 | step  250/750] spec=0.2777 c75=0.6688 lr=2.00e-05 (60s)
+[Ep1_st375 EMA (33.9s)] SOLO: timsNP=0.4723 (POS=0.4716, NEG=0.4818, F0=0.1589) || 2-WAY: timsNP=0.4707 (POS=0.4701, NEG=0.4787, F0=0.1588) || 3-WAY(40/25/35): timsNP=0.4769 (POS=0.4762, NEG=0.4864, F0=0.1596)
+  >>> [NEW BEST SAVED] sel=0.4753 -> /content/drive/MyDrive/casmi26_v10_tims/ckpts/best_v10_balnp_cv_zeroleak.pt (85.3 MB)
+  [Ep 1/3 | step  500/750] spec=0.2778 c75=0.6676 lr=1.90e-05 (154s)
+  [Ep 1/3 | step  750/750] spec=0.2777 c75=0.6676 lr=1.68e-05 (213s)
+[Ep1_st750 EMA (33.8s)] SOLO: timsNP=0.4726 (POS=0.4744, NEG=0.4457, F0=0.1603) || 2-WAY: timsNP=0.4723 (POS=0.4720, NEG=0.4772, F0=0.1594) || 3-WAY(40/25/35): timsNP=0.4766 (POS=0.4767, NEG=0.4763, F0=0.1606)
+  [Ep 2/3 | step   10/750] spec=0.2605 c75=0.6760 lr=1.67e-05 (2s)
+  [Ep 2/3 | step  150/750] spec=0.2754 c75=0.6696 lr=1.52e-05 (35s)
+  [Ep 2/3 | step  250/750] spec=0.2738 c75=0.6701 lr=1.39e-05 (59s)
+[Ep2_st1125 EMA (33.8s)] SOLO: timsNP=0.4647 (POS=0.4632, NEG=0.4850, F0=0.1516) || 2-WAY: timsNP=0.4714 (POS=0.4704, NEG=0.4870, F0=0.1610) || 3-WAY(40/25/35): timsNP=0.4746 (POS=0.4739, NEG=0.4849, F0=0.1607)
+  [Ep 2/3 | step  500/750] spec=0.2740 c75=0.6699 lr=1.05e-05 (152s)
+  [Ep 2/3 | step  750/750] spec=0.2739 c75=0.6706 lr=7.24e-06 (211s)
+[Ep2_st1500 EMA (33.7s)] SOLO: timsNP=0.4784 (POS=0.4750, NEG=0.5274, F0=0.1556) || 2-WAY: timsNP=0.4775 (POS=0.4768, NEG=0.4877, F0=0.1572) || 3-WAY(40/25/35): timsNP=0.4785 (POS=0.4780, NEG=0.4855, F0=0.1572)
+  >>> [NEW BEST SAVED] sel=0.4784 -> /content/drive/MyDrive/casmi26_v10_tims/ckpts/best_v10_balnp_cv_zeroleak.pt (85.3 MB)
+  [Ep 3/3 | step   10/750] spec=0.2858 c75=0.6680 lr=7.12e-06 (2s)
+  [Ep 3/3 | step  150/750] spec=0.2755 c75=0.6702 lr=5.49e-06 (36s)
+  [Ep 3/3 | step  250/750] spec=0.2724 c75=0.6730 lr=4.48e-06 (60s)
+[Ep3_st1875 EMA (34.0s)] SOLO: timsNP=0.4718 (POS=0.4678, NEG=0.5289, F0=0.1517) || 2-WAY: timsNP=0.4781 (POS=0.4775, NEG=0.4877, F0=0.1571) || 3-WAY(40/25/35): timsNP=0.4719 (POS=0.4709, NEG=0.4867, F0=0.1572)
+  [Ep 3/3 | step  500/750] spec=0.2691 c75=0.6759 lr=2.65e-06 (154s)
+  [Ep 3/3 | step  750/750] spec=0.2679 c75=0.6768 lr=2.00e-06 (214s)
+[Ep3_st2250 EMA (33.4s)] SOLO: timsNP=0.4759 (POS=0.4723, NEG=0.5276, F0=0.1532) || 2-WAY: timsNP=0.4749 (POS=0.4741, NEG=0.4877, F0=0.1568) || 3-WAY(40/25/35): timsNP=0.4759 (POS=0.4752, NEG=0.4855, F0=0.1571)
+
+[V10-BALNP GENTLE FT DONE in 14.2m!]

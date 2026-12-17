@@ -1,0 +1,75 @@
+Mounted at /content/drive
+[SETUP] Device=cuda (Tesla T4)
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Dataset URL: https://www.kaggle.com/datasets/rohanalexbimal/casmi26-offline-val396-cache-v1
+License(s): CC0-1.0
+Downloading casmi26-offline-val396-cache-v1.zip to /content/gold_lab_work/val396_cache
+100%|██████████| 5.62M/5.62M [00:01<00:00, 3.98MB/s]
+
+[LOADED ZERO-LEAK CACHES] V10=396 V9=396 CP=396 V11=396 ICE3H=349 GL=396 DM1=396
+
+================================================================================
+CHECK 1: DreaMS v2 (Ep 8, 2D GINE) vs DreaMS v1 (2-Fold) & ORTHOGONALITY BLEND
+================================================================================
+[SCORED DreaMS v2 Ep8 in 73.5s] 396 mols -> /content/drive/MyDrive/casmi26_offline_val/dreams_v2_ep8_val396_v1.pt
+  [SAME-FM] DreaMS v1 (2-Fold)             | ALL=0.2858(393) | timsNP=0.3265(246) | Fold0=0.2177(147) | NEG=0.2372(75)
+  [SAME-FM] DreaMS v2 (Ep 8, 2D GINE)      | ALL=0.2422(393) | timsNP=0.2711(246) | Fold0=0.1939(147) | NEG=0.2374(75)
+  [SAME-FM] Blend 0.65 v1 + 0.35 v2        | ALL=0.2832(393) | timsNP=0.3248(246) | Fold0=0.2136(147) | NEG=0.2375(75)
+  [SAME-FM] Blend 0.50 v1 + 0.50 v2        | ALL=0.2802(393) | timsNP=0.3279(246) | Fold0=0.2003(147) | NEG=0.2329(75)
+  [SAME-FM] V10_CV (best_val zero-leak)    | ALL=0.3830(393) | timsNP=0.4692(246) | Fold0=0.2387(147) | NEG=0.2799(75)
+  [SAME-FM] 3H-ICEBERG (0.50/0.25/0.25)    | ALL=0.4381(346) | timsNP=0.5464(215) | Fold0=0.2603(131) | NEG=0.3179(45)
+  [ALL-25 ] DreaMS v1 (2-Fold)             | ALL=0.2597(396) | timsNP=0.3230(246) | Fold0=0.1560(150) | NEG=0.1997(76)
+  [ALL-25 ] DreaMS v2 (Ep 8, 2D GINE)      | ALL=0.2183(396) | timsNP=0.2678(246) | Fold0=0.1372(150) | NEG=0.1953(76)
+  [ALL-25 ] Blend 0.65 v1 + 0.35 v2        | ALL=0.2580(396) | timsNP=0.3240(246) | Fold0=0.1498(150) | NEG=0.1971(76)
+  [ALL-25 ] Blend 0.50 v1 + 0.50 v2        | ALL=0.2551(396) | timsNP=0.3267(246) | Fold0=0.1377(150) | NEG=0.1927(76)
+  [ALL-25 ] V10_CV (best_val zero-leak)    | ALL=0.3493(396) | timsNP=0.4683(246) | Fold0=0.1541(150) | NEG=0.2437(76)
+  [ALL-25 ] 3H-ICEBERG (0.50/0.25/0.25)    | ALL=0.4046(349) | timsNP=0.5454(215) | Fold0=0.1787(134) | NEG=0.2136(46)
+
+================================================================================
+CHECK 2: EXACT RANK-1 ERROR ANATOMY ON VAL396 (WHERE DOES GOLD MRR LIVE?)
+================================================================================
+  ALL     (n=396): R1_correct=316 (79.8%) | R1_ERR same-FM=70 | R1_ERR CROSS-FM= 9 | Miss25= 1
+  timsNP  (n=246): R1_correct=186 (75.6%) | R1_ERR same-FM=52 | R1_ERR CROSS-FM= 7 | Miss25= 1
+  Fold0   (n=150): R1_correct=130 (86.7%) | R1_ERR same-FM=18 | R1_ERR CROSS-FM= 2 | Miss25= 0
+  NEG     (n= 76): R1_correct= 55 (72.4%) | R1_ERR same-FM=18 | R1_ERR CROSS-FM= 3 | Miss25= 0
+
+================================================================================
+CHECK 3: PURE-SPECTRAL STEP-6 + SOFT-MARGIN RANK-1 UNLOCK SWEEP (ZERO-LEAK)
+================================================================================
+  Raw prefusion (what STRAT reverts to)  | ALL=0.88402 | timsNP=0.85734 | Fold0=0.92778
+  Pure-Spectral Step6 KEEP1=True vs RAW  | ALL=0.88359(-0.00043,P=0.26,3W/8L,R1:0W/0L) | timsNP=0.85767(+0.00033,P=0.63,3W/5L,R1:0W/0L) | Fold0=0.92611(-0.00167,P=0.00,0W/3L,R1:0W/0L)
+  Pure-Spectral Step6 KEEP1=False vs K1  | ALL=0.88009(-0.00350,P=0.05,3W/16L,R1:1W/0L) | timsNP=0.85796(+0.00029,P=0.51,3W/8L,R1:1W/0L) | Fold0=0.91639(-0.00972,P=0.00,0W/8L,R1:0W/0L)
+
+  --- Same-Formula Soft-Margin R1 Unlock Sweep (vs KEEP1=True) ---
+  SameFM vf>=1.00 tau>=0.00 rk<=3        | ALL=0.86129(-0.02231,P=0.00,6W/28L,R1:6W/22L) | timsNP=0.86105(+0.00339,P=0.69,5W/5L,R1:5W/3L) | Fold0=0.86167(-0.06444,P=0.00,1W/23L,R1:1W/19L)
+  SameFM vf>=1.00 tau>=0.00 rk<=5        | ALL=0.84559(-0.03801,P=0.00,5W/41L,R1:5W/33L) | timsNP=0.85272(-0.00495,P=0.24,5W/10L,R1:5W/7L) | Fold0=0.83389(-0.09222,P=0.00,0W/31L,R1:0W/26L)
+  SameFM vf>=0.85 tau>=0.50 rk<=5        | ALL=0.83772(-0.04588,P=0.00,6W/48L,R1:6W/40L) | timsNP=0.85428(-0.00339,P=0.30,6W/10L,R1:6W/7L) | Fold0=0.81056(-0.11556,P=0.00,0W/38L,R1:0W/33L)
+  SameFM vf>=0.85 tau>=0.80 rk<=5        | ALL=0.84529(-0.03830,P=0.00,3W/38L,R1:3W/31L) | timsNP=0.86038(+0.00271,P=0.72,3W/3L,R1:3W/1L) | Fold0=0.82056(-0.10556,P=0.00,0W/35L,R1:0W/30L)
+  SameFM vf>=0.75 tau>=0.80 rk<=5        | ALL=0.82635(-0.05724,P=0.00,6W/57L,R1:6W/49L) | timsNP=0.86309(+0.00542,P=0.80,5W/4L,R1:5W/2L) | Fold0=0.76611(-0.16000,P=0.00,1W/53L,R1:1W/47L)
+  SameFM vf>=0.75 tau>=1.00 rk<=5        | ALL=0.83309(-0.05051,P=0.00,6W/51L,R1:6W/44L) | timsNP=0.86309(+0.00542,P=0.81,5W/4L,R1:5W/2L) | Fold0=0.78389(-0.14222,P=0.00,1W/47L,R1:1W/42L)
+  SameFM vf>=0.65 tau>=1.00 rk<=5        | ALL=0.82004(-0.06355,P=0.00,5W/63L,R1:5W/52L) | timsNP=0.85631(-0.00136,P=0.41,4W/7L,R1:4W/4L) | Fold0=0.76056(-0.16556,P=0.00,1W/56L,R1:1W/48L)
+  SameFM vf>=0.65 tau>=1.25 rk<=5        | ALL=0.82383(-0.05976,P=0.00,2W/57L,R1:2W/46L) | timsNP=0.85631(-0.00136,P=0.35,2W/5L,R1:2W/2L) | Fold0=0.77056(-0.15556,P=0.00,0W/52L,R1:0W/44L)
+
+  --- CROSS-Formula + Same-Formula Soft-Margin R1 Unlock Sweep (vs KEEP1=True) ---
+  CrossFM vf>=1.00 tau>=0.50 rk<=5       | ALL=0.84950(-0.03409,P=0.00,6W/40L,R1:6W/30L) | timsNP=0.86173(+0.00407,P=0.73,6W/7L,R1:6W/3L) | Fold0=0.82944(-0.09667,P=0.00,0W/33L,R1:0W/27L)
+  CrossFM vf>=1.00 tau>=0.80 rk<=5       | ALL=0.85034(-0.03325,P=0.00,4W/37L,R1:4W/27L) | timsNP=0.86105(+0.00339,P=0.74,4W/5L,R1:4W/1L) | Fold0=0.83278(-0.09333,P=0.00,0W/32L,R1:0W/26L)
+  CrossFM vf>=0.80 tau>=0.80 rk<=5       | ALL=0.82383(-0.05976,P=0.00,10W/66L,R1:10W/54L) | timsNP=0.86986(+0.01220,P=0.95,9W/7L,R1:9W/2L) | Fold0=0.74833(-0.17778,P=0.00,1W/59L,R1:1W/52L)
+  CrossFM vf>=0.80 tau>=1.00 rk<=5       | ALL=0.82762(-0.05598,P=0.00,8W/60L,R1:8W/49L) | timsNP=0.86715(+0.00949,P=0.91,8W/7L,R1:8W/2L) | Fold0=0.76278(-0.16333,P=0.00,0W/53L,R1:0W/47L)
+  CrossFM vf>=0.80 tau>=1.25 rk<=5       | ALL=0.82972(-0.05387,P=0.00,4W/54L,R1:4W/43L) | timsNP=0.86038(+0.00271,P=0.69,4W/6L,R1:4W/1L) | Fold0=0.77944(-0.14667,P=0.00,0W/48L,R1:0W/42L)
+  CrossFM vf>=0.70 tau>=1.25 rk<=5       | ALL=0.82762(-0.05598,P=0.00,4W/57L,R1:4W/44L) | timsNP=0.85970(+0.00203,P=0.63,4W/7L,R1:4W/1L) | Fold0=0.77500(-0.15111,P=0.00,0W/50L,R1:0W/43L)
+  CrossFM vf>=0.70 tau>=1.50 rk<=5       | ALL=0.83351(-0.05008,P=0.00,4W/49L,R1:4W/41L) | timsNP=0.86309(+0.00542,P=0.90,4W/4L,R1:4W/0L) | Fold0=0.78500(-0.14111,P=0.00,0W/45L,R1:0W/41L)
+
+================================================================================
+CHECK 4: 5-FOLD CV PRIOR-FREE PLACKETT-LUCE STAGE-2 META-RANKER (ZERO PRIORS!)
+================================================================================
+  PL-Linear (wd=0.10, FREE R1)           | ALL=0.88289(-0.00070,P=0.41,9W/12L,R1:4W/2L) | timsNP=0.86212(+0.00446,P=0.83,7W/7L,R1:4W/0L) | Fold0=0.91694(-0.00917,P=0.01,2W/5L,R1:0W/2L)
+    [TOP LEARNED WEIGHTS (ZERO PRIORS)]: log_rk=+1.240, inv_rk=+1.056, GL_ok=+0.893, is_r1=+0.586, GL_zg=+0.478, min_dz_r1=+0.318, GL_zf=+0.282, CP_zf=-0.254, same_r1fm=+0.247, V9_zf=-0.232, V10_zf=+0.232, V10_zg=+0.221
+  PL-Linear (wd=0.30, FREE R1)           | ALL=0.88200(-0.00159,P=0.30,7W/14L,R1:3W/1L) | timsNP=0.85906(+0.00139,P=0.61,6W/10L,R1:3W/0L) | Fold0=0.91963(-0.00648,P=0.01,1W/4L,R1:0W/1L)
+    [TOP LEARNED WEIGHTS (ZERO PRIORS)]: log_rk=+1.005, inv_rk=+0.914, GL_ok=+0.719, is_r1=+0.640, GL_zg=+0.417, min_dz_r1=+0.376, GL_zf=+0.290, same_r1fm=+0.278, n_beat_r1=-0.245, CP_zf=-0.208, V10_zf=+0.201, V10_zg=+0.162
+  PL-Linear (wd=0.30, R1_margin=0.5)     | ALL=0.88200(-0.00159,P=0.27,6W/13L,R1:2W/0L) | timsNP=0.85703(-0.00064,P=0.41,5W/10L,R1:2W/0L) | Fold0=0.92296(-0.00315,P=0.03,1W/3L,R1:0W/0L)
+  PL-Linear (wd=0.30, R1_margin=1.0)     | ALL=0.88200(-0.00159,P=0.25,6W/13L,R1:2W/0L) | timsNP=0.85703(-0.00064,P=0.43,5W/10L,R1:2W/0L) | Fold0=0.92296(-0.00315,P=0.03,1W/3L,R1:0W/0L)
+  PL-Linear (wd=0.30, LOCK R1=inf)       | ALL=0.87948(-0.00411,P=0.01,4W/13L,R1:0W/0L) | timsNP=0.85296(-0.00470,P=0.05,3W/10L,R1:0W/0L) | Fold0=0.92296(-0.00315,P=0.03,1W/3L,R1:0W/0L)
+  PL-Linear + DreaMS_v2 (wd=0.30, FREE)  | ALL=0.88395(+0.00035,P=0.55,6W/13L,R1:3W/0L) | timsNP=0.85901(+0.00134,P=0.61,5W/11L,R1:3W/0L) | Fold0=0.92485(-0.00126,P=0.12,1W/2L,R1:0W/0L)
+  PL-MLP32 (wd=0.10, FREE R1)            | ALL=0.88780(+0.00421,P=0.78,19W/16L,R1:10W/4L) | timsNP=0.87257(+0.01490,P=0.98,16W/9L,R1:10W/1L) | Fold0=0.91278(-0.01333,P=0.00,3W/7L,R1:0W/3L)
+
+[OFFLINE GOLD LAB COMPLETE in 462.4s!]

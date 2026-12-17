@@ -1,0 +1,218 @@
+
+TOTAL_EPOCHS = WARMUP_FROZEN_EPOCHS + FULL_FT_EPOCHS
+MICRO_BATCH = 128        # 980x Graphormer VRAM fix makes B=128 effortless on A100 AND L4!
+GRAD_ACCUM = 2           # Effective batch size = 256
+K_HARD_DECOYS = 32
+HEAD_LR_PHASE1 = 5e-4
+HEAD_LR_PHASE2 = 2.0e-4
+BACKBONE_TOP_LR = 5.0e-5 # 7-layer DreaMS tolerates slightly higher top LR with LLRD=0.85!
+LLRD = 0.85
+WEIGHT_DECAY = 0.02
+EMA_DECAY = 0.999
+
+Phase 1 ready | trainable=31.3M | groups=2 | steps=3,616
+  Ep 01 (P1) step  250/1808 | tot=5.5388 (cos=0.358 gNCE=3.231 hNCE=3.028) | tau=0.0678 | 82s
+  Ep 01 (P1) step  500/1808 | tot=4.9302 (cos=0.322 gNCE=2.705 hNCE=2.844) | tau=0.0641 | 158s
+  Ep 01 (P1) step  750/1808 | tot=4.5782 (cos=0.308 gNCE=2.396 hNCE=2.724) | tau=0.0599 | 234s
+  Ep 01 (P1) step 1000/1808 | tot=4.3259 (cos=0.299 gNCE=2.174 hNCE=2.633) | tau=0.0557 | 311s
+  Ep 01 (P1) step 1250/1808 | tot=4.1329 (cos=0.294 gNCE=2.006 hNCE=2.559) | tau=0.0523 | 388s
+  Ep 01 (P1) step 1500/1808 | tot=3.9793 (cos=0.290 gNCE=1.873 hNCE=2.499) | tau=0.0495 | 464s
+  Ep 01 (P1) step 1750/1808 | tot=3.8497 (cos=0.287 gNCE=1.761 hNCE=2.446) | tau=0.0471 | 541s
+[Ep 01 EMA] (5.8s)
+  DreaMS SOLO Comb: ALL=0.4467 | timsNP=0.3594 | F0pos=0.5075 | F0neg=0.4436 (Cos=0.4422, Tani=0.2491, LO=0.3231)
+  ModelA + DreaMS : ALL=0.5740 | timsNP=0.4604 | F0pos=0.6563 | F0neg=0.5664
+==> Ep 01 done in 565s | sel_score=0.4562 (best=-1.0000)
+  [NEW BEST] Saved -> /content/drive/MyDrive/casmi26_dreams_dh/ckpts/best_dreams_fold1.pt (331.2 MB)
+  Ep 02 (P1) step  250/1808 | tot=2.7621 (cos=0.265 gNCE=0.883 hNCE=1.934) | tau=0.0443 | 77s
+  Ep 02 (P1) step  500/1808 | tot=2.7181 (cos=0.264 gNCE=0.849 hNCE=1.912) | tau=0.0427 | 154s
+  Ep 02 (P1) step  750/1808 | tot=2.6771 (cos=0.264 gNCE=0.817 hNCE=1.890) | tau=0.0415 | 230s
+  Ep 02 (P1) step 1000/1808 | tot=2.6329 (cos=0.263 gNCE=0.785 hNCE=1.864) | tau=0.0407 | 307s
+  Ep 02 (P1) step 1250/1808 | tot=2.5958 (cos=0.263 gNCE=0.759 hNCE=1.843) | tau=0.0402 | 384s
+  Ep 02 (P1) step 1500/1808 | tot=2.5647 (cos=0.263 gNCE=0.736 hNCE=1.825) | tau=0.0399 | 460s
+  Ep 02 (P1) step 1750/1808 | tot=2.5393 (cos=0.262 gNCE=0.717 hNCE=1.810) | tau=0.0397 | 537s
+[Ep 02 EMA] (10.5s)
+  DreaMS SOLO Comb: ALL=0.4959 | timsNP=0.4152 | F0pos=0.5462 | F0neg=0.4997 (Cos=0.4845, Tani=0.2690, LO=0.3484)
+  ModelA + DreaMS : ALL=0.5959 | timsNP=0.4697 | F0pos=0.6740 | F0neg=0.6027
+  368k-DB RETR    : ALL MRR25=0.4147 R@1=0.2891 R@25=0.8889 R@50=0.9749 | timsNP R@25=0.9132 | F0neg R@25=0.8962
+==> Ep 02 done in 566s | sel_score=0.5013 (best=0.4562)
+  [NEW BEST] Saved -> /content/drive/MyDrive/casmi26_dreams_dh/ckpts/best_dreams_fold1.pt (331.2 MB)
+Phase 2 ready | trainable=126.8M | groups=18 | steps=21,696
+  Ep 03 (P2) step  250/1808 | tot=2.2270 (cos=0.259 gNCE=0.525 hNCE=1.595) | tau=0.0395 | 175s
+  Ep 03 (P2) step  500/1808 | tot=2.2292 (cos=0.259 gNCE=0.525 hNCE=1.599) | tau=0.0389 | 350s
+  Ep 03 (P2) step  750/1808 | tot=2.2352 (cos=0.259 gNCE=0.525 hNCE=1.607) | tau=0.0381 | 525s
+  Ep 03 (P2) step 1000/1808 | tot=2.2423 (cos=0.258 gNCE=0.527 hNCE=1.615) | tau=0.0372 | 700s
+  Ep 03 (P2) step 1250/1808 | tot=2.2516 (cos=0.258 gNCE=0.531 hNCE=1.623) | tau=0.0365 | 875s
+  Ep 03 (P2) step 1500/1808 | tot=2.2538 (cos=0.258 gNCE=0.530 hNCE=1.628) | tau=0.0357 | 1050s
+  Ep 03 (P2) step 1750/1808 | tot=2.2514 (cos=0.258 gNCE=0.528 hNCE=1.628) | tau=0.0350 | 1225s
+[Ep 03 EMA] (5.7s)
+  DreaMS SOLO Comb: ALL=0.5243 | timsNP=0.4425 | F0pos=0.5734 | F0neg=0.5303 (Cos=0.5201, Tani=0.2901, LO=0.3681)
+  ModelA + DreaMS : ALL=0.6190 | timsNP=0.5063 | F0pos=0.6902 | F0neg=0.6234
+==> Ep 03 done in 1271s | sel_score=0.5284 (best=0.5013)
+  [NEW BEST] Saved -> /content/drive/MyDrive/casmi26_dreams_dh/ckpts/best_dreams_fold1.pt (331.2 MB)
+  Ep 04 (P2) step  250/1808 | tot=2.0584 (cos=0.254 gNCE=0.426 hNCE=1.483) | tau=0.0337 | 175s
+  Ep 04 (P2) step  500/1808 | tot=2.0501 (cos=0.253 gNCE=0.419 hNCE=1.481) | tau=0.0330 | 350s
+  Ep 04 (P2) step  750/1808 | tot=2.0457 (cos=0.253 gNCE=0.415 hNCE=1.480) | tau=0.0325 | 525s
+  Ep 04 (P2) step 1000/1808 | tot=2.0433 (cos=0.253 gNCE=0.412 hNCE=1.480) | tau=0.0319 | 700s
+  Ep 04 (P2) step 1250/1808 | tot=2.0362 (cos=0.252 gNCE=0.406 hNCE=1.477) | tau=0.0315 | 874s
+  Ep 04 (P2) step 1500/1808 | tot=2.0310 (cos=0.252 gNCE=0.403 hNCE=1.474) | tau=0.0311 | 1049s
+  Ep 04 (P2) step 1750/1808 | tot=2.0249 (cos=0.252 gNCE=0.399 hNCE=1.471) | tau=0.0307 | 1224s
+[Ep 04 EMA] (10.3s)
+  DreaMS SOLO Comb: ALL=0.5517 | timsNP=0.4598 | F0pos=0.6150 | F0neg=0.5491 (Cos=0.5424, Tani=0.3194, LO=0.3990)
+  ModelA + DreaMS : ALL=0.6291 | timsNP=0.5049 | F0pos=0.7096 | F0neg=0.6316
+  368k-DB RETR    : ALL MRR25=0.4774 R@1=0.3393 R@25=0.9223 R@50=0.9809 | timsNP R@25=0.9361 | F0neg R@25=0.9308
+==> Ep 04 done in 1275s | sel_score=0.5477 (best=0.5284)
+  [NEW BEST] Saved -> /content/drive/MyDrive/casmi26_dreams_dh/ckpts/best_dreams_fold1.pt (331.2 MB)
+  Ep 05 (P2) step  250/1808 | tot=1.8075 (cos=0.249 gNCE=0.302 hNCE=1.287) | tau=0.0297 | 175s
+  Ep 05 (P2) step  500/1808 | tot=1.8111 (cos=0.248 gNCE=0.302 hNCE=1.293) | tau=0.0292 | 350s
+  Ep 05 (P2) step  750/1808 | tot=1.8124 (cos=0.248 gNCE=0.301 hNCE=1.297) | tau=0.0289 | 525s
+  Ep 05 (P2) step 1000/1808 | tot=1.8131 (cos=0.247 gNCE=0.300 hNCE=1.299) | tau=0.0285 | 700s
+  Ep 05 (P2) step 1250/1808 | tot=1.8130 (cos=0.247 gNCE=0.299 hNCE=1.301) | tau=0.0283 | 875s
+  Ep 05 (P2) step 1500/1808 | tot=1.8120 (cos=0.247 gNCE=0.298 hNCE=1.301) | tau=0.0281 | 1050s
+  Ep 05 (P2) step 1750/1808 | tot=1.8084 (cos=0.247 gNCE=0.296 hNCE=1.299) | tau=0.0278 | 1225s
+[Ep 05 EMA] (5.7s)
+  DreaMS SOLO Comb: ALL=0.5677 | timsNP=0.4671 | F0pos=0.6363 | F0neg=0.5656 (Cos=0.5628, Tani=0.3371, LO=0.4176)
+  ModelA + DreaMS : ALL=0.6394 | timsNP=0.5263 | F0pos=0.7111 | F0neg=0.6435
+==> Ep 05 done in 1271s | sel_score=0.5602 (best=0.5477)
+  [NEW BEST] Saved -> /content/drive/MyDrive/casmi26_dreams_dh/ckpts/best_dreams_fold1.pt (331.2 MB)
+  Ep 06 (P2) step  250/1808 | tot=1.6404 (cos=0.244 gNCE=0.228 hNCE=1.151) | tau=0.0270 | 175s
+  Ep 06 (P2) step  500/1808 | tot=1.6467 (cos=0.244 gNCE=0.230 hNCE=1.158) | tau=0.0266 | 350s
+  Ep 06 (P2) step  750/1808 | tot=1.6516 (cos=0.244 gNCE=0.230 hNCE=1.165) | tau=0.0264 | 525s
+  Ep 06 (P2) step 1000/1808 | tot=1.6518 (cos=0.243 gNCE=0.230 hNCE=1.166) | tau=0.0262 | 700s
+  Ep 06 (P2) step 1250/1808 | tot=1.6520 (cos=0.243 gNCE=0.230 hNCE=1.166) | tau=0.0260 | 875s
+  Ep 06 (P2) step 1500/1808 | tot=1.6531 (cos=0.243 gNCE=0.230 hNCE=1.169) | tau=0.0259 | 1050s
+  Ep 06 (P2) step 1750/1808 | tot=1.6529 (cos=0.243 gNCE=0.230 hNCE=1.169) | tau=0.0257 | 1225s
+[Ep 06 EMA] (10.5s)
+  DreaMS SOLO Comb: ALL=0.5789 | timsNP=0.4868 | F0pos=0.6354 | F0neg=0.5843 (Cos=0.5694, Tani=0.3465, LO=0.4295)
+  ModelA + DreaMS : ALL=0.6462 | timsNP=0.5396 | F0pos=0.7118 | F0neg=0.6522
+  368k-DB RETR    : ALL MRR25=0.5143 R@1=0.3859 R@25=0.9319 R@50=0.9845 | timsNP R@25=0.9543 | F0neg R@25=0.9273
+==> Ep 06 done in 1276s | sel_score=0.5735 (best=0.5602)
+  [NEW BEST] Saved -> /content/drive/MyDrive/casmi26_dreams_dh/ckpts/best_dreams_fold1.pt (331.2 MB)
+  Ep 07 (P2) step  250/1808 | tot=1.5115 (cos=0.240 gNCE=0.182 hNCE=1.036) | tau=0.0250 | 175s
+  Ep 07 (P2) step  500/1808 | tot=1.5194 (cos=0.240 gNCE=0.184 hNCE=1.044) | tau=0.0247 | 350s
+  Ep 07 (P2) step  750/1808 | tot=1.5227 (cos=0.240 gNCE=0.184 hNCE=1.048) | tau=0.0246 | 525s
+  Ep 07 (P2) step 1000/1808 | tot=1.5260 (cos=0.240 gNCE=0.185 hNCE=1.053) | tau=0.0245 | 700s
+  Ep 07 (P2) step 1250/1808 | tot=1.5271 (cos=0.240 gNCE=0.184 hNCE=1.055) | tau=0.0243 | 875s
+  Ep 07 (P2) step 1500/1808 | tot=1.5289 (cos=0.240 gNCE=0.185 hNCE=1.057) | tau=0.0242 | 1050s
+  Ep 07 (P2) step 1750/1808 | tot=1.5294 (cos=0.240 gNCE=0.184 hNCE=1.058) | tau=0.0241 | 1225s
+[Ep 07 EMA] (5.7s)
+  DreaMS SOLO Comb: ALL=0.5872 | timsNP=0.4800 | F0pos=0.6470 | F0neg=0.6003 (Cos=0.5800, Tani=0.3553, LO=0.4449)
+  ModelA + DreaMS : ALL=0.6509 | timsNP=0.5321 | F0pos=0.7280 | F0neg=0.6532
+==> Ep 07 done in 1271s | sel_score=0.5783 (best=0.5735)
+  [NEW BEST] Saved -> /content/drive/MyDrive/casmi26_dreams_dh/ckpts/best_dreams_fold1.pt (331.2 MB)
+  Ep 08 (P2) step  250/1808 | tot=1.4003 (cos=0.237 gNCE=0.142 hNCE=0.936) | tau=0.0235 | 175s
+  Ep 08 (P2) step  500/1808 | tot=1.4043 (cos=0.237 gNCE=0.142 hNCE=0.941) | tau=0.0232 | 350s
+  Ep 08 (P2) step  750/1808 | tot=1.4099 (cos=0.237 gNCE=0.144 hNCE=0.945) | tau=0.0231 | 525s
+  Ep 08 (P2) step 1000/1808 | tot=1.4137 (cos=0.237 gNCE=0.145 hNCE=0.950) | tau=0.0229 | 700s
+  Ep 08 (P2) step 1250/1808 | tot=1.4162 (cos=0.237 gNCE=0.146 hNCE=0.953) | tau=0.0228 | 875s
+  Ep 08 (P2) step 1500/1808 | tot=1.4170 (cos=0.237 gNCE=0.146 hNCE=0.954) | tau=0.0227 | 1050s
+  Ep 08 (P2) step 1750/1808 | tot=1.4179 (cos=0.237 gNCE=0.146 hNCE=0.956) | tau=0.0226 | 1225s
+[Ep 08 EMA] (10.7s)
+  DreaMS SOLO Comb: ALL=0.5983 | timsNP=0.4913 | F0pos=0.6594 | F0neg=0.6097 (Cos=0.5872, Tani=0.3689, LO=0.4532)
+  ModelA + DreaMS : ALL=0.6622 | timsNP=0.5529 | F0pos=0.7347 | F0neg=0.6624
+  368k-DB RETR    : ALL MRR25=0.5339 R@1=0.4098 R@25=0.9367 R@50=0.9904 | timsNP R@25=0.9452 | F0neg R@25=0.9412
+==> Ep 08 done in 1276s | sel_score=0.5892 (best=0.5783)
+  [NEW BEST] Saved -> /content/drive/MyDrive/casmi26_dreams_dh/ckpts/best_dreams_fold1.pt (331.2 MB)
+  Ep 09 (P2) step  250/1808 | tot=1.3107 (cos=0.235 gNCE=0.115 hNCE=0.847) | tau=0.0222 | 175s
+  Ep 09 (P2) step  500/1808 | tot=1.3151 (cos=0.235 gNCE=0.115 hNCE=0.854) | tau=0.0219 | 350s
+  Ep 09 (P2) step  750/1808 | tot=1.3164 (cos=0.235 gNCE=0.115 hNCE=0.857) | tau=0.0217 | 525s
+  Ep 09 (P2) step 1000/1808 | tot=1.3189 (cos=0.235 gNCE=0.115 hNCE=0.861) | tau=0.0216 | 700s
+  Ep 09 (P2) step 1250/1808 | tot=1.3205 (cos=0.235 gNCE=0.115 hNCE=0.863) | tau=0.0215 | 875s
+  Ep 09 (P2) step 1500/1808 | tot=1.3225 (cos=0.235 gNCE=0.115 hNCE=0.865) | tau=0.0215 | 1050s
+  Ep 09 (P2) step 1750/1808 | tot=1.3224 (cos=0.235 gNCE=0.115 hNCE=0.866) | tau=0.0214 | 1225s
+[Ep 09 EMA] (5.8s)
+  DreaMS SOLO Comb: ALL=0.6070 | timsNP=0.5019 | F0pos=0.6720 | F0neg=0.6128 (Cos=0.5958, Tani=0.3707, LO=0.4636)
+  ModelA + DreaMS : ALL=0.6595 | timsNP=0.5542 | F0pos=0.7298 | F0neg=0.6592
+==> Ep 09 done in 1271s | sel_score=0.5947 (best=0.5892)
+  [NEW BEST] Saved -> /content/drive/MyDrive/casmi26_dreams_dh/ckpts/best_dreams_fold1.pt (331.2 MB)
+  Ep 10 (P2) step  250/1808 | tot=1.2326 (cos=0.233 gNCE=0.094 hNCE=0.772) | tau=0.0210 | 175s
+  Ep 10 (P2) step  500/1808 | tot=1.2409 (cos=0.233 gNCE=0.094 hNCE=0.783) | tau=0.0208 | 350s
+  Ep 10 (P2) step  750/1808 | tot=1.2416 (cos=0.233 gNCE=0.093 hNCE=0.784) | tau=0.0207 | 525s
+  Ep 10 (P2) step 1000/1808 | tot=1.2424 (cos=0.233 gNCE=0.093 hNCE=0.785) | tau=0.0205 | 700s
+  Ep 10 (P2) step 1250/1808 | tot=1.2421 (cos=0.233 gNCE=0.093 hNCE=0.785) | tau=0.0204 | 875s
+  Ep 10 (P2) step 1500/1808 | tot=1.2430 (cos=0.233 gNCE=0.093 hNCE=0.787) | tau=0.0203 | 1050s
+  Ep 10 (P2) step 1750/1808 | tot=1.2430 (cos=0.233 gNCE=0.092 hNCE=0.788) | tau=0.0203 | 1225s
+[Ep 10 EMA] (10.5s)
+  DreaMS SOLO Comb: ALL=0.6042 | timsNP=0.5025 | F0pos=0.6670 | F0neg=0.6099 (Cos=0.5895, Tani=0.3735, LO=0.4680)
+  ModelA + DreaMS : ALL=0.6624 | timsNP=0.5531 | F0pos=0.7345 | F0neg=0.6632
+  368k-DB RETR    : ALL MRR25=0.5458 R@1=0.4253 R@25=0.9415 R@50=0.9904 | timsNP R@25=0.9589 | F0neg R@25=0.9412
+==> Ep 10 done in 1276s | sel_score=0.5942 (best=0.5947)
+  Ep 11 (P2) step  250/1808 | tot=1.1662 (cos=0.230 gNCE=0.074 hNCE=0.711) | tau=0.0200 | 175s
+  Ep 11 (P2) step  500/1808 | tot=1.1705 (cos=0.231 gNCE=0.074 hNCE=0.715) | tau=0.0198 | 350s
+  Ep 11 (P2) step  750/1808 | tot=1.1733 (cos=0.231 gNCE=0.075 hNCE=0.717) | tau=0.0197 | 525s
+  Ep 11 (P2) step 1000/1808 | tot=1.1754 (cos=0.231 gNCE=0.075 hNCE=0.720) | tau=0.0196 | 700s
+  Ep 11 (P2) step 1250/1808 | tot=1.1755 (cos=0.231 gNCE=0.074 hNCE=0.720) | tau=0.0195 | 875s
+  Ep 11 (P2) step 1500/1808 | tot=1.1759 (cos=0.231 gNCE=0.075 hNCE=0.721) | tau=0.0194 | 1050s
+  Ep 11 (P2) step 1750/1808 | tot=1.1762 (cos=0.231 gNCE=0.074 hNCE=0.721) | tau=0.0194 | 1225s
+[Ep 11 EMA] (5.7s)
+  DreaMS SOLO Comb: ALL=0.6026 | timsNP=0.5134 | F0pos=0.6585 | F0neg=0.6064 (Cos=0.5910, Tani=0.3790, LO=0.4731)
+  ModelA + DreaMS : ALL=0.6634 | timsNP=0.5594 | F0pos=0.7369 | F0neg=0.6585
+==> Ep 11 done in 1271s | sel_score=0.5961 (best=0.5947)
+  [NEW BEST] Saved -> /content/drive/MyDrive/casmi26_dreams_dh/ckpts/best_dreams_fold1.pt (331.2 MB)
+  Ep 12 (P2) step  250/1808 | tot=1.1271 (cos=0.230 gNCE=0.063 hNCE=0.671) | tau=0.0192 | 175s
+  Ep 12 (P2) step  500/1808 | tot=1.1291 (cos=0.230 gNCE=0.063 hNCE=0.674) | tau=0.0191 | 350s
+  Ep 12 (P2) step  750/1808 | tot=1.1278 (cos=0.230 gNCE=0.063 hNCE=0.672) | tau=0.0190 | 525s
+  Ep 12 (P2) step 1000/1808 | tot=1.1275 (cos=0.230 gNCE=0.063 hNCE=0.672) | tau=0.0189 | 700s
+  Ep 12 (P2) step 1250/1808 | tot=1.1269 (cos=0.230 gNCE=0.063 hNCE=0.670) | tau=0.0189 | 875s
+  Ep 12 (P2) step 1500/1808 | tot=1.1263 (cos=0.230 gNCE=0.062 hNCE=0.670) | tau=0.0188 | 1050s
+  Ep 12 (P2) step 1750/1808 | tot=1.1263 (cos=0.230 gNCE=0.063 hNCE=0.670) | tau=0.0188 | 1225s
+[Ep 12 EMA] (10.9s)
+  DreaMS SOLO Comb: ALL=0.6042 | timsNP=0.5167 | F0pos=0.6611 | F0neg=0.6056 (Cos=0.5928, Tani=0.3789, LO=0.4743)
+  ModelA + DreaMS : ALL=0.6628 | timsNP=0.5686 | F0pos=0.7306 | F0neg=0.6572
+  368k-DB RETR    : ALL MRR25=0.5458 R@1=0.4241 R@25=0.9415 R@50=0.9881 | timsNP R@25=0.9635 | F0neg R@25=0.9343
+==> Ep 12 done in 1276s | sel_score=0.5972 (best=0.5961)
+  [NEW BEST] Saved -> /content/drive/MyDrive/casmi26_dreams_dh/ckpts/best_dreams_fold1.pt (331.2 MB)
+  Ep 13 (P2) step  250/1808 | tot=1.0890 (cos=0.229 gNCE=0.055 hNCE=0.630) | tau=0.0187 | 175s
+  Ep 13 (P2) step  500/1808 | tot=1.0917 (cos=0.229 gNCE=0.055 hNCE=0.633) | tau=0.0186 | 350s
+  Ep 13 (P2) step  750/1808 | tot=1.0931 (cos=0.229 gNCE=0.056 hNCE=0.635) | tau=0.0186 | 525s
+  Ep 13 (P2) step 1000/1808 | tot=1.0925 (cos=0.229 gNCE=0.055 hNCE=0.635) | tau=0.0185 | 700s
+  Ep 13 (P2) step 1250/1808 | tot=1.0924 (cos=0.229 gNCE=0.055 hNCE=0.634) | tau=0.0185 | 875s
+  Ep 13 (P2) step 1500/1808 | tot=1.0928 (cos=0.229 gNCE=0.055 hNCE=0.635) | tau=0.0185 | 1050s
+  Ep 13 (P2) step 1750/1808 | tot=1.0926 (cos=0.229 gNCE=0.055 hNCE=0.635) | tau=0.0184 | 1225s
+[Ep 13 EMA] (5.7s)
+  DreaMS SOLO Comb: ALL=0.6067 | timsNP=0.5130 | F0pos=0.6617 | F0neg=0.6149 (Cos=0.5916, Tani=0.3808, LO=0.4757)
+  ModelA + DreaMS : ALL=0.6656 | timsNP=0.5623 | F0pos=0.7376 | F0neg=0.6617
+==> Ep 13 done in 1271s | sel_score=0.5992 (best=0.5972)
+  [NEW BEST] Saved -> /content/drive/MyDrive/casmi26_dreams_dh/ckpts/best_dreams_fold1.pt (331.2 MB)
+  Ep 14 (P2) step  250/1808 | tot=1.0770 (cos=0.228 gNCE=0.051 hNCE=0.621) | tau=0.0184 | 175s
+  Ep 14 (P2) step  500/1808 | tot=1.0732 (cos=0.228 gNCE=0.050 hNCE=0.615) | tau=0.0184 | 350s
+  Ep 14 (P2) step  750/1808 | tot=1.0738 (cos=0.229 gNCE=0.051 hNCE=0.615) | tau=0.0183 | 525s
+  Ep 14 (P2) step 1000/1808 | tot=1.0737 (cos=0.229 gNCE=0.051 hNCE=0.615) | tau=0.0183 | 700s
+  Ep 14 (P2) step 1250/1808 | tot=1.0744 (cos=0.229 gNCE=0.051 hNCE=0.615) | tau=0.0183 | 875s
+  Ep 14 (P2) step 1500/1808 | tot=1.0746 (cos=0.229 gNCE=0.051 hNCE=0.616) | tau=0.0183 | 1050s
+  Ep 14 (P2) step 1750/1808 | tot=1.0750 (cos=0.229 gNCE=0.051 hNCE=0.616) | tau=0.0183 | 1225s
+[Ep 14 EMA] (10.5s)
+  DreaMS SOLO Comb: ALL=0.6082 | timsNP=0.5171 | F0pos=0.6689 | F0neg=0.6080 (Cos=0.5916, Tani=0.3823, LO=0.4767)
+  ModelA + DreaMS : ALL=0.6657 | timsNP=0.5616 | F0pos=0.7363 | F0neg=0.6641
+  368k-DB RETR    : ALL MRR25=0.5453 R@1=0.4217 R@25=0.9438 R@50=0.9881 | timsNP R@25=0.9680 | F0neg R@25=0.9343
+==> Ep 14 done in 1276s | sel_score=0.5998 (best=0.5992)
+  [NEW BEST] Saved -> /content/drive/MyDrive/casmi26_dreams_dh/ckpts/best_dreams_fold1.pt (331.2 MB)
+
+Training complete! Best sel_score=0.5998 | Checkpoint: /content/drive/MyDrive/casmi26_dreams_dh/ckpts/best_dreams_fold1.pt
+[DreaMS Fold1 BEST (Reload Verified)] (10.5s)
+  DreaMS SOLO Comb: ALL=0.6082 | timsNP=0.5171 | F0pos=0.6689 | F0neg=0.6080 (Cos=0.5918, Tani=0.3823, LO=0.4773)
+  ModelA + DreaMS : ALL=0.6658 | timsNP=0.5620 | F0pos=0.7363 | F0neg=0.6642
+  368k-DB RETR    : ALL MRR25=0.5457 R@1=0.4229 R@25=0.9438 R@50=0.9881 | timsNP R@25=0.9680 | F0neg R@25=0.9343
+
+================ FINAL ZERO-LEAK CV_1000 SUMMARY ================
+Model A ONLY             : {'ALL': (0.6216, 0.4827, 837), 'timsNP': (0.4649, 0.2968, 219), 'F0pos': (0.7224, 0.6049, 329), 'F0neg': (0.6255, 0.4844, 289)}
+DreaMS BEST SOLO         : {'ALL': (0.6082, 0.4683, 837), 'timsNP': (0.5171, 0.347, 219), 'F0pos': (0.6689, 0.5532, 329), 'F0neg': (0.608, 0.4637, 289)}
+Model A + DreaMS BLEND   : {'ALL': (0.6658, 0.5341, 837), 'timsNP': (0.562, 0.3973, 219), 'F0pos': (0.7363, 0.6261, 329), 'F0neg': (0.6642, 0.5329, 289)}
+368k-DB RETRIEVAL        : {'ALL': {'MRR25': 0.5457, 'R@1': 0.4229, 'R@25': 0.9438, 'R@50': 0.9881, 'n': 837}, 'timsNP': {'MRR25': 0.4638, 'R@1': 0.3151, 'R@25': 0.968, 'R@50': 0.9909, 'n': 219}, 'F0pos': {'MRR25': 0.6038, 'R@1': 0.4954, 'R@25': 0.9362, 'R@50': 0.9848, 'n': 329}, 'F0neg': {'MRR25': 0.5418, 'R@1': 0.4221, 'R@25': 0.9343, 'R@50': 0.9896, 'n': 289}}
+Saved OOF channels -> /content/drive/MyDrive/casmi26_dreams_dh/cv/cv_1000_dreams_fold1_oof.parquet
+MULTI-FOLD DREAMS (2 folds) SOLO: {'ALL': (0.6299, 0.4934, 837), 'timsNP': (0.5389, 0.3699, 219), 'F0pos': (0.6921, 0.5775, 329), 'F0neg': (0.628, 0.4913, 289)}
+MULTI-FOLD DREAMS (2 folds) + ModelA: {'ALL': (0.6479, 0.5125, 837), 'timsNP': (0.5614, 0.3927, 219), 'F0pos': (0.7098, 0.5988, 329), 'F0neg': (0.643, 0.5052, 289)}
+Starting upload for file dreams_infer.py
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Upload successful: dreams_infer.py (26KB)
+Starting upload for file best_dreams_fold0.pt
+Upload successful: best_dreams_fold0.pt (316MB)
+Starting upload for file metrics_fold0.json
+Upload successful: metrics_fold0.json (3KB)
+Starting upload for file best_dreams_fold1.pt
+Upload successful: best_dreams_fold1.pt (316MB)
+Starting upload for file metrics_fold1.json
+Upload successful: metrics_fold1.json (2KB)
+Dataset version is being created. Please check progress at https://www.kaggle.com/datasets/rohanalexbimal/casmi26-dreams-dualhead-v1
+
+
+[SUCCESS] Pushed DreaMS Dual-Head Fold 1 -> https://www.kaggle.com/datasets/rohanalexbimal/casmi26-dreams-dualhead-v1

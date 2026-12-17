@@ -1,0 +1,40 @@
+[BASELINE E004] ALL=0.88402 | timsNP=0.85734 | Fold0=0.92778
+
+--- TEST 1: REAL VAL396 (where Ranks 2-25 ARE populated!) ---
+  LOCK=3 K=3 z>=-9.0 | ALL=0.88250 (-0.00152) | timsNP=0.85499 (-0.00235) | Fold0=0.92762 (-0.00016)
+  LOCK=3 K=3 z>= 0.5 | ALL=0.88255 (-0.00147) | timsNP=0.85506 (-0.00228) | Fold0=0.92762 (-0.00016)
+  LOCK=3 K=3 z>= 1.0 | ALL=0.88330 (-0.00072) | timsNP=0.85628 (-0.00106) | Fold0=0.92762 (-0.00016)
+  LOCK=3 K=5 z>=-9.0 | ALL=0.88213 (-0.00189) | timsNP=0.85440 (-0.00294) | Fold0=0.92762 (-0.00016)
+  LOCK=3 K=5 z>= 0.5 | ALL=0.88234 (-0.00168) | timsNP=0.85473 (-0.00261) | Fold0=0.92762 (-0.00016)
+  LOCK=3 K=5 z>= 1.0 | ALL=0.88329 (-0.00074) | timsNP=0.85625 (-0.00109) | Fold0=0.92762 (-0.00016)
+  LOCK=3 K=8 z>=-9.0 | ALL=0.88189 (-0.00214) | timsNP=0.85400 (-0.00334) | Fold0=0.92762 (-0.00016)
+  LOCK=3 K=8 z>= 0.5 | ALL=0.88225 (-0.00177) | timsNP=0.85459 (-0.00275) | Fold0=0.92762 (-0.00016)
+  LOCK=3 K=8 z>= 1.0 | ALL=0.88329 (-0.00074) | timsNP=0.85625 (-0.00109) | Fold0=0.92762 (-0.00016)
+  LOCK=4 K=3 z>=-9.0 | ALL=0.88346 (-0.00056) | timsNP=0.85654 (-0.00080) | Fold0=0.92762 (-0.00016)
+  LOCK=4 K=3 z>= 0.5 | ALL=0.88351 (-0.00051) | timsNP=0.85661 (-0.00073) | Fold0=0.92762 (-0.00016)
+  LOCK=4 K=3 z>= 1.0 | ALL=0.88378 (-0.00024) | timsNP=0.85705 (-0.00029) | Fold0=0.92762 (-0.00016)
+  LOCK=4 K=5 z>=-9.0 | ALL=0.88326 (-0.00076) | timsNP=0.85621 (-0.00113) | Fold0=0.92762 (-0.00016)
+  LOCK=4 K=5 z>= 0.5 | ALL=0.88343 (-0.00059) | timsNP=0.85648 (-0.00086) | Fold0=0.92762 (-0.00016)
+  LOCK=4 K=5 z>= 1.0 | ALL=0.88377 (-0.00025) | timsNP=0.85703 (-0.00031) | Fold0=0.92762 (-0.00016)
+  LOCK=4 K=8 z>=-9.0 | ALL=0.88310 (-0.00092) | timsNP=0.85596 (-0.00139) | Fold0=0.92762 (-0.00016)
+  LOCK=4 K=8 z>= 0.5 | ALL=0.88341 (-0.00061) | timsNP=0.85645 (-0.00089) | Fold0=0.92762 (-0.00016)
+  LOCK=4 K=8 z>= 1.0 | ALL=0.88377 (-0.00025) | timsNP=0.85703 (-0.00031) | Fold0=0.92762 (-0.00016)
+  LOCK=6 K=3 z>=-9.0 | ALL=0.88380 (-0.00023) | timsNP=0.85698 (-0.00036) | Fold0=0.92778 (+0.00000)
+  LOCK=6 K=3 z>= 0.5 | ALL=0.88380 (-0.00023) | timsNP=0.85698 (-0.00036) | Fold0=0.92778 (+0.00000)
+  LOCK=6 K=3 z>= 1.0 | ALL=0.88393 (-0.00009) | timsNP=0.85719 (-0.00015) | Fold0=0.92778 (+0.00000)
+  LOCK=6 K=5 z>=-9.0 | ALL=0.88370 (-0.00032) | timsNP=0.85683 (-0.00051) | Fold0=0.92778 (+0.00000)
+  LOCK=6 K=5 z>= 0.5 | ALL=0.88374 (-0.00028) | timsNP=0.85688 (-0.00046) | Fold0=0.92778 (+0.00000)
+  LOCK=6 K=5 z>= 1.0 | ALL=0.88391 (-0.00011) | timsNP=0.85716 (-0.00018) | Fold0=0.92778 (+0.00000)
+  LOCK=6 K=8 z>=-9.0 | ALL=0.88361 (-0.00042) | timsNP=0.85667 (-0.00067) | Fold0=0.92778 (+0.00000)
+  LOCK=6 K=8 z>= 0.5 | ALL=0.88372 (-0.00030) | timsNP=0.85686 (-0.00049) | Fold0=0.92778 (+0.00000)
+  LOCK=6 K=8 z>= 1.0 | ALL=0.88391 (-0.00011) | timsNP=0.85716 (-0.00018) | Fold0=0.92778 (+0.00000)
+
+--- TEST 2: EXACT WEAK-GROUP SIMULATION (where R1 wrong & R2-25 missing from Top-25!) ---
+  Missed-R1 Weak Sim (n=60): LOCK=2 K=5 -> Rescued=11/60 | Mean MRR gain per missed-list = +0.0479!
+  Missed-R1 Weak Sim (n=60): LOCK=2 K=8 -> Rescued=13/60 | Mean MRR gain per missed-list = +0.0519!
+  Missed-R1 Weak Sim (n=60): LOCK=3 K=5 -> Rescued=7/60 | Mean MRR gain per missed-list = +0.0218!
+  Missed-R1 Weak Sim (n=60): LOCK=3 K=8 -> Rescued=10/60 | Mean MRR gain per missed-list = +0.0267!
+  Missed-R1 Weak Sim (n=60): LOCK=4 K=5 -> Rescued=5/60 | Mean MRR gain per missed-list = +0.0141!
+  Missed-R1 Weak Sim (n=60): LOCK=4 K=8 -> Rescued=7/60 | Mean MRR gain per missed-list = +0.0171!
+
+[ABLATION DONE in 283.8s]

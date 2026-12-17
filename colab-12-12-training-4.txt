@@ -1,0 +1,90 @@
+Mounted at /content/drive
+[OK] Written & backed up: /content/colab_15_v7_crossphys_timstof_ft.py
+[SETUP] V7-CrossPhys FT | mode=cv_zeroleak | init=best_validation_crossphys.pt | Device=cuda (NVIDIA L4) | AMP=torch.bfloat16
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Dataset URL: https://www.kaggle.com/datasets/jnliang/casmi26-scorer-v7-xinst
+License(s): CC0-1.0
+Downloading casmi26-scorer-v7-xinst.zip to /content/cp_ft_work/v7x_kit
+100%|██████████| 47.9M/47.9M [00:03<00:00, 13.7MB/s]
+
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Dataset URL: https://www.kaggle.com/datasets/jnliang/casmi26-scorer-v7-crossphys
+License(s): CC0-1.0
+Downloading casmi26-scorer-v7-crossphys.zip to /content/cp_ft_work/cp_kit
+100%|██████████| 2.30M/2.30M [00:01<00:00, 1.96MB/s]
+
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Dataset URL: https://www.kaggle.com/datasets/rohanalexbimal/casmi26-offline-val396-cache-v1
+License(s): CC0-1.0
+Downloading casmi26-offline-val396-cache-v1.zip to /content/cp_ft_work/val396_cache
+100%|██████████| 5.66M/5.66M [00:01<00:00, 3.78MB/s]
+
+[INSTANT CORPUS LOAD] mols=44,961 | specs=139,815
+[MULTI-ISOMER CORPUS READY] multi_iso_specs=94,237
+[INIT CKPT] best_validation_crossphys.pt
+[VAL396 READY in 40.6s] 9,660 unique cands
+
+[VANILLA V7-CrossPhys BASELINE (75.2s)] timsNP=0.1907 | timsPOS=0.1948 | timsNEG=0.1321 | Fold0=0.1298
+
+================================================================================
+TRAINING V7-CrossPhys timsTOF/NP FT | mode=cv_zeroleak | Ep=2 | BS=8x4 (K=8) | LR=4.0e-05 | L2SP=2.0e-04
+================================================================================
+  [Ep 1/2 | step  10/312] loss=126.5660 alpha_mag=4.230 lr=8.16e-06 skip=0 (16s)
+  [Ep 1/2 | step  50/312] loss=122.4609 alpha_mag=4.230 lr=4.00e-05 skip=0 (58s)
+  [Ep 1/2 | step 100/312] loss=121.4396 alpha_mag=4.230 lr=3.93e-05 skip=0 (107s)
+  [Ep 1/2 | step 200/312] loss=121.3437 alpha_mag=4.230 lr=3.43e-05 skip=0 (187s)
+  [Ep 1/2 | step 300/312] loss=122.1809 alpha_mag=4.230 lr=2.57e-05 skip=0 (259s)
+[Ep 1 EMA (47.0s)] SOLO: timsNP=0.2013 (POS=0.2081, NEG=0.1036, F0=0.1160) || 50/50 BLEND: timsNP=0.1927 (+0.0020 | POS=0.1975 [+0.0027], NEG=0.1242 [-0.0079], F0=0.1231)
+  >>> [NEW BEST SAVED] sel=0.1957 -> /content/drive/MyDrive/casmi26_v7_crossphys_tims/ckpts/best_v7_cp_tims_cv_zeroleak.pt (2.63 MB)
+  [Ep 2/2 | step  10/312] loss=121.2772 alpha_mag=4.230 lr=2.35e-05 skip=0 (7s)
+  [Ep 2/2 | step  50/312] loss=123.6674 alpha_mag=4.230 lr=1.96e-05 skip=0 (32s)
+  [Ep 2/2 | step 100/312] loss=124.6718 alpha_mag=4.230 lr=1.49e-05 skip=0 (64s)
+  [Ep 2/2 | step 200/312] loss=124.1375 alpha_mag=4.229 lr=7.32e-06 skip=0 (125s)
+  [Ep 2/2 | step 300/312] loss=123.8812 alpha_mag=4.229 lr=4.05e-06 skip=0 (186s)
+[Ep 2 EMA (44.5s)] SOLO: timsNP=0.2153 (POS=0.2234, NEG=0.0991, F0=0.1194) || 50/50 BLEND: timsNP=0.1992 (+0.0085 | POS=0.2044 [+0.0096], NEG=0.1250 [-0.0072], F0=0.1228)
+  >>> [NEW BEST SAVED] sel=0.2049 -> /content/drive/MyDrive/casmi26_v7_crossphys_tims/ckpts/best_v7_cp_tims_cv_zeroleak.pt (2.63 MB)
+[KAGGLE CREATE] rc=0 | Starting upload for file best_v7_cp_tims_cv_zeroleak.pt
+Error while trying to load upload info: KaggleObject.from_dict() got an unexpected keyword argument 'token'
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Upload successful: best_v7_cp_tims_cv_zeroleak.pt (3MB)
+Your private Dataset is being created. Please check progress at https://www.kaggle.com/datasets/rohanalexbimal/casmi26-v7-crossphys-tims-v1 0%|          | 0.00/2.51M [00:00<?, ?B/s]
+ 39%|███▊      | 992k/2.51M [00:00<00:00, 2.22MB/s]
+ 50%|█████     | 1.27M/2.51M [00:00<00:00, 1.72MB/s]
+ 63%|██████▎   | 1.58M/2.51M [00:00<00:00, 1.53MB/s]
+ 78%|███████▊  | 1.95M/2.51M [00:01<00:00, 1.46MB/s]
+100%|██████████| 2.51M/2.51M [00:02<00:00, 1.21MB/s]
+
+[V7 CROSSPHYS TIMS FT DONE in 12.1m!]
+[SETUP] V7-CrossPhys FT | mode=full_refit | init=final_crossphys.pt | Device=cuda (NVIDIA L4) | AMP=torch.bfloat16
+[INSTANT CORPUS LOAD] mols=44,960 | specs=139,941
+[MULTI-ISOMER CORPUS READY] multi_iso_specs=94,501
+[INIT CKPT] final_crossphys.pt
+[VAL396 READY in 40.4s] 9,660 unique cands
+
+[VANILLA V7-CrossPhys BASELINE (62.6s)] timsNP=0.4199 | timsPOS=0.4228 | timsNEG=0.3793 | Fold0=0.1342
+
+================================================================================
+TRAINING V7-CrossPhys timsTOF/NP FT | mode=full_refit | Ep=2 | BS=8x4 (K=8) | LR=4.0e-05 | L2SP=2.0e-04
+================================================================================
+  [Ep 1/2 | step  10/312] loss=117.8697 alpha_mag=4.277 lr=8.16e-06 skip=0 (13s)
+  [Ep 1/2 | step  50/312] loss=120.3831 alpha_mag=4.276 lr=4.00e-05 skip=0 (58s)
+  [Ep 1/2 | step 100/312] loss=124.1850 alpha_mag=4.275 lr=3.93e-05 skip=0 (105s)
+  [Ep 1/2 | step 200/312] loss=124.1406 alpha_mag=4.271 lr=3.43e-05 skip=0 (186s)
+  [Ep 1/2 | step 300/312] loss=122.6645 alpha_mag=4.269 lr=2.57e-05 skip=0 (254s)
+[Ep 1 EMA (44.6s)] SOLO: timsNP=0.4269 (POS=0.4268, NEG=0.4272, F0=0.1313) || 50/50 BLEND: timsNP=0.4277 (+0.0078 | POS=0.4298 [+0.0071], NEG=0.3978 [+0.0185], F0=0.1337)
+  >>> [NEW BEST SAVED] sel=0.4274 -> /content/drive/MyDrive/casmi26_v7_crossphys_tims/ckpts/best_v7_cp_tims_full_refit.pt (2.63 MB)
+  [Ep 2/2 | step  10/312] loss=111.4666 alpha_mag=4.269 lr=2.35e-05 skip=0 (7s)
+  [Ep 2/2 | step  50/312] loss=121.5430 alpha_mag=4.268 lr=1.96e-05 skip=0 (31s)
+  [Ep 2/2 | step 100/312] loss=121.7084 alpha_mag=4.268 lr=1.49e-05 skip=0 (63s)
+  [Ep 2/2 | step 200/312] loss=123.2397 alpha_mag=4.267 lr=7.32e-06 skip=0 (125s)
+  [Ep 2/2 | step 300/312] loss=122.8350 alpha_mag=4.266 lr=4.05e-06 skip=0 (186s)
+[Ep 2 EMA (43.7s)] SOLO: timsNP=0.4373 (POS=0.4383, NEG=0.4221, F0=0.1271) || 50/50 BLEND: timsNP=0.4244 (+0.0045 | POS=0.4262 [+0.0034], NEG=0.3987 [+0.0194], F0=0.1302)
+  >>> [NEW BEST SAVED] sel=0.4289 -> /content/drive/MyDrive/casmi26_v7_crossphys_tims/ckpts/best_v7_cp_tims_full_refit.pt (2.63 MB)
+[KAGGLE VERSION] rc=0 | Starting upload for file best_v7_cp_tims_cv_zeroleak.pt
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Upload successful: best_v7_cp_tims_cv_zeroleak.pt (3MB)
+Starting upload for file best_v7_cp_tims_full_refit.pt
+Upload successful: best_v7_cp_tims_full_refit.pt (3MB)
+Dataset version is being created. Please check progress at https://www.kaggle.com/datasets/rohanalexbimal/casmi26-v7-crossphys-tims-v1
+
+[V7 CROSSPHYS TIMS FT DONE in 11.3m!]

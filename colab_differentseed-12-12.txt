@@ -1,0 +1,203 @@
+Mounted at /content/drive
+================================================================================
+[SETUP] DreaMS v2 | Mode=full_refit | Seed=20261212 | GPU=NVIDIA L4 (22.0GB)
+        AMP=bf16 | BS=96x3 | Ep=2+10 | RDKit=2026.09.3
+================================================================================
+[PRETRAINED OK] /content/dreams_v2_work/dreams_ssl_model.ckpt (464.2 MB)
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Dataset URL: https://www.kaggle.com/datasets/rohanalexbimal/casmi26-offline-val396-cache-v1
+License(s): CC0-1.0
+Downloading casmi26-offline-val396-cache-v1.zip to /content/dreams_v2_work/val396_cache
+100%|██████████| 5.66M/5.66M [00:01<00:00, 3.01MB/s]
+
+[BENCH READY 153.7s] cv_1000=837 (F7_drop=107) | val396=396 (NEG=31) | 33,679 mols w/ 2D graphs
+
+[BUILD CORPUS] Building clean F2/F7 + 2D-Graph corpus for mode=full_refit...
+Downloading train.parquet to /content/dreams_v2_work/comp
+100%|██████████| 2.82G/2.82G [03:47<00:00, 13.3MB/s]
+
+  [SCAN 20/21] specs=1,834,046 mols=273,270 neg=472,546 tims=0 env=1,149,655 add_ok=100.0% (150s)
+  [SCAN 21/21] specs=1,834,090 mols=273,271 neg=472,567 tims=0 env=1,149,699 add_ok=100.0% (150s)
+  [FEAT 25,000/273,271] ok=25,000 (94s)
+  [FEAT 50,000/273,271] ok=50,000 (187s)
+  [FEAT 75,000/273,271] ok=75,000 (280s)
+  [FEAT 100,000/273,271] ok=100,000 (373s)
+  [FEAT 125,000/273,271] ok=125,000 (466s)
+  [FEAT 150,000/273,271] ok=150,000 (560s)
+  [FEAT 175,000/273,271] ok=175,000 (653s)
+  [FEAT 200,000/273,271] ok=200,000 (760s)
+  [FEAT 225,000/273,271] ok=225,000 (869s)
+  [FEAT 250,000/273,271] ok=250,000 (981s)
+[HARD DECOYS 6.1s] mean_valid=27.7/32 across 273,271 mols
+[CORPUS SAVED] 1,834,090 specs | 273,271 mols -> /content/drive/MyDrive/casmi26_dreams_v2/cache/dreams_v2_pack_full_refit_v1.pt (1675.1 MB)
+[ACTIVE CORPUS] 1,834,090 specs (472,567 NEG) | 273,271 mols | epoch_draw=560,000
+[PHASE 1] trainable=32.93M | groups=2 | steps=3,888
+  Ep 01/12 (P1) step  250/1944 | tot=5.6286 (cos=0.354 gNCE=3.160 hNCE=2.843) | g=0.190 | 199s
+  Ep 01/12 (P1) step  500/1944 | tot=4.9014 (cos=0.322 gNCE=2.591 hNCE=2.570) | g=0.280 | 393s
+  Ep 01/12 (P1) step  750/1944 | tot=4.4773 (cos=0.309 gNCE=2.258 hNCE=2.396) | g=0.347 | 587s
+  Ep 01/12 (P1) step 1000/1944 | tot=4.1810 (cos=0.302 gNCE=2.029 hNCE=2.267) | g=0.395 | 781s
+  Ep 01/12 (P1) step 1250/1944 | tot=3.9593 (cos=0.298 gNCE=1.860 hNCE=2.167) | g=0.430 | 975s
+  Ep 01/12 (P1) step 1500/1944 | tot=3.7791 (cos=0.294 gNCE=1.723 hNCE=2.084) | g=0.460 | 1169s
+  Ep 01/12 (P1) step 1750/1944 | tot=3.6298 (cos=0.292 gNCE=1.612 hNCE=2.012) | g=0.481 | 1363s
+[Ep 01 EMA] (69.8s | g_gate=0.480)
+  cv_1000 SOLO Comb: ALL=0.4638 | timsNP=0.3538 | F0pos=0.5124 | F0neg=0.4917 (Cos=0.4721, F0neg_cos=0.5051)
+  cv_1000 ModelA+DM: ALL=0.5864 | timsNP=0.4437 | F0neg=0.6222
+  val396  SameFM C : ALL=0.1958 | timsNP=0.2001 | Fold0=0.1886 | NEG=0.2650
+==> Ep 01 done in 26.4m | sel=0.3824 (best=-1.0000)
+  >>> [SAVED BEST] /content/drive/MyDrive/casmi26_dreams_v2/ckpts/best_dreams_v2_full_refit_s20261212.pt (337.8 MB)
+  Ep 02/12 (P1) step  250/1944 | tot=2.4457 (cos=0.274 gNCE=0.759 hNCE=1.416) | g=0.506 | 195s
+  Ep 02/12 (P1) step  500/1944 | tot=2.4050 (cos=0.273 gNCE=0.733 hNCE=1.392) | g=0.514 | 389s
+  Ep 02/12 (P1) step  750/1944 | tot=2.3535 (cos=0.272 gNCE=0.701 hNCE=1.361) | g=0.520 | 583s
+  Ep 02/12 (P1) step 1000/1944 | tot=2.3084 (cos=0.272 gNCE=0.674 hNCE=1.332) | g=0.524 | 777s
+  Ep 02/12 (P1) step 1250/1944 | tot=2.2695 (cos=0.272 gNCE=0.650 hNCE=1.308) | g=0.526 | 971s
+  Ep 02/12 (P1) step 1500/1944 | tot=2.2336 (cos=0.272 gNCE=0.628 hNCE=1.287) | g=0.528 | 1165s
+  Ep 02/12 (P1) step 1750/1944 | tot=2.2027 (cos=0.271 gNCE=0.610 hNCE=1.267) | g=0.529 | 1359s
+[Ep 02 EMA] (7.3s | g_gate=0.527)
+  cv_1000 SOLO Comb: ALL=0.5076 | timsNP=0.3876 | F0pos=0.5614 | F0neg=0.5373 (Cos=0.5179, F0neg_cos=0.5538)
+  cv_1000 ModelA+DM: ALL=0.6070 | timsNP=0.4664 | F0neg=0.6335
+  val396  SameFM C : ALL=0.1999 | timsNP=0.2038 | Fold0=0.1933 | NEG=0.2640
+==> Ep 02 done in 25.3m | sel=0.4136 (best=0.3824)
+  >>> [SAVED BEST] /content/drive/MyDrive/casmi26_dreams_v2/ckpts/best_dreams_v2_full_refit_s20261212.pt (337.8 MB)
+[PHASE 2] trainable=128.47M | groups=18 | steps=19,440
+  Ep 03/12 (P2) step  250/1944 | tot=1.9401 (cos=0.269 gNCE=0.459 hNCE=1.097) | g=0.529 | 295s
+  Ep 03/12 (P2) step  500/1944 | tot=1.9281 (cos=0.269 gNCE=0.451 hNCE=1.090) | g=0.532 | 590s
+  Ep 03/12 (P2) step  750/1944 | tot=1.9231 (cos=0.268 gNCE=0.445 hNCE=1.090) | g=0.537 | 884s
+  Ep 03/12 (P2) step 1000/1944 | tot=1.9209 (cos=0.268 gNCE=0.443 hNCE=1.090) | g=0.545 | 1178s
+  Ep 03/12 (P2) step 1250/1944 | tot=1.9150 (cos=0.267 gNCE=0.438 hNCE=1.088) | g=0.554 | 1473s
+  Ep 03/12 (P2) step 1500/1944 | tot=1.9046 (cos=0.267 gNCE=0.432 hNCE=1.083) | g=0.561 | 1767s
+  Ep 03/12 (P2) step 1750/1944 | tot=1.8901 (cos=0.267 gNCE=0.423 hNCE=1.075) | g=0.569 | 2062s
+[Ep 03 EMA] (7.3s | g_gate=0.558)
+  cv_1000 SOLO Comb: ALL=0.5430 | timsNP=0.4136 | F0pos=0.5874 | F0neg=0.5904 (Cos=0.5515, F0neg_cos=0.5985)
+  cv_1000 ModelA+DM: ALL=0.6349 | timsNP=0.4868 | F0neg=0.6702
+  val396  SameFM C : ALL=0.2145 | timsNP=0.2280 | Fold0=0.1917 | NEG=0.2697
+==> Ep 03 done in 38.3m | sel=0.4456 (best=0.4136)
+  >>> [SAVED BEST] /content/drive/MyDrive/casmi26_dreams_v2/ckpts/best_dreams_v2_full_refit_s20261212.pt (337.8 MB)
+  Ep 04/12 (P2) step  250/1944 | tot=1.6950 (cos=0.262 gNCE=0.325 hNCE=0.941) | g=0.582 | 295s
+  Ep 04/12 (P2) step  500/1944 | tot=1.6913 (cos=0.262 gNCE=0.321 hNCE=0.942) | g=0.590 | 589s
+  Ep 04/12 (P2) step  750/1944 | tot=1.6819 (cos=0.262 gNCE=0.315 hNCE=0.936) | g=0.597 | 884s
+  Ep 04/12 (P2) step 1000/1944 | tot=1.6721 (cos=0.261 gNCE=0.310 hNCE=0.930) | g=0.604 | 1178s
+  Ep 04/12 (P2) step 1250/1944 | tot=1.6615 (cos=0.261 gNCE=0.304 hNCE=0.924) | g=0.610 | 1473s
+  Ep 04/12 (P2) step 1500/1944 | tot=1.6515 (cos=0.261 gNCE=0.299 hNCE=0.917) | g=0.616 | 1767s
+  Ep 04/12 (P2) step 1750/1944 | tot=1.6423 (cos=0.260 gNCE=0.295 hNCE=0.911) | g=0.623 | 2062s
+[Ep 04 EMA] (7.3s | g_gate=0.607)
+  cv_1000 SOLO Comb: ALL=0.5826 | timsNP=0.4745 | F0pos=0.6151 | F0neg=0.6275 (Cos=0.6026, F0neg_cos=0.6509)
+  cv_1000 ModelA+DM: ALL=0.6453 | timsNP=0.5048 | F0neg=0.6762
+  val396  SameFM C : ALL=0.2296 | timsNP=0.2503 | Fold0=0.1950 | NEG=0.2844
+==> Ep 04 done in 38.3m | sel=0.4849 (best=0.4456)
+  >>> [SAVED BEST] /content/drive/MyDrive/casmi26_dreams_v2/ckpts/best_dreams_v2_full_refit_s20261212.pt (337.8 MB)
+  Ep 05/12 (P2) step  250/1944 | tot=1.5038 (cos=0.257 gNCE=0.234 hNCE=0.809) | g=0.632 | 295s
+  Ep 05/12 (P2) step  500/1944 | tot=1.4955 (cos=0.257 gNCE=0.232 hNCE=0.802) | g=0.638 | 589s
+  Ep 05/12 (P2) step  750/1944 | tot=1.4912 (cos=0.257 gNCE=0.230 hNCE=0.799) | g=0.644 | 884s
+  Ep 05/12 (P2) step 1000/1944 | tot=1.4868 (cos=0.257 gNCE=0.228 hNCE=0.796) | g=0.648 | 1178s
+  Ep 05/12 (P2) step 1250/1944 | tot=1.4826 (cos=0.257 gNCE=0.225 hNCE=0.793) | g=0.653 | 1472s
+  Ep 05/12 (P2) step 1500/1944 | tot=1.4758 (cos=0.256 gNCE=0.223 hNCE=0.789) | g=0.656 | 1767s
+  Ep 05/12 (P2) step 1750/1944 | tot=1.4686 (cos=0.256 gNCE=0.220 hNCE=0.783) | g=0.660 | 2061s
+[Ep 05 EMA] (7.3s | g_gate=0.646)
+  cv_1000 SOLO Comb: ALL=0.6133 | timsNP=0.5041 | F0pos=0.6460 | F0neg=0.6588 (Cos=0.6205, F0neg_cos=0.6745)
+  cv_1000 ModelA+DM: ALL=0.6508 | timsNP=0.5332 | F0neg=0.6778
+  val396  SameFM C : ALL=0.2531 | timsNP=0.2822 | Fold0=0.2044 | NEG=0.2911
+==> Ep 05 done in 38.3m | sel=0.5132 (best=0.4849)
+  >>> [SAVED BEST] /content/drive/MyDrive/casmi26_dreams_v2/ckpts/best_dreams_v2_full_refit_s20261212.pt (337.8 MB)
+  Ep 06/12 (P2) step  250/1944 | tot=1.3728 (cos=0.253 gNCE=0.185 hNCE=0.708) | g=0.667 | 295s
+  Ep 06/12 (P2) step  500/1944 | tot=1.3685 (cos=0.253 gNCE=0.183 hNCE=0.704) | g=0.670 | 590s
+  Ep 06/12 (P2) step  750/1944 | tot=1.3624 (cos=0.253 gNCE=0.179 hNCE=0.701) | g=0.672 | 884s
+  Ep 06/12 (P2) step 1000/1944 | tot=1.3579 (cos=0.253 gNCE=0.177 hNCE=0.698) | g=0.675 | 1179s
+  Ep 06/12 (P2) step 1250/1944 | tot=1.3540 (cos=0.253 gNCE=0.175 hNCE=0.695) | g=0.679 | 1474s
+  Ep 06/12 (P2) step 1500/1944 | tot=1.3506 (cos=0.253 gNCE=0.174 hNCE=0.693) | g=0.681 | 1768s
+  Ep 06/12 (P2) step 1750/1944 | tot=1.3462 (cos=0.253 gNCE=0.172 hNCE=0.689) | g=0.685 | 2063s
+[Ep 06 EMA] (7.3s | g_gate=0.674)
+  cv_1000 SOLO Comb: ALL=0.6279 | timsNP=0.5128 | F0pos=0.6682 | F0neg=0.6692 (Cos=0.6390, F0neg_cos=0.6871)
+  cv_1000 ModelA+DM: ALL=0.6630 | timsNP=0.5405 | F0neg=0.6850
+  val396  SameFM C : ALL=0.2564 | timsNP=0.2912 | Fold0=0.1982 | NEG=0.2768
+==> Ep 06 done in 38.3m | sel=0.5218 (best=0.5132)
+  >>> [SAVED BEST] /content/drive/MyDrive/casmi26_dreams_v2/ckpts/best_dreams_v2_full_refit_s20261212.pt (337.8 MB)
+  Ep 07/12 (P2) step  250/1944 | tot=1.2656 (cos=0.251 gNCE=0.146 hNCE=0.622) | g=0.687 | 295s
+  Ep 07/12 (P2) step  500/1944 | tot=1.2654 (cos=0.251 gNCE=0.144 hNCE=0.624) | g=0.689 | 590s
+  Ep 07/12 (P2) step  750/1944 | tot=1.2610 (cos=0.250 gNCE=0.142 hNCE=0.621) | g=0.691 | 884s
+  Ep 07/12 (P2) step 1000/1944 | tot=1.2558 (cos=0.250 gNCE=0.140 hNCE=0.617) | g=0.693 | 1179s
+  Ep 07/12 (P2) step 1250/1944 | tot=1.2527 (cos=0.250 gNCE=0.139 hNCE=0.615) | g=0.696 | 1474s
+  Ep 07/12 (P2) step 1500/1944 | tot=1.2503 (cos=0.250 gNCE=0.138 hNCE=0.613) | g=0.699 | 1768s
+  Ep 07/12 (P2) step 1750/1944 | tot=1.2481 (cos=0.250 gNCE=0.137 hNCE=0.611) | g=0.701 | 2063s
+[Ep 07 EMA] (7.3s | g_gate=0.693)
+  cv_1000 SOLO Comb: ALL=0.6487 | timsNP=0.5464 | F0pos=0.6811 | F0neg=0.6893 (Cos=0.6668, F0neg_cos=0.7171)
+  cv_1000 ModelA+DM: ALL=0.6811 | timsNP=0.5650 | F0neg=0.7038
+  val396  SameFM C : ALL=0.2757 | timsNP=0.3239 | Fold0=0.1951 | NEG=0.2899
+==> Ep 07 done in 38.3m | sel=0.5466 (best=0.5218)
+  >>> [SAVED BEST] /content/drive/MyDrive/casmi26_dreams_v2/ckpts/best_dreams_v2_full_refit_s20261212.pt (337.8 MB)
+  Ep 08/12 (P2) step  250/1944 | tot=1.1750 (cos=0.249 gNCE=0.115 hNCE=0.548) | g=0.702 | 295s
+  Ep 08/12 (P2) step  500/1944 | tot=1.1739 (cos=0.249 gNCE=0.114 hNCE=0.548) | g=0.703 | 590s
+  Ep 08/12 (P2) step  750/1944 | tot=1.1720 (cos=0.248 gNCE=0.113 hNCE=0.547) | g=0.705 | 884s
+  Ep 08/12 (P2) step 1000/1944 | tot=1.1700 (cos=0.248 gNCE=0.112 hNCE=0.546) | g=0.706 | 1179s
+  Ep 08/12 (P2) step 1250/1944 | tot=1.1679 (cos=0.248 gNCE=0.111 hNCE=0.544) | g=0.708 | 1474s
+  Ep 08/12 (P2) step 1500/1944 | tot=1.1653 (cos=0.248 gNCE=0.110 hNCE=0.542) | g=0.710 | 1768s
+  Ep 08/12 (P2) step 1750/1944 | tot=1.1628 (cos=0.248 gNCE=0.110 hNCE=0.540) | g=0.711 | 2063s
+[Ep 08 EMA] (7.3s | g_gate=0.706)
+  cv_1000 SOLO Comb: ALL=0.6430 | timsNP=0.5402 | F0pos=0.6728 | F0neg=0.6871 (Cos=0.6727, F0neg_cos=0.7186)
+  cv_1000 ModelA+DM: ALL=0.6854 | timsNP=0.5704 | F0neg=0.7162
+  val396  SameFM C : ALL=0.2794 | timsNP=0.3257 | Fold0=0.2021 | NEG=0.2864
+==> Ep 08 done in 38.3m | sel=0.5429 (best=0.5466)
+  >>> [SAVED BEST] /content/drive/MyDrive/casmi26_dreams_v2/ckpts/best_dreams_v2_full_refit_s20261212.pt (337.8 MB)
+  Ep 09/12 (P2) step  250/1944 | tot=1.1030 (cos=0.246 gNCE=0.092 hNCE=0.489) | g=0.711 | 295s
+  Ep 09/12 (P2) step  500/1944 | tot=1.1023 (cos=0.246 gNCE=0.092 hNCE=0.488) | g=0.712 | 590s
+  Ep 09/12 (P2) step  750/1944 | tot=1.0975 (cos=0.246 gNCE=0.091 hNCE=0.484) | g=0.712 | 884s
+  Ep 09/12 (P2) step 1000/1944 | tot=1.0954 (cos=0.246 gNCE=0.090 hNCE=0.483) | g=0.713 | 1179s
+  Ep 09/12 (P2) step 1250/1944 | tot=1.0939 (cos=0.246 gNCE=0.089 hNCE=0.482) | g=0.714 | 1474s
+  Ep 09/12 (P2) step 1500/1944 | tot=1.0912 (cos=0.246 gNCE=0.088 hNCE=0.480) | g=0.715 | 1768s
+  Ep 09/12 (P2) step 1750/1944 | tot=1.0886 (cos=0.246 gNCE=0.087 hNCE=0.478) | g=0.716 | 2063s
+[Ep 09 EMA] (7.3s | g_gate=0.713)
+  cv_1000 SOLO Comb: ALL=0.6568 | timsNP=0.5592 | F0pos=0.6870 | F0neg=0.6962 (Cos=0.6791, F0neg_cos=0.7210)
+  cv_1000 ModelA+DM: ALL=0.6905 | timsNP=0.5801 | F0neg=0.7119
+  val396  SameFM C : ALL=0.2759 | timsNP=0.3227 | Fold0=0.1976 | NEG=0.3056
+==> Ep 09 done in 38.3m | sel=0.5550 (best=0.5466)
+  >>> [SAVED BEST] /content/drive/MyDrive/casmi26_dreams_v2/ckpts/best_dreams_v2_full_refit_s20261212.pt (337.8 MB)
+  Ep 10/12 (P2) step  250/1944 | tot=1.0501 (cos=0.244 gNCE=0.078 hNCE=0.443) | g=0.717 | 295s
+  Ep 10/12 (P2) step  500/1944 | tot=1.0403 (cos=0.244 gNCE=0.076 hNCE=0.434) | g=0.717 | 590s
+  Ep 10/12 (P2) step  750/1944 | tot=1.0379 (cos=0.244 gNCE=0.075 hNCE=0.432) | g=0.717 | 884s
+  Ep 10/12 (P2) step 1000/1944 | tot=1.0355 (cos=0.244 gNCE=0.074 hNCE=0.430) | g=0.718 | 1179s
+  Ep 10/12 (P2) step 1250/1944 | tot=1.0342 (cos=0.244 gNCE=0.074 hNCE=0.429) | g=0.718 | 1474s
+  Ep 10/12 (P2) step 1500/1944 | tot=1.0340 (cos=0.244 gNCE=0.073 hNCE=0.429) | g=0.718 | 1768s
+  Ep 10/12 (P2) step 1750/1944 | tot=1.0317 (cos=0.244 gNCE=0.073 hNCE=0.427) | g=0.719 | 2063s
+[Ep 10 EMA] (7.3s | g_gate=0.717)
+  cv_1000 SOLO Comb: ALL=0.6622 | timsNP=0.5673 | F0pos=0.6950 | F0neg=0.6969 (Cos=0.6771, F0neg_cos=0.7162)
+  cv_1000 ModelA+DM: ALL=0.6953 | timsNP=0.5869 | F0neg=0.7226
+  val396  SameFM C : ALL=0.2884 | timsNP=0.3435 | Fold0=0.1961 | NEG=0.3001
+==> Ep 10 done in 38.3m | sel=0.5614 (best=0.5550)
+  >>> [SAVED BEST] /content/drive/MyDrive/casmi26_dreams_v2/ckpts/best_dreams_v2_full_refit_s20261212.pt (337.8 MB)
+  Ep 11/12 (P2) step  250/1944 | tot=0.9948 (cos=0.244 gNCE=0.064 hNCE=0.393) | g=0.719 | 295s
+  Ep 11/12 (P2) step  500/1944 | tot=0.9957 (cos=0.244 gNCE=0.064 hNCE=0.394) | g=0.719 | 590s
+  Ep 11/12 (P2) step  750/1944 | tot=0.9945 (cos=0.244 gNCE=0.064 hNCE=0.393) | g=0.720 | 884s
+  Ep 11/12 (P2) step 1000/1944 | tot=0.9949 (cos=0.243 gNCE=0.064 hNCE=0.394) | g=0.720 | 1179s
+  Ep 11/12 (P2) step 1250/1944 | tot=0.9940 (cos=0.243 gNCE=0.063 hNCE=0.393) | g=0.720 | 1474s
+  Ep 11/12 (P2) step 1500/1944 | tot=0.9915 (cos=0.243 gNCE=0.063 hNCE=0.391) | g=0.720 | 1769s
+  Ep 11/12 (P2) step 1750/1944 | tot=0.9902 (cos=0.243 gNCE=0.063 hNCE=0.390) | g=0.720 | 2063s
+[Ep 11 EMA] (7.3s | g_gate=0.719)
+  cv_1000 SOLO Comb: ALL=0.6676 | timsNP=0.5768 | F0pos=0.7009 | F0neg=0.6986 (Cos=0.6772, F0neg_cos=0.7165)
+  cv_1000 ModelA+DM: ALL=0.6973 | timsNP=0.5928 | F0neg=0.7230
+  val396  SameFM C : ALL=0.2856 | timsNP=0.3408 | Fold0=0.1931 | NEG=0.2931
+==> Ep 11 done in 38.3m | sel=0.5646 (best=0.5614)
+  >>> [SAVED BEST] /content/drive/MyDrive/casmi26_dreams_v2/ckpts/best_dreams_v2_full_refit_s20261212.pt (337.8 MB)
+  Ep 12/12 (P2) step  250/1944 | tot=0.9735 (cos=0.243 gNCE=0.058 hNCE=0.374) | g=0.720 | 295s
+  Ep 12/12 (P2) step  500/1944 | tot=0.9746 (cos=0.243 gNCE=0.059 hNCE=0.375) | g=0.720 | 590s
+  Ep 12/12 (P2) step  750/1944 | tot=0.9747 (cos=0.243 gNCE=0.059 hNCE=0.375) | g=0.720 | 884s
+  Ep 12/12 (P2) step 1000/1944 | tot=0.9746 (cos=0.243 gNCE=0.059 hNCE=0.375) | g=0.720 | 1179s
+  Ep 12/12 (P2) step 1250/1944 | tot=0.9747 (cos=0.243 gNCE=0.059 hNCE=0.375) | g=0.720 | 1474s
+  Ep 12/12 (P2) step 1500/1944 | tot=0.9741 (cos=0.243 gNCE=0.059 hNCE=0.375) | g=0.720 | 1769s
+  Ep 12/12 (P2) step 1750/1944 | tot=0.9732 (cos=0.243 gNCE=0.058 hNCE=0.374) | g=0.720 | 2063s
+[Ep 12 EMA] (7.3s | g_gate=0.720)
+  cv_1000 SOLO Comb: ALL=0.6700 | timsNP=0.5897 | F0pos=0.7001 | F0neg=0.6964 (Cos=0.6839, F0neg_cos=0.7258)
+  cv_1000 ModelA+DM: ALL=0.6980 | timsNP=0.5871 | F0neg=0.7237
+  val396  SameFM C : ALL=0.2915 | timsNP=0.3450 | Fold0=0.2020 | NEG=0.2958
+==> Ep 12 done in 38.3m | sel=0.5690 (best=0.5646)
+  >>> [SAVED BEST] /content/drive/MyDrive/casmi26_dreams_v2/ckpts/best_dreams_v2_full_refit_s20261212.pt (337.8 MB)
+[STRICT RELOAD OK] /content/drive/MyDrive/casmi26_dreams_v2/ckpts/best_dreams_v2_full_refit_s20261212.pt (337.8 MB) | best_sel=0.5690
+[KAGGLE VERSION] rc=0 | Starting upload for file best_dreams_v2_cv_zeroleak_s20261209.pt
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Upload successful: best_dreams_v2_cv_zeroleak_s20261209.pt (322MB)
+Starting upload for file best_dreams_v2_balanced_np_cv.pt
+Upload successful: best_dreams_v2_balanced_np_cv.pt (322MB)
+Starting upload for file dreams_v2_infer.py
+Upload successful: dreams_v2_infer.py (35KB)
+Starting upload for file best_dreams_v2_full_refit_s20261212.pt
+Upload successful: best_dreams_v2_full_refit_s20261212.pt (322MB)
+Dataset version is being created. Please check progress at https://www.kaggle.com/datasets/rohanalexbimal/casmi26-dreams-v2
+[ALL DONE in 466.0 min!]
