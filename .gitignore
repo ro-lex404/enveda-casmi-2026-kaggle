@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Large model weights, caches, and competition data
+*.pt
+*.pth
+*.ckpt
+*.npz
+*.npy
+*.parquet
+*.zip
+*.tar.gz
+*.csv
+!docs/*.csv
+
+# Jupyter / OS
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+# Secrets / credentials
+kaggle.json
+.env
+*.key
+
+# Temporary / local staging & training artifacts
+scratch/
+*_tmp*
+catboost_info/
+inputs_backup/
